@@ -16,3 +16,4 @@ jobs:
       - run: python scripts/validate.py
       - run: node --check site/app.js
       - run: node --input-type=module --check < site/otto.js
+      - run: python -m unittest discover -s scripts -p 'test_*.py'

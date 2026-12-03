@@ -4,13 +4,22 @@
       "id": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/",
-      "type": "primary"
+      "type": "primary",
+      "feed": "https://openai.com/news/rss.xml",
+      "allowedHosts": [
+        "openai.com"
+      ]
     },
     {
       "id": "deepmind",
       "name": "Google DeepMind",
       "url": "https://deepmind.google/",
-      "type": "primary"
+      "type": "primary",
+      "feed": "https://blog.google/technology/google-deepmind/rss/",
+      "allowedHosts": [
+        "deepmind.google",
+        "blog.google"
+      ]
     },
     {
       "id": "anthropic",
@@ -22,7 +31,11 @@
       "id": "microsoft",
       "name": "Microsoft Research",
       "url": "https://www.microsoft.com/en-us/research/",
-      "type": "primary"
+      "type": "primary",
+      "feed": "https://www.microsoft.com/en-us/research/feed/",
+      "allowedHosts": [
+        "microsoft.com"
+      ]
     },
     {
       "id": "meta",
@@ -34,31 +47,52 @@
       "id": "nvidia",
       "name": "NVIDIA",
       "url": "https://blogs.nvidia.com/",
-      "type": "primary"
+      "type": "primary",
+      "feed": "https://blogs.nvidia.com/feed/",
+      "allowedHosts": [
+        "blogs.nvidia.com"
+      ]
     },
     {
       "id": "huggingface",
       "name": "Hugging Face",
       "url": "https://huggingface.co/blog",
-      "type": "primary"
+      "type": "primary",
+      "feed": "https://huggingface.co/blog/feed.xml",
+      "allowedHosts": [
+        "huggingface.co"
+      ]
     },
     {
       "id": "github",
       "name": "GitHub Blog",
       "url": "https://github.blog/",
-      "type": "primary"
+      "type": "primary",
+      "feed": "https://github.blog/ai-and-ml/feed/",
+      "allowedHosts": [
+        "github.blog",
+        "blog.github.com"
+      ]
     },
     {
       "id": "apple",
       "name": "Apple Machine Learning",
       "url": "https://machinelearning.apple.com/",
-      "type": "primary"
+      "type": "primary",
+      "feed": "https://machinelearning.apple.com/rss.xml",
+      "allowedHosts": [
+        "machinelearning.apple.com"
+      ]
     },
     {
       "id": "mistral",
       "name": "Mistral AI",
       "url": "https://mistral.ai/news/",
-      "type": "primary"
+      "type": "primary",
+      "feed": "https://mistral.ai/news/rss",
+      "allowedHosts": [
+        "mistral.ai"
+      ]
     },
     {
       "id": "reuters",
@@ -70,25 +104,41 @@
       "id": "mit",
       "name": "MIT Technology Review",
       "url": "https://www.technologyreview.com/",
-      "type": "independent"
+      "type": "independent",
+      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "allowedHosts": [
+        "technologyreview.com"
+      ]
     },
     {
       "id": "ieee",
       "name": "IEEE Spectrum",
       "url": "https://spectrum.ieee.org/",
-      "type": "independent"
+      "type": "independent",
+      "feed": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+      "allowedHosts": [
+        "spectrum.ieee.org"
+      ]
     },
     {
       "id": "nature",
       "name": "Nature",
       "url": "https://www.nature.com/",
-      "type": "research"
+      "type": "research",
+      "feed": "https://www.nature.com/subjects/machine-learning.rss",
+      "allowedHosts": [
+        "nature.com"
+      ]
     },
     {
       "id": "arxiv",
       "name": "arXiv",
       "url": "https://arxiv.org/",
-      "type": "preprint"
+      "type": "preprint",
+      "feed": "https://rss.arxiv.org/rss/cs.AI",
+      "allowedHosts": [
+        "arxiv.org"
+      ]
     }
   ],
   "youtube": {

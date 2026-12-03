@@ -10,7 +10,7 @@ Abrir http://localhost:8765. Para validar: `python3 scripts/validate.py`.
 
 ## Arquitectura
 - `site/`: interfaz estática y datos editoriales publicados. Sin framework ni dependencias instaladas en esta fase.
-- `config/sources.json`: catálogo editable de fuentes autorizadas; las URLs son puntos de referencia, no adaptadores de ingesta verificados todavía.
+- `config/sources.json`: catálogo editable de fuentes autorizadas, feeds y dominios permitidos.
 - `scripts/validate.py`: comprobación de estructura y referencias.
 - `.github/workflows/validate.yml`: validación de cambios; no publica la web ni modifica otros repositorios.
 
@@ -22,7 +22,7 @@ GitHub es la referencia compartida. Antes de editar: `git pull --ff-only`. Despu
 ## Checkpoints
 - R01: arquitectura inicial, repositorio privado, validación.
 - R02: interfaz inicial V3.1, navegación, filtros, OTTO original en fondo fijo y translúcido. Interacción con noticias pendiente para etapa posterior.
-- R03–R04: fuentes y verificación editorial.
+- R03: recopilación RSS/Atom, candidatos privados, deduplicación exacta. R04: contraste y verificación editorial pendientes.
 - R05: YouTube automático (ID oficial pendiente).
 - R06–R08: Hermes, histórico, SEO, actualización y monitoreo.
 - R09: pruebas y aprobación.
@@ -32,3 +32,6 @@ No hay noticias inventadas, ni integración activa, ni publicación pública en 
 
 ## R02 — interfaz inicial
 Modelo original, fallback, logo y favicon copiados (solo lectura) de JG-Soluciones-Informaticas, revisión 4e2fef22a44df3462f21da20abaa8a9118572a98. Three.js y módulos estrictamente necesarios reutilizados con su licencia. Sin cambios en el proyecto principal. Se usa la pila tipográfica Inter/sistema del sitio existente. Las noticias y videos reales aparecerán al activar la ingesta. La interacción editorial de OTTO por scroll es una fase posterior.
+
+## R03 — recopilación
+Ejecutar `python3 scripts/collect.py --days 7` (ventana ajustable). Produce un único archivo local ignorado por Git, `.cache/candidates.json`, con candidatos pendientes, procedencia, fecha de publicación, incidencias y posibles duplicados por título. No escribe en site/ ni publica automáticamente. La fecha del hecho permanece desconocida hasta la revisión. Los feeds oficiales de 12 fuentes respondieron en la prueba; Anthropic, Meta AI y Reuters necesitan adaptadores adicionales. GitHub redirige a un feed general y Microsoft/NVIDIA son generales: pertinencia temática y duplicados semánticos se resolverán en R04. La ingesta no equivale a verificación factual. Pruebas: `python3 -m unittest discover -s scripts -p 'test_*.py'`.
