@@ -13,10 +13,10 @@
 <meta name="theme-color" content="#141617">
 <title>AI Radar | JG Next Gen</title>
 <link rel="icon" href="./assets/favicon.png">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=r09b">
 <script type="importmap">{"imports":{"three":"./assets/three/build/three.module.js"}}</script>
-<script src="./app.js" defer></script>
-<script type="module" src="./otto.js"></script>
+<script src="./app.js?v=r09b" defer></script>
+<script type="module" src="./otto.js?v=r09b"></script>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><div class="halo"></div><div id="otto-stage" data-state="loading"><img src="./assets/otto-fallback.png" alt="" class="otto-fallback"></div></div>
@@ -43,9 +43,17 @@
 <label class="category"><select id="archive-date" aria-label="Fecha del acontecimiento"><option value="">Histórico por fecha</option></select></label>
 </div>
 <p class="results" id="news-count" aria-live="polite"></p>
-<div id="news" class="feed" aria-live="polite"></div>
+<div class="editorial-carousel news-wheel" data-carousel="news" aria-label="Rueda de noticias">
+<div class="carousel-controls"><button type="button" data-step="-1" aria-label="Noticia anterior">↑</button><span class="carousel-count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Noticia siguiente">↓</button></div>
+<button class="wheel-preview wheel-prev" type="button" data-step="-1"><span>ANTERIOR</span><strong></strong></button>
+<div id="news" class="feed carousel-stage" aria-live="polite"></div>
+<button class="wheel-preview wheel-next" type="button" data-step="1"><span>SIGUIENTE</span><strong></strong></button>
+<div class="carousel-dots" aria-label="Elegir noticia"></div>
+</div>
 </section>
-<section id="repositorios" class="section"><div class="section-heading"><div><span class="eyebrow">02 / OPEN SOURCE</span><h2>Herramientas que valen la pena.</h2></div></div><div class="toolbar glass"><label class="search"><span aria-hidden="true">⌕</span><input id="repo-search" type="search" placeholder="Buscar herramientas" aria-label="Buscar repositorios"></label><span id="repo-count" class="results" aria-live="polite"></span></div><div id="repo-list" class="feed"></div></section>
+<section id="repositorios" class="section"><div class="section-heading"><div><span class="eyebrow">02 / OPEN SOURCE</span><h2>Herramientas que valen la pena.</h2></div></div><div class="toolbar glass"><label class="search"><span aria-hidden="true">⌕</span><input id="repo-search" type="search" placeholder="Buscar herramientas" aria-label="Buscar repositorios"></label><span id="repo-count" class="results" aria-live="polite"></span></div><div class="editorial-carousel tool-carousel" data-carousel="repo" aria-label="Carrusel de herramientas">
+<div class="carousel-controls"><button type="button" data-step="-1" aria-label="Herramienta anterior">←</button><span class="carousel-count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Herramienta siguiente">→</button></div>
+<div id="repo-list" class="feed carousel-stage"></div><div class="carousel-dots" aria-label="Elegir herramienta"></div></div></section>
 <section id="videos" class="section">
 <div class="section-heading"><div><span class="eyebrow">03 / CONTENIDO ORIGINAL</span><h2>Desde nuestro canal.</h2><a class="channel-link" href="https://www.youtube.com/@AtlasIndomito" target="_blank" rel="noopener noreferrer">Atlas Indómito · YouTube ↗</a></div></div>
 <div id="video-list" class="video-grid"></div>

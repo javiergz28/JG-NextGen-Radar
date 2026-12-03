@@ -24,7 +24,10 @@ try{
   const mixer=gltf.animations.length?new THREE.AnimationMixer(model):null;
   const clip=gltf.animations[0];
   if(mixer){mixer.clipAction(clip).play();mixer.setTime(0);}
-  const target={yaw:0,pitch:0,y:0,energy:0,progress:0};
+  const eyes=["CTRL_EYE_L","CTRL_EYE_R"].map(name=>({node:model.getObjectByName(name),blink:clip?.tracks.find(t=>t.name===name+".scale")?.createInterpolant()}));
+  const poses={idle:{yaw:.04,pitch:0,roll:0,x:0,y:0,energy:0,eyeL:1,eyeR:1,phase:.10},news:{yaw:-.19,pitch:.025,roll:-.025,x:-.025,y:-.018,energy:1,eyeL:.88,eyeR:.88,phase:.34},repo:{yaw:-.11,pitch:-.075,roll:.07,x:.018,y:.022,energy:.7,eyeL:.78,eyeR:1,phase:.60},video:{yaw:-.04,pitch:.03,roll:-.045,x:-.01,y:.008,energy:.9,eyeL:.62,eyeR:.62,phase:.80}};
+  const target={...poses.idle};
+  stage.dataset.pose="idle";
   const current={...target};
   let stopped=false,frame=0,last=0;
   function resize(){
@@ -37,20 +40,27 @@ try{
   }
   function updateTarget(event){
     const d=event.detail||{};
-    target.progress=THREE.MathUtils.clamp(d.progress||0,0,1);
-    target.yaw=d.active?-.12:0;
-    target.pitch=d.active?THREE.MathUtils.clamp((d.relative||0)*.10,-.08,.08):0;
-    target.y=d.active?-.015:0;
-    target.energy=d.active?1:0;
+    const mode=poses[d.mode]?d.mode:"idle",pose=poses[mode];
+    const local=THREE.MathUtils.clamp(d.local||0,0,1),slide=THREE.MathUtils.clamp(d.slide||0,0,1);
+    Object.assign(target,pose);
+    target.phase=THREE.MathUtils.clamp(pose.phase+(local-.5)*.12+(slide-.5)*.10,.03,.94);
+    target.yaw+=d.active?(slide-.5)*.09:0;
+    target.pitch+=d.active?THREE.MathUtils.clamp((d.relative||0)*.09,-.05,.05):0;
+    target.roll+=d.active?(slide-.5)*.06:0;
+    stage.dataset.pose=mode;
     if(reduced.matches)draw(0,true);
   }
   function draw(t,still=false){
     const dt=last?Math.min((t-last)/1000,.06):0;last=t;
     const blend=still?1:1-Math.exp(-dt*5);
     for(const k of Object.keys(current))current[k]+=(target[k]-current[k])*blend;
-    if(mixer&&clip.duration>0)mixer.setTime(still?0:current.progress*clip.duration*.94);
-    holder.position.y=(still?0:Math.sin(t*.00075)*size.y*.022)+current.y*size.y;
-    holder.rotation.set(still?0:current.pitch,still?0:current.yaw+Math.sin(t*.00035)*.035,0);
+    const phase=THREE.MathUtils.clamp(current.phase+(still?0:Math.sin(t*.0012)*.038),.02,.97);
+    const poseTime=clip?phase*clip.duration:0;
+    if(mixer&&clip.duration>0)mixer.setTime(still?0:poseTime);
+    eyes.forEach(({node,blink},i)=>{if(!node)return;const v=still?1:(blink?.evaluate(poseTime)?.[1]??1);node.scale.y=Math.max(.16,v*(i===0?current.eyeL:current.eyeR));});
+    holder.position.x=still?0:current.x*size.x;
+    holder.position.y=(still?0:Math.sin(t*.00075)*size.y*.021)+current.y*size.y;
+    holder.rotation.set(still?0:current.pitch,still?0:current.yaw+Math.sin(t*.00035)*.025,still?0:current.roll);
     rim.intensity=1.2+current.energy*.85;
     renderer.render(scene,camera);
   }
