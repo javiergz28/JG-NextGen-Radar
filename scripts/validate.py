@@ -1,44 +1,61 @@
-"""Validate the initial public data contract; not an editorial fact checker."""
+"""Validate public data contract, not factual accuracy."""
 import json
 from pathlib import Path
-from urllib.parse import urlparse
-from datetime import datetime
+from urllib.parse import urlsplit
+from datetime import datetime, timezone
+from collect import canonical, stamp
 
-ROOT = Path(__file__).resolve().parents[1]
-def check(condition, message):
-    if not condition:
-        raise ValueError(message)
+ROOT=Path(__file__).resolve().parents[1]
+def check(condition,message):
+    if not condition: raise ValueError(message)
 def https(url):
-    p = urlparse(url)
-    return p.scheme == "https" and bool(p.hostname)
+    p=urlsplit(url)
+    return p.scheme=="https" and bool(p.hostname) and not p.username and not p.password
 def date(value):
-    return isinstance(value, str) and bool(datetime.fromisoformat(value.replace("Z", "+00:00")).tzinfo)
-config = json.loads((ROOT / "config/sources.json").read_text())
-data = json.loads((ROOT / "site/data/radar.json").read_text())
-sources = {s["id"]: s for s in config["sources"]}
-check(len(sources) == len(config["sources"]), "Duplicate source ID")
-check(all(https(s["url"]) for s in sources.values()), "Invalid source URL")
-check(data["schemaVersion"] == 1, "Unknown schema")
-check(data["updatedAt"] is None or date(data["updatedAt"]), "Invalid updatedAt")
-ids = set()
-for collection in ("news", "videos"):
-    check(isinstance(data[collection], list), "Expected list")
-    for item in data[collection]:
-        check(bool(item["id"]) and item["id"] not in ids, "Duplicate or missing ID")
-        ids.add(item["id"])
-        check(bool(item["title"].strip()) and https(item["url"]), "Invalid title or URL")
-        check(date(item["publishedAt"]), "Missing timezone-aware publication date")
-        if collection == "news":
-            check(bool(item["summary"].strip()), "Missing summary")
-            check(item["editorialStatus"] == "verified", "Unverified news")
-            check(bool(item["sources"]), "Missing sources")
-            for ref in item["sources"]:
-                check(ref["id"] in sources and https(ref["url"]), "Unknown or invalid source")
-                host = urlparse(ref["url"]).hostname
-                expected = urlparse(sources[ref["id"]]["url"]).hostname.removeprefix("www.")
-                check(host == expected or host.endswith("." + expected), "Source hostname mismatch")
-        else:
-            check(urlparse(item["url"]).hostname in ("youtube.com", "www.youtube.com", "youtu.be"), "Invalid YouTube URL")
-if ids:
-    check(data["updatedAt"] is not None, "Missing update date")
-print(f"Validation OK: {len(sources)} sources, {len(data['news'])} news, {len(data['videos'])} videos")
+    return isinstance(value,str) and stamp(value) is not None
+def validate(config,data):
+    sources={s["id"]:s for s in config["sources"]}
+    check(len(sources)==len(config["sources"]),"Duplicate source")
+    check(all(https(s["url"]) for s in sources.values()),"Invalid source URL")
+    check(data["schemaVersion"]==1,"Unknown schema")
+    check(data["updatedAt"] is None or date(data["updatedAt"]),"Invalid updatedAt")
+    ids=set();urls=set()
+    for collection in ("news","videos","repositories"):
+        check(isinstance(data[collection],list),"Expected list")
+        for item in data[collection]:
+            check(bool(item["id"]) and item["id"] not in ids,"Duplicate or missing ID")
+            ids.add(item["id"])
+            check(bool(item["title"].strip()) and https(item["url"]),"Invalid title or URL")
+            check(item["url"] not in urls,"Duplicate URL");urls.add(item["url"])
+            check(date(item["publishedAt"]),"Missing timezone-aware publication date")
+            if collection=="news":
+                check(item["editorialStatus"]=="verified","Unverified news")
+                check(all(item.get(k) for k in ("summary","impact","category","reviewNote","basis","sources")),"Missing editorial data")
+                check(date(item["sourcePublishedAt"]) and stamp(item["sourcePublishedAt"])<=stamp(item["publishedAt"]),"Invalid source date")
+                check(item["basis"] in ("primary_announcement","independent_corroboration","research_publication","preprint"),"Invalid evidence basis")
+                for ref in item["sources"]:
+                    check(ref["id"] in sources and bool(ref.get("supports")),"Unknown or unsupported source")
+                    source=sources[ref["id"]]
+                    hosts=source.get("allowedHosts",[urlsplit(source["url"]).hostname.removeprefix("www.")])
+                    check(https(ref["url"]) and canonical(ref["url"],hosts)==ref["url"],"Source hostname mismatch")
+                check(any(r["url"]==item["url"] for r in item["sources"]),"Original source required")
+                if item["basis"]=="independent_corroboration":
+                    check(len({r["id"] for r in item["sources"]})>=2 and any(sources[r["id"]]["type"]=="independent" for r in item["sources"]),"Missing independent corroboration")
+                if item["basis"]=="primary_announcement":
+                    check(any(r["url"]==item["url"] and sources[r["id"]]["type"]=="primary" for r in item["sources"]),"Missing primary source")
+                if any(sources[r["id"]]["type"]=="preprint" and r["url"]==item["url"] for r in item["sources"]):
+                    check(item["basis"]=="preprint","Preprint not identified")
+            elif collection=="repositories":
+                check(item["editorialStatus"]=="verified" and item["url"]=="https://github.com/"+item["name"],"Invalid repo")
+                check(all(item.get(k) for k in ("license","summary","useCase","requirements","caution","reviewNote","readmeUrl")),"Missing repository review")
+                check(item["license"]!="NOASSERTION" and date(item["lastPushAt"]) and https(item["readmeUrl"]),"Invalid repo metadata")
+            else:
+                check(urlsplit(item["url"]).hostname in ("youtube.com","www.youtube.com","youtu.be"),"Invalid YouTube URL")
+    if ids: check(data["updatedAt"] is not None,"Missing update date")
+    return True
+
+if __name__=="__main__":
+    config=json.loads((ROOT/"config/sources.json").read_text())
+    data=json.loads((ROOT/"site/data/radar.json").read_text())
+    validate(config,data)
+    print(f"Validation OK: {len(config['sources'])} sources, {len(data['news'])} news, {len(data['repositories'])} repositories, {len(data['videos'])} videos")

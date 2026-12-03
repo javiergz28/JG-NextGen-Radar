@@ -165,6 +165,12 @@
       "expand_recent_lookback",
       "use_preverified_unpublished_news"
     ],
-    "onNoVerifiedNews": "alert_and_retry_without_publishing_unverified"
+    "onNoVerifiedNews": "alert_and_retry_without_publishing_unverified",
+    "repositoryTopics": [
+      "mcp",
+      "ai-agents",
+      "automation",
+      "developer-tools"
+    ]
   }
 }

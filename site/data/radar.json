@@ -1,6 +1,48 @@
 {
   "schemaVersion": 1,
-  "updatedAt": null,
-  "news": [],
-  "videos": []
+  "updatedAt": "2026-12-03T21:27:26.991632Z",
+  "news": [
+    {
+      "id": "945434b71ed25cba06492454",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "title": "OpenAI explica cómo mide la alineación de sus modelos de IA",
+      "summary": "OpenAI publicó el 3 de diciembre una descripción de tres métodos para evaluar el comportamiento de sus modelos: pruebas de riesgos conocidos, observación durante el entrenamiento y el despliegue, y auditorías adversariales. La empresa advierte que ninguno de estos enfoques permite comprobar por sí solo el comportamiento en todas las situaciones.",
+      "impact": "Para quienes desarrollan agentes y automatizaciones, el artículo ofrece criterios para combinar pruebas reproducibles, supervisión del comportamiento real y pruebas de escenarios difíciles. No demuestra que los modelos sean seguros en todas las circunstancias.",
+      "category": "Seguridad y alineación",
+      "publishedAt": "2026-12-03T21:27:26.991632Z",
+      "sourcePublishedAt": "2026-12-03T12:00:00Z",
+      "eventDate": "2026-12-03",
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Leída la publicación primaria completa; se verifica que la empresa describe estos métodos, no su eficacia independiente.",
+      "sources": [
+        {
+          "id": "openai",
+          "name": "OpenAI",
+          "url": "https://openai.com/index/how-we-measure-alignment",
+          "supports": "Fecha, descripción de los tres métodos y limitaciones reconocidas por la empresa."
+        }
+      ]
+    }
+  ],
+  "videos": [],
+  "repositories": [
+    {
+      "id": "repo:microsoft/playwright-mcp",
+      "name": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "lastPushAt": "2026-12-01T22:33:59Z",
+      "readmeUrl": "https://github.com/microsoft/playwright-mcp/blob/main/README.md",
+      "title": "Playwright MCP",
+      "summary": "Servidor MCP de Microsoft que permite a agentes interactuar con páginas web mediante Playwright y representaciones estructuradas de accesibilidad.",
+      "useCase": "Útil para validar interfaces, recorrer flujos web y automatizar tareas de navegador con agentes compatibles.",
+      "requirements": "Node.js 20 o superior y un cliente MCP compatible; consultar el README para la configuración.",
+      "caution": "Otorgar acceso únicamente a navegadores y sitios autorizados; revisar permisos y no ejecutar acciones sensibles sin control. No se realizó una auditoría de seguridad ni una instalación.",
+      "reviewNote": "README original y metadatos públicos de GitHub revisados; licencia Apache-2.0 y actividad reciente comprobadas.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-03T21:27:26.991632Z"
+    }
+  ]
 }
