@@ -1,0 +1,47 @@
+"""Verify publication continuity and public snapshot; no credentials in web requests."""
+import argparse
+import json
+import time
+from datetime import datetime, timezone, timedelta
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+from collect import ROOT, stamp
+from editorial import read_json, daily_status
+from validate import validate
+
+BASE="https://javiergz28.github.io/JG-NextGen-Radar/"
+def missing_days(config,data,now):
+    tz=ZoneInfo(config["editorial"]["timezone"])
+    today=now.astimezone(tz)
+    start=datetime.fromisoformat(config["editorial"]["monitoring"]["startDate"]).date()
+    previous=today.date()-timedelta(days=1)
+    days=[previous] if previous>=start else []
+    if today.hour>=23 and today.date()>=start:days.append(today.date())
+    return [str(d) for d in days if sum(stamp(i["publishedAt"]).astimezone(tz).date()==d for i in data["news"])<config["editorial"]["dailyMinimums"]["news"]]
+
+def snapshot_matches(expected,actual):
+    return all(expected[k]==actual.get(k) for k in ("news","repositories","videos"))
+
+def public_check(config,expected):
+    for attempt in range(3):
+        try:
+            req=Request(BASE+"data/radar.json?health="+str(time.time_ns()),headers={"Cache-Control":"no-cache","User-Agent":"JGNextGenRadar/0.1"})
+            with urlopen(req,timeout=12) as response:
+                data=json.loads(response.read(8*1024*1024))
+            validate(config,data)
+            with urlopen(Request(BASE+"?health="+str(time.time_ns()),headers={"Cache-Control":"no-cache"}),timeout=12) as response:
+                if response.status!=200:raise ValueError("Page unavailable")
+            if snapshot_matches(expected,data):return True
+        except Exception:pass
+        if attempt<2:time.sleep(5*(attempt+1))
+    return False
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--output",required=True);args=p.parse_args()
+    config=read_json(ROOT/"config/sources.json");data=read_json(ROOT/"site/data/radar.json");validate(config,data)
+    now=datetime.now(timezone.utc)
+    status=daily_status(data,config,now)
+    result={"date":status["date"],"newsMinimumMet":status["newsMinimumMet"],"missingDays":missing_days(config,data,now),"publicMatches":public_check(config,data)}
+    with open(args.output,"w") as f:json.dump(result,f)
+    print(json.dumps(result))
+if __name__=="__main__":main()

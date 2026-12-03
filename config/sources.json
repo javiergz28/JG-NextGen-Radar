@@ -181,6 +181,12 @@
       "mode": "optional_ranking",
       "fallback": "source_only",
       "scheduleTimezone": "America/Montevideo"
+    },
+    "monitoring": {
+      "startDate": "2026-12-03",
+      "lastRetryLocal": "23:17",
+      "endOfDayCheckLocal": "23:47",
+      "billingAllowed": false
     }
   }
 }

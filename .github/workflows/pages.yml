@@ -3,10 +3,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  workflow_run:
-    workflows: [Radar Cloud, Sync YouTube]
-    types: [completed]
-    branches: [main]
 permissions:
   contents: read
   pages: write
@@ -16,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event.repository.private == false && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 8
     environment:

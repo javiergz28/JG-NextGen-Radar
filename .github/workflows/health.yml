@@ -1,0 +1,65 @@
+name: Radar Health
+on:
+  schedule:
+    - cron: '47 2,11,17,23 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Check without creating issues or requesting deployments'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency:
+  group: radar-health
+  cancel-in-progress: false
+jobs:
+  health:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/health.py --output "$RUNNER_TEMP/radar-health.json"
+      - name: Recovery and incident tracking
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          result=json.loads((Path(os.environ["RUNNER_TEMP"])/"radar-health.json").read_text())
+          if os.environ.get("DRY_RUN")=="true":
+              print("Dry run: no external changes")
+              raise SystemExit(0)
+          def gh(*args):
+              return subprocess.check_output(["gh",*args],text=True)
+          def issue(title,body):
+              existing=json.loads(gh("issue","list","--state","open","--search",title+" in:title","--json","number,title"))
+              if not any(x["title"]==title for x in existing):
+                  gh("issue","create","--title",title,"--body",body)
+          for day in result["missingDays"]:
+              issue("Radar: edición diaria faltante "+day,"No se registró el mínimo editorial en la fecha indicada (Uruguay). Revisar Radar Cloud y las fuentes. No se debe publicar información sin evidencia para cubrir el faltante.")
+          if not result["newsMinimumMet"]:
+              gh("workflow","run","cloud.yml","--ref","main")
+          if not result["publicMatches"]:
+              gh("workflow","run","pages.yml","--ref","main")
+              issue("Radar: publicación web desactualizada","La web pública no coincide con la versión validada del repositorio. Se solicitó un nuevo despliegue automático. Revisar Radar Pages si persiste.")
+          else:
+              existing=json.loads(gh("issue","list","--state","open","--search","Radar: publicación web desactualizada in:title","--json","number,title"))
+              for x in existing:
+                  if x["title"]=="Radar: publicación web desactualizada":
+                      gh("issue","close",str(x["number"]),"--comment","La comprobación posterior confirmó que la web pública coincide con el repositorio.")
+          if result["missingDays"] or not result["publicMatches"]:
+              raise SystemExit(1)
+          PY

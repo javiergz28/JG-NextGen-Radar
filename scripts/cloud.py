@@ -115,9 +115,14 @@ def run(force=False,dry_run=False):
     status=daily_status(data,config,now);changed=False
     if not status["newsMinimumMet"] or force:
         for days in (7,30):
-            subprocess.run([sys.executable,str(ROOT/"scripts/collect.py"),"--days",str(days)],check=False)
             cache=ROOT/".cache/candidates.json"
-            if not cache.exists():continue
+            cache.unlink(missing_ok=True)
+            try:
+                collected=subprocess.run([sys.executable,str(ROOT/"scripts/collect.py"),"--days",str(days)],check=False,timeout=90)
+            except subprocess.TimeoutExpired:
+                print("Feed collection timed out; retrying")
+                continue
+            if collected.returncode or not cache.exists():continue
             candidates=eligible(read_json(cache)["candidates"],data)
             options=[{"id":x["id"],"title":x["title"],"source":x["sourceName"]} for x in candidates[:20]]
             preferred=choose_free(options,os.environ.get("OPENROUTER_API_KEY"))
