@@ -143,5 +143,15 @@
   ],
   "youtube": {
     "channelId": null
+  },
+  "editorial": {
+    "timezone": "America/Montevideo",
+    "dailyTargets": {
+      "news": 1,
+      "repositories": 1
+    },
+    "targetMode": "flexible",
+    "allowSkip": true,
+    "allowAdditional": true
   }
 }
