@@ -21,7 +21,7 @@ GitHub es la referencia compartida. Antes de editar: `git pull --ff-only`. Despu
 
 ## Checkpoints
 - R01: arquitectura inicial, repositorio privado, validación.
-- R02: diseño V3.1 y navegación, OTTO original.
+- R02: interfaz inicial V3.1, navegación, filtros, OTTO original en fondo fijo y translúcido. Interacción con noticias pendiente para etapa posterior.
 - R03–R04: fuentes y verificación editorial.
 - R05: YouTube automático (ID oficial pendiente).
 - R06–R08: Hermes, histórico, SEO, actualización y monitoreo.
@@ -29,3 +29,6 @@ GitHub es la referencia compartida. Antes de editar: `git pull --ff-only`. Despu
 - R10: integración con web principal solo con autorización expresa.
 
 No hay noticias inventadas, ni integración activa, ni publicación pública en R01. El diseño actual es una base técnica, no el diseño aprobado.
+
+## R02 — interfaz inicial
+Modelo original, fallback, logo y favicon copiados (solo lectura) de JG-Soluciones-Informaticas, revisión 4e2fef22a44df3462f21da20abaa8a9118572a98. Three.js y módulos estrictamente necesarios reutilizados con su licencia. Sin cambios en el proyecto principal. Se usa la pila tipográfica Inter/sistema del sitio existente. Las noticias y videos reales aparecerán al activar la ingesta. La interacción editorial de OTTO por scroll es una fase posterior.

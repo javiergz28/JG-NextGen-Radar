@@ -15,3 +15,4 @@ jobs:
           python-version: '3.12'
       - run: python scripts/validate.py
       - run: node --check site/app.js
+      - run: node --input-type=module --check < site/otto.js

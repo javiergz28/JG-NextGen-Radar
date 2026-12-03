@@ -1,23 +1,17 @@
 "use strict";
-function render(target, items, empty) {
-  const host = document.getElementById(target);
-  host.replaceChildren();
-  if (!items.length) { const p = document.createElement("p"); p.textContent = empty; host.append(p); return; }
-  for (const item of items) {
-    const card = document.createElement("article");
-    const heading = document.createElement("h3");
-    const link = document.createElement("a");
-    try { const url = new URL(item.url); if (url.protocol !== "https:") continue; link.href = url.href; } catch { continue; }
-    link.textContent = item.title; heading.append(link); card.append(heading);
-    const p = document.createElement("p"); p.textContent = item.summary || item.publishedAt || ""; card.append(p);
-    if (item.sources) for (const source of item.sources) {
-      try { const url = new URL(source.url); if (url.protocol !== "https:") continue; const a = document.createElement("a"); a.href = url.href; a.textContent = source.name; card.append(a, document.createTextNode(" ")); } catch { continue; }
-    }
-    host.append(card);
-  }
-}
-fetch("./data/radar.json").then(r => { if (!r.ok) throw Error("HTTP"); return r.json(); }).then(data => {
-  render("news", data.news, "Todavía no hay noticias publicadas.");
-  render("videos", data.videos, "La sincronización del canal aún no está activa.");
-  document.getElementById("status").textContent = data.updatedAt ? "Última actualización: " + new Date(data.updatedAt).toLocaleString("es-UY") : "Base en desarrollo · Sin publicaciones";
-}).catch(() => { document.getElementById("status").textContent = "No se pudo cargar el contenido."; });
+const $ = id => document.getElementById(id);
+const state = {news:[],videos:[],period:"all",ready:false};
+const dateFormat = new Intl.DateTimeFormat("es-UY",{dateStyle:"medium",timeZone:"America/Montevideo"});
+const dayFormat = new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/Montevideo"});
+const safeURL = raw => {try{const url=new URL(raw);return url.protocol==="https:"?url.href:null;}catch{return null;}};
+const el = (tag, cls, text) => {const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
+function link(url,text,cls){const href=safeURL(url);if(!href)return null;const a=el("a",cls,text);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function empty(host,title,description){const card=el("div","empty");card.append(el("strong","",title),el("p","",description));host.append(card);}
+function formatDate(value){try{return dateFormat.format(new Date(value));}catch{return "";}}
+function newsCard(item){const card=el("article","news-card");const meta=el("div","meta");meta.append(el("span","verified","Verificada"),el("span","",item.category||"Inteligencia artificial"),el("time","",formatDate(item.publishedAt)));card.append(meta,el("h3","",item.title),el("p","",item.summary));const sources=el("div","sources");sources.append(el("span","","Fuentes:"));for(const source of item.sources||[]){const a=link(source.url,source.name||source.id);if(a)sources.append(a);}card.append(sources);const a=link(item.url,"Leer fuente original ↗","article-link");if(a)card.append(a);return card;}
+function inPeriod(item){if(state.period==="all")return true;const now=new Date(),date=new Date(item.publishedAt);if(state.period==="today")return dayFormat.format(now)===dayFormat.format(date);return date<=now&&date>=new Date(now.getTime()-7*86400000);}
+function renderNews(){const host=$("news");host.replaceChildren();if(!state.ready)return;const query=$("search").value.trim().toLocaleLowerCase("es");const category=$("category").value;const items=state.news.filter(i=>inPeriod(i)&&(!category||category===i.category)&&(!query||[i.title,i.summary,i.category,...(i.sources||[]).map(s=>s.name)].filter(Boolean).join(" ").toLocaleLowerCase("es").includes(query)));if(!items.length){empty(host,state.news.length?"No hay coincidencias":"Radar en preparación",state.news.length?"Probá otros filtros o términos de búsqueda.":"Las noticias verificadas aparecerán aquí cuando se active la recopilación automática.");return;}items.forEach(i=>host.append(newsCard(i)));}
+function renderVideos(){const host=$("video-list");host.replaceChildren();if(!state.videos.length){empty(host,"Próximamente, nuestros videos","Las publicaciones públicas del canal aparecerán automáticamente cuando se habilite la sincronización.");return;}for(const item of state.videos){const card=el("article","video-card");const imgURL=safeURL(item.thumbnail);if(imgURL){const img=el("img");img.src=imgURL;img.alt="";img.loading="lazy";card.append(img);}card.append(el("div","meta",formatDate(item.publishedAt)),el("h3","",item.title));const a=link(item.url,"Ver en YouTube ↗","article-link");if(a)card.append(a);host.append(card);}}
+document.querySelectorAll("[data-period]").forEach(b=>b.addEventListener("click",()=>{state.period=b.dataset.period;document.querySelectorAll("[data-period]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderNews();}));
+$("search").addEventListener("input",renderNews);$("category").addEventListener("change",renderNews);
+fetch("./data/radar.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json();}).then(data=>{const sort=(a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt);state.news=data.news.filter(n=>n.editorialStatus==="verified").sort(sort);state.videos=data.videos.sort(sort);state.ready=true;[...new Set(state.news.map(n=>n.category).filter(Boolean))].sort().forEach(c=>{const o=el("option","",c);o.value=c;$("category").append(o);});$("status").textContent=data.updatedAt?"Actualizado "+formatDate(data.updatedAt):"Desarrollo · Sin publicaciones";renderNews();renderVideos();document.body.dataset.dataState="ready";}).catch(()=>{$("status").textContent="No se pudo cargar el contenido.";empty($("news"),"Contenido no disponible","Volvé a cargar la página para reintentar.");document.body.dataset.dataState="error";});
