@@ -65,7 +65,7 @@ body[data-radar-mode="news"] #otto-stage,body[data-radar-mode="repo"] #otto-stag
 .editorial-carousel[data-empty=true] .carousel-controls,.editorial-carousel[data-empty=true] .carousel-dots{display:none}
 .carousel-dots[hidden],.carousel-select[hidden]{display:none!important}
 .carousel-select{display:block;width:100%;max-width:100%;margin:8px 0 0;border:1px solid #ffffff1d;border-radius:16px;background:#25282a;padding:11px;color:var(--light);font-size:13px}
-.tool-carousel .carousel-current h3{font-size:clamp(1.65rem,3.5vw,2.6rem)}
+.tool-carousel .news-card h3{font-size:clamp(1.65rem,3.5vw,2.6rem);overflow-wrap:anywhere}
 .hero > .eyebrow,.hero > h1,.hero > p,.hero > .primary,.hero > .hero-counts,.section-heading h2,.section-heading .eyebrow,.section-heading .channel-link{opacity:var(--text-reveal,1);transform:translateY(var(--text-y,0px))}
 .hero:focus-within > *, .section-heading:focus-within a{opacity:1;transform:none}
 #videos{overflow:clip;perspective:1100px}
@@ -76,3 +76,29 @@ body{overflow-x:clip}
 @media(min-width:1050px){.section>.editorial-carousel,.news-track{max-width:68%}.editorial-carousel #news,.editorial-carousel #repo-list{max-width:none}}
 @media(max-width:760px){.carousel-controls button{width:44px;height:44px}.carousel-dot{width:28px;height:28px}.carousel-stage[data-deck=news]{padding:46px 5px}.carousel-stage[data-deck=repo]{padding:8px 7%}.carousel-stage[data-deck] .news-card{padding:20px!important}#video-list .video-card{transform:translate3d(calc(var(--video-x,0px)*.5),var(--video-y,0px),0) rotate(calc(var(--video-rot,0deg)*.7)) scale(calc(.9 + var(--video-reveal,1)*.1))}}
 @media(prefers-reduced-motion:reduce){.carousel-stage[data-deck]{mask-image:none;padding:0}.carousel-stage[data-deck] article{transform:none!important;filter:none!important}.hero > *,.section-heading h2,.section-heading .eyebrow,.section-heading .channel-link,#video-list .video-card{opacity:1!important;transform:none!important}}
+
+/* R09.3 — staggered construction and stable tool deck. */
+@keyframes title-bloop{0%,100%{scale:1}12%{scale:1.024 .985}25%{scale:.992 1.022}38%{scale:1.009 .995}52%,88%{scale:1}}
+.hero h1,.section-heading h2{transform-origin:left center;animation:title-bloop 4.8s ease-in-out infinite;animation-play-state:paused}
+.hero h1.bloop-visible,.section-heading h2.bloop-visible{animation-play-state:running}
+.hero>.otto-label,.section-heading .status,.section>.toolbar,.section>.results,.tool-carousel .carousel-controls,.tool-carousel .carousel-stage,.tool-carousel .carousel-dots,.tool-carousel .carousel-select{opacity:var(--text-reveal,1);transform:translateY(var(--text-y,0px))}
+.section .toolbar:focus-within,.section .carousel-controls:focus-within,.tool-carousel .carousel-stage:focus-within,.section .carousel-select:focus{opacity:1;transform:none}
+.news-wheel>.carousel-stage,.news-wheel>.carousel-controls,.news-wheel>.carousel-dots,.news-wheel>.carousel-select{opacity:var(--wheel-assembly,1)}
+.news-wheel:focus-within{--wheel-assembly:1!important}
+.carousel-stage[data-deck=repo]{align-items:stretch;padding:18px 8%;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);overflow:hidden}
+.carousel-stage[data-deck=repo] .news-card{align-self:stretch;display:flex;flex-direction:column;min-height:0;height:100%;gap:0;box-sizing:border-box;overflow-wrap:anywhere;backface-visibility:visible}
+.carousel-stage[data-deck=repo] .news-card h3{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.12;letter-spacing:-.035em;margin:14px 0 12px}
+.carousel-stage[data-deck=repo] .news-card .article-link{align-self:flex-start;margin-top:auto;padding-top:8px}
+.carousel-stage[data-deck=repo] .news-card p{margin:0 0 12px}
+#video-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+#video-list .video-card{padding:12px;border-radius:18px;min-width:0;align-self:start}
+#video-list .video-card img{border-radius:11px;aspect-ratio:16/9;object-fit:contain}
+#video-list .video-card h3{font-size:clamp(.9rem,1.35vw,1.12rem);line-height:1.3;letter-spacing:-.018em;margin:9px 0 6px;overflow-wrap:anywhere}
+#video-list .video-card .meta{font-size:10px;gap:5px}
+#video-list .video-card .article-link,#video-list .video-description{font-size:11px}
+#video-list .video-card .article-link{margin-top:7px}
+#video-list .video-description p{font-size:11px;line-height:1.5}
+@media(min-width:1050px){#video-list{grid-template-columns:repeat(3,minmax(0,1fr))}#otto-stage{opacity:.9}body[data-radar-mode=news] #otto-stage,body[data-radar-mode=repo] #otto-stage,body[data-radar-mode=video] #otto-stage{opacity:.82}}
+@media(max-width:760px){.carousel-stage[data-deck=repo]{padding:12px 5%}#video-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#video-list .video-card{padding:9px;border-radius:14px}#video-list .video-card img{border-radius:8px}#video-list .video-card h3{font-size:14px}}
+@media(max-width:340px){#video-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hero h1,.section-heading h2{animation:none!important;scale:1!important}.hero>.otto-label,.section-heading .status,.section>.toolbar,.section>.results,.tool-carousel .carousel-controls,.tool-carousel .carousel-stage,.tool-carousel .carousel-dots,.tool-carousel .carousel-select{opacity:1!important;transform:none!important}.news-wheel{--wheel-assembly:1!important}}

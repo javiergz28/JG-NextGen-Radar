@@ -66,8 +66,8 @@ function drawDeck(deck,position){
     const card=cards[i],d=i-deck.position,a=Math.abs(d),active=i===deck.index;
     const near=a<=1.6;
     const theta=Math.max(-1.6,Math.min(1.6,d))*Math.PI/3;
-    const shift=Math.sin(theta)*(vertical?92:101);
-    const scale=1-Math.min(a,1.5)*.20;
+    const shift=vertical?Math.sin(theta)*92:d*100;
+    const scale=vertical?1-Math.min(a,1.5)*.20:1;
     const rot=d*(vertical?-38:-31);
     card.classList.toggle("carousel-current",active);
     card.classList.toggle("carousel-neighbor",!active&&near);
@@ -76,7 +76,7 @@ function drawDeck(deck,position){
     card.style.zIndex=String(10-Math.round(a*5));
     card.style.opacity=String(still?(active?1:0):Math.max(0,1-a*.54));
     card.style.filter=still?"none":"blur("+Math.min(a,1.5)*3.3+"px)";
-    card.style.transform=still?"none":(vertical?"translate3d(0,"+shift+"%,"+(-a*105)+"px) rotateX("+rot+"deg)":"translate3d("+shift+"%,0,"+(-a*80)+"px) rotateY("+(-rot)+"deg)")+" scale("+scale+")";
+    card.style.transform=still?"none":(vertical?"translate3d(0,"+shift+"%,"+(-a*105)+"px) rotateX("+rot+"deg)":"translate3d("+shift+"%,0,0)")+" scale("+scale+")";
   }
   if(previous!==deck.index){
     shell.querySelector(".carousel-count").textContent=String(deck.index+1).padStart(2,"0")+" / "+String(n).padStart(2,"0");
@@ -155,17 +155,32 @@ function updateFocus(){
 function layoutTop(node){let y=0;for(let e=node;e;e=e.offsetParent)y+=e.offsetTop;return y}
 function updateEntrances(){
   const still=reduceMotion.matches,h=innerHeight;
-  const texts=document.querySelectorAll(".hero > .eyebrow,.hero > h1,.hero > p,.hero > .primary,.hero > .hero-counts,.section-heading h2,.section-heading .eyebrow,.section-heading .channel-link");
-  for(const node of texts){
+  function reveal(node,delay=0,distance=45){
     const top=layoutTop(node)-scrollY,bottom=top+node.offsetHeight;
-    const enter=clamp((h*.96-top)/(h*.32)),exit=clamp((bottom-h*.06)/(h*.24));
+    const enter=clamp((h*(.98-delay)-top)/(h*.30)),exit=clamp((bottom-h*.035)/(h*.21));
     const value=still?1:Math.min(enter,exit);
     node.style.setProperty("--text-reveal",value);
-    node.style.setProperty("--text-y",still?"0px":((1-enter)*32-(1-exit)*38)+"px");
+    node.style.setProperty("--text-y",still?"0px":((1-enter)*distance-(1-exit)*distance*.85)+"px");
+    if(node.matches("h1,h2"))node.classList.toggle("bloop-visible",!still&&top<h&&bottom>0);
   }
+  const selectors=[
+    [".hero > .eyebrow",0],[".hero > h1",.025],[".hero > p",.055],
+    [".hero > .primary",.075],[".hero > .hero-counts",.095],[".hero > .otto-label",.075],
+    [".section-heading .eyebrow",0],[".section-heading h2",.025],
+    [".section-heading .channel-link",.055],[".section-heading .status",.06],
+    [".section > .toolbar",.065],[".section > .results",.085],
+    [".tool-carousel .carousel-controls",.045],[".tool-carousel .carousel-stage",.06],
+    [".tool-carousel .carousel-dots",.10],[".tool-carousel .carousel-select",.10]
+  ];
+  for(const [selector,delay] of selectors)for(const node of document.querySelectorAll(selector))reveal(node,delay);
+  // The approved sticky wheel keeps all of its geometry and continuous rotation.
+  // Its controls reveal with the section, without translating the sticky container.
+  const wheel=document.querySelector(".news-wheel"),tr=track.getBoundingClientRect();
+  const entry=still?1:clamp((h*.99-tr.top)/(h*.32));
+  wheel.style.setProperty("--wheel-assembly",entry);
   const cards=[...document.querySelectorAll("#video-list .video-card")];
   cards.forEach((card,i)=>{
-    const top=layoutTop(card)-scrollY,bottom=top+card.offsetHeight,delay=(i%3)*.055;
+    const top=layoutTop(card)-scrollY,bottom=top+card.offsetHeight,delay=(i%4)*.045;
     const enter=clamp((h*(.98-delay)-top)/(h*.38)),exit=clamp((bottom-h*.025)/(h*.25));
     const v=still?1:Math.min(enter,exit),dir=i%2===0?-1:1;
     card.style.setProperty("--video-reveal",v);
