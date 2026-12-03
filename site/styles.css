@@ -4,3 +4,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 @media(max-width:390px){.topbar{flex-wrap:wrap;justify-content:center}.topbar nav{width:100%;justify-content:center}.topbar nav a{padding:6px 10px}}
+
+.channel-link{display:inline-block;margin-top:12px;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:4px}.video-description{font-size:13px;color:var(--muted)}.video-description summary{cursor:pointer}.video-description p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}.video-card img{object-fit:contain;background:#151719}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T21:27:26.991632Z",
+  "updatedAt": "2026-12-03T21:45:37.552975Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -25,7 +25,58 @@
       ]
     }
   ],
-  "videos": [],
+  "videos": [
+    {
+      "id": "youtube:VvXm-tC58yU",
+      "videoId": "VvXm-tC58yU",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "¿Ya estamos viviendo la singularidad tecnológica? Elon Musk y el futuro de la IA",
+      "url": "https://www.youtube.com/watch?v=VvXm-tC58yU",
+      "thumbnail": "https://i3.ytimg.com/vi/VvXm-tC58yU/hqdefault.jpg",
+      "description": "¿Ya estamos viviendo la singularidad tecnológica? Elon Musk afirma que la superinteligencia ha llegado. En este microdocumental exploramos sus declaraciones, el origen de la hipótesis, los avances recientes de la IA y lo que podrían significar para la ciencia, el trabajo y la educación.\n\nLa singularidad es una hipótesis, no un hecho científico establecido. La demostración matemática mencionada fue anunciada y está bajo revisión.\n\nJG Next Gen: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nTambién disponible desde los enlaces del perfil del canal.\n\nFuentes y referencias:\n• Elon Musk, X, 22/11/2026: https://x.com/elonmusk/status/2124464633490850164\n• Levent Alpöge, 20/11/2026: https://alpo.ge/remark.pdf\n• Associated Press, 21/11/2026: https://apnews.com/article/4fe8b69a891f160f9e7f0c85af8c55c8\n• I. J. Good, 1965: https://doi.org/10.1016/S0065-2458%2808%2960418-0\n• Vernor Vinge, 1993: https://ntrs.nasa.gov/citations/19940022856\n• Ray Kurzweil, 2024: https://www.writingsbyraykurzweil.com/a-singularity-q-a\n• Stanford AI Index 2026: https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance\n• METR, 20/11/2026: https://metr.org/blog/2026-11-20-q4-2026-capability-update/\n• International AI Safety Report 2026: https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026\n• Grace et al., 2024: https://arxiv.org/abs/2401.02843\n\nCréditos de archivo:\nElon Musk: Daniel Oberhaus, CC BY 2.0; recorte y tratamiento de color: https://commons.wikimedia.org/wiki/File:Elon_Musk_(33377877458).jpg\nLicencia: https://creativecommons.org/licenses/by/2.0/\nBernhard Riemann: dominio público, https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg\nENIAC: U.S. Army, dominio público, https://commons.wikimedia.org/wiki/File:Classic_shot_of_the_ENIAC_(full_resolution).jpg\n\nGuion, motion graphics y música originales. Narración con clon autorizado de mi propia voz (ElevenLabs). Portada con retrato editado mediante IA.\n\n#InteligenciaArtificial #SingularidadTecnológica #ElonMusk #AGI #Superinteligencia #JGNextGen #Shorts",
+      "publishedAt": "2026-12-03T13:10:13Z"
+    },
+    {
+      "id": "youtube:iUYEEDiU1rw",
+      "videoId": "iUYEEDiU1rw",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Hermes por dentro: así funcionan mis automatizaciones con IA y Python",
+      "url": "https://www.youtube.com/watch?v=iUYEEDiU1rw",
+      "thumbnail": "https://i2.ytimg.com/vi/iUYEEDiU1rw/hqdefault.jpg",
+      "description": "En el primer episodio te mostré cómo automatizo mi día. Ahora te muestro qué ocurre por dentro: a las 5 un cron de Hermes ejecuta un script de Python, consulta Gmail y Google Calendar por API y accede a Outlook mediante OAuth. Erni, mi asistente de IA, organiza la información y me envía un resumen a Telegram. También recibo un radar de noticias de IA con sus fuentes.\n\nEpisodio 1: https://youtu.be/cawNY-vgSYU\n\nTecnologías: Hermes Agent (Nous Research), Python (@ThePSF), Gmail y Google Calendar (Google Workspace), Outlook (@Microsoft365), OAuth, APIs, cron y Telegram.\nHermes: https://github.com/NousResearch/hermes-agent\nPython: https://www.python.org/\nPython Software Foundation: https://www.youtube.com/@ThePSF\nGoogle Workspace: https://www.youtube.com/user/GoogleApps\nMicrosoft 365: https://www.youtube.com/@Microsoft365\nTelegram: https://telegram.org/\nMi proyecto: https://javiergz28.github.io/JG-Soluciones-Informaticas/\n\n¿Qué parte te gustaría ver en un tutorial?\n\nCapítulos:\n00:00 Introducción\n00:14 Cron, Python y OAuth\n00:36 Erni y el resumen\n00:51 Radar IA\n\n#HermesAgent #Python #Automatizacion #AgentesIA #OAuth #InteligenciaArtificial #Telegram",
+      "publishedAt": "2026-12-02T10:15:30Z"
+    },
+    {
+      "id": "youtube:cawNY-vgSYU",
+      "videoId": "cawNY-vgSYU",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Así automatizo mi día con Hermes, Python e inteligencia artificial",
+      "url": "https://www.youtube.com/watch?v=cawNY-vgSYU",
+      "thumbnail": "https://i4.ytimg.com/vi/cawNY-vgSYU/hqdefault.jpg",
+      "description": "Cada mañana a las 5, mi sistema revisa Gmail, Outlook y Google Calendar. Un agente de IA analiza la información y me envía un resumen por Telegram.\n\nEn este video te cuento cómo organizo mis automatizaciones personales con Hermes Agent, scripts de Python, APIs y tareas programadas, y por qué no todo necesita inteligencia artificial.\n\nTecnologías: Hermes Agent (Nous Research), Gmail y Google Calendar (Google Workspace), Outlook (@Microsoft365), Python (@ThePSF), Telegram, APIs y cron.\n\nHermes: https://hermes-agent.nousresearch.com/\nPython: https://www.python.org/\nPython Software Foundation: https://www.youtube.com/@ThePSF\nGoogle Workspace: https://www.youtube.com/user/GoogleApps\nMicrosoft 365: https://www.youtube.com/@Microsoft365\nTelegram: https://telegram.org/\nMi proyecto: https://javiergz28.github.io/JG-Soluciones-Informaticas/\n\n¿Qué tarea repetitiva te gustaría automatizar? Mirá el segundo episodio, donde te muestro cómo funciona por dentro: https://youtu.be/iUYEEDiU1rw\n\nCapítulos:\n00:00 Mi rutina\n00:10 Automatización de las 5 AM\n00:27 Supervisión de procesos\n00:37 Cómo conecto Hermes, Python y las APIs\n00:48 Scripts e inteligencia artificial\n01:02 El resultado\n\n#HermesAgent #Automatizacion #InteligenciaArtificial #Python #AgentesIA #Productividad #Telegram",
+      "publishedAt": "2026-12-02T09:56:52Z"
+    },
+    {
+      "id": "youtube:jRq2oDqOaiU",
+      "videoId": "jRq2oDqOaiU",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Así creé una web 3D con ChatGPT, MCP y Blender",
+      "url": "https://www.youtube.com/watch?v=jRq2oDqOaiU",
+      "thumbnail": "https://i3.ytimg.com/vi/jRq2oDqOaiU/hqdefault.jpg",
+      "description": "¿Qué hay detrás de una web 3D creada con inteligencia artificial? Te muestro cómo conecté ChatGPT con Blender mediante MCP para construir CORE-01 y OTTO, y cómo llevé los modelos y animaciones a JG Next Gen.\n\nGitHub Pages y GitHub Actions permiten publicar y validar cambios. JavaScript y Canvas controlan el scroll de CORE-01; Three.js y WebGL dan vida a OTTO. Desktop Commander me ayudó a revisar y ajustar el proyecto en mis equipos.\n\nTecnologías: @OpenAI (ChatGPT), @BlenderOfficial (Blender y Cycles), @GitHub (Pages y Actions), MCP, Three.js, WebGL, Canvas, JavaScript, GLB, AVIF, WebP, Desktop Commander y @Elevenlabs (narración con mi propia voz clonada).\n\nVisitá el proyecto: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nTambién encontrás el acceso directo a la web en los enlaces del perfil de Atlas Indómito.\nDesktop Commander: https://desktopcommander.app/\nThree.js: https://threejs.org/\n\n¿Qué parte del proceso te gustaría que muestre en detalle?\n\n#InteligenciaArtificial #ChatGPT #MCP #Blender #DesarrolloWeb #ThreeJS #DesktopCommander #JGNextGen",
+      "publishedAt": "2026-12-02T08:48:06Z"
+    },
+    {
+      "id": "youtube:KvbiGJxZjhY",
+      "videoId": "KvbiGJxZjhY",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "De una idea a una experiencia web 3D | JG Next Gen #Shorts",
+      "url": "https://www.youtube.com/watch?v=KvbiGJxZjhY",
+      "thumbnail": "https://i4.ytimg.com/vi/KvbiGJxZjhY/hqdefault.jpg",
+      "description": "Detrás de cada idea hay pruebas, errores, decisiones y mucho aprendizaje. En este video comparto cómo transformé JG Soluciones Informáticas en JG Next Gen: una experiencia web interactiva con identidad visual renovada, animación 3D, scroll sincronizado y OTTO, mi personaje digital.\n\nExplorá el resultado: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nTambién encontrás el acceso directo a la web en los enlaces del perfil de Atlas Indómito.\n\nTecnologías: HTML, CSS, JavaScript, Blender (@BlenderOfficial), Three.js, WebGL, GitHub Pages y GitHub Actions (@GitHub), ChatGPT (@OpenAI) y MCP.\n\n¿Qué parte del proceso te gustaría conocer en profundidad?\n\n#JGNextGen #WebDevelopment #Blender #ThreeJS #JavaScript #WebGL #ChatGPT #MCP #GitHub #Shorts",
+      "publishedAt": "2026-11-29T12:07:58Z"
+    }
+  ],
   "repositories": [
     {
       "id": "repo:microsoft/playwright-mcp",

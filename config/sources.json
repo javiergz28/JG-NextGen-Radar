@@ -142,7 +142,10 @@
     }
   ],
   "youtube": {
-    "channelId": null
+    "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+    "handle": "@AtlasIndomito",
+    "displayName": "Atlas Indómito",
+    "syncMinutes": 30
   },
   "editorial": {
     "timezone": "America/Montevideo",

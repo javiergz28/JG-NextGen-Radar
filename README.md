@@ -23,7 +23,7 @@ GitHub es la referencia compartida. Antes de editar: `git pull --ff-only`. Despu
 - R01: arquitectura inicial, repositorio privado, validación.
 - R02: interfaz inicial V3.1, navegación, filtros, OTTO original en fondo fijo y translúcido. Interacción con noticias pendiente para etapa posterior.
 - R03: recopilación RSS/Atom, candidatos privados, deduplicación exacta. R04: contraste y verificación editorial pendientes.
-- R05: YouTube automático (ID oficial pendiente).
+- R05: feed público oficial del canal Atlas Indómito, sincronización programada.
 - R06–R08: Hermes, histórico, SEO, actualización y monitoreo.
 - R09: pruebas y aprobación.
 - R10: integración con web principal solo con autorización expresa.
@@ -41,3 +41,6 @@ Mínimo operativo: publicar al menos una noticia verificada cada día (fecha de 
 
 ## R04 — selección y publicación editorial
 `python3 scripts/editorial.py discover` consulta GitHub mediante gh autenticado, guarda candidatos privados en .cache/repositories.json (sin instalar proyectos). `python3 scripts/editorial.py publish --review -` acepta decisiones editoriales explícitas JSON por stdin, enlaza los candidatos con sus fuentes originales, exige evidencia y evita duplicados exactos. `python3 scripts/editorial.py status` controla el mínimo diario en Uruguay. La primera edición se revisó manualmente con fuentes primarias y README; no se afirma que exista verificación factual autónoma. La capa de IA, contraste semántico, reserva verificada y alertas/reintentos programados todavía deben integrarse en R06/R08. Las fechas de publicación del Radar y de las fuentes son independientes.
+
+## R05 — YouTube
+Canal público confirmado: @AtlasIndomito, UC95R9lT2fOMIePGS2FTS0rA. Ejecutar `python3 scripts/youtube.py` para sincronizar títulos, descripciones, miniaturas, fechas y enlaces. Se utiliza el feed oficial de publicaciones recientes (no es un histórico completo del canal ni incluye videos privados/programados). La lista refleja el último feed válido; ante fallo o respuesta vacía inesperada se conserva la última versión. GitHub Actions sincroniza cada 30 minutos (horarios aproximados, sujeto a disponibilidad/cuota de Actions del repo privado); actualiza únicamente radar.json si cambia, sin forzar push ante conflictos. No despliega GitHub Pages. Para vista previa local ejecutar `python3 -m http.server 8765 --bind 127.0.0.1 --directory site` y abrir http://127.0.0.1:8765/.

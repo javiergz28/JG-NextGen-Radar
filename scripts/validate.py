@@ -50,7 +50,11 @@ def validate(config,data):
                 check(all(item.get(k) for k in ("license","summary","useCase","requirements","caution","reviewNote","readmeUrl")),"Missing repository review")
                 check(item["license"]!="NOASSERTION" and date(item["lastPushAt"]) and https(item["readmeUrl"]),"Invalid repo metadata")
             else:
-                check(urlsplit(item["url"]).hostname in ("youtube.com","www.youtube.com","youtu.be"),"Invalid YouTube URL")
+                check(item.get("channelId")==config["youtube"]["channelId"],"Wrong YouTube channel")
+                check(item["url"]=="https://www.youtube.com/watch?v="+item["videoId"],"Invalid YouTube URL")
+                check(item["id"]=="youtube:"+item["videoId"],"Invalid video ID")
+                check(https(item["thumbnail"]) and urlsplit(item["thumbnail"]).hostname.endswith(".ytimg.com"),"Invalid thumbnail")
+                check(isinstance(item["description"],str),"Invalid description")
     if ids: check(data["updatedAt"] is not None,"Missing update date")
     return True
 
