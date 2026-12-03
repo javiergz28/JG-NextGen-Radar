@@ -24,10 +24,33 @@ try{
   const mixer=gltf.animations.length?new THREE.AnimationMixer(model):null;
   const clip=gltf.animations[0];
   if(mixer){mixer.clipAction(clip).play();mixer.setTime(0);}
-  const eyes=["CTRL_EYE_L","CTRL_EYE_R"].map(name=>({node:model.getObjectByName(name),blink:clip?.tracks.find(t=>t.name===name+".scale")?.createInterpolant()}));
-  const poses={idle:{yaw:.04,pitch:0,roll:0,x:0,y:0,energy:0,eyeL:1,eyeR:1,phase:.10},news:{yaw:-.19,pitch:.025,roll:-.025,x:-.025,y:-.018,energy:1,eyeL:.88,eyeR:.88,phase:.34},repo:{yaw:-.11,pitch:-.075,roll:.07,x:.018,y:.022,energy:.7,eyeL:.78,eyeR:1,phase:.60},video:{yaw:-.04,pitch:.03,roll:-.045,x:-.01,y:.008,energy:.9,eyeL:.62,eyeR:.62,phase:.80}};
+  // Runtime expressions use the original eyes, controls, geometry and cyan material.
+  model.updateMatrixWorld(true);
+  const eyes=["CTRL_EYE_L","CTRL_EYE_R"].map(name=>{
+    const node=model.getObjectByName(name),blink=clip?.tracks.find(t=>t.name===name+".scale")?.createInterpolant();
+    if(!node)return {node,blink};
+    let smile;node.traverse(o=>{if(o.isMesh&&!smile)smile=o});
+    if(!smile||Array.isArray(smile.material))return {node,blink};
+    smile.geometry.computeBoundingBox();
+    const center=node.worldToLocal(smile.localToWorld(smile.geometry.boundingBox.getCenter(new THREE.Vector3())));
+    const extent=smile.geometry.boundingBox.getSize(new THREE.Vector3());
+    smile.material=smile.material.clone();
+    const ringMaterial=smile.material.clone();
+    for(const m of [smile.material,ringMaterial]){m.transparent=true;m.depthWrite=false;}
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(extent.x*.37,extent.x*.073,12,40),ringMaterial);
+    ring.position.copy(center);ring.position.z+=extent.z*.38;
+    ring.visible=false;node.add(ring);
+    return {node,blink,smile,ring};
+  });
+  const tips=Array.from({length:6},(_,i)=>model.getObjectByName("T0"+(i+1)+"_TIP")).filter(Boolean);
+  const poses={
+    idle:{yaw:.04,pitch:0,roll:0,x:0,y:0,energy:0,eyeL:1,eyeR:1,ring:0,phase:.10,gesture:0},
+    news:{yaw:-.13,pitch:-.09,roll:-.025,x:-.025,y:.055,energy:1.1,eyeL:1.35,eyeR:1.35,ring:1,phase:.34,gesture:.12},
+    repo:{yaw:-.14,pitch:.07,roll:.12,x:.018,y:.025,energy:.65,eyeL:.72,eyeR:.98,ring:1,phase:.60,gesture:.075},
+    video:{yaw:-.04,pitch:-.025,roll:-.07,x:-.01,y:.025,energy:.9,eyeL:.78,eyeR:.78,ring:0,phase:.80,gesture:.16}
+  };
   const target={...poses.idle};
-  stage.dataset.pose="idle";
+  stage.dataset.pose="idle";stage.dataset.expression="relaxed";stage.dataset.eyeRig=eyes.every(e=>e.ring)?"expression-ready":"original";
   const current={...target};
   let stopped=false,frame=0,last=0;
   function resize(){
@@ -47,7 +70,7 @@ try{
     target.yaw+=d.active?(slide-.5)*.09:0;
     target.pitch+=d.active?THREE.MathUtils.clamp((d.relative||0)*.09,-.05,.05):0;
     target.roll+=d.active?(slide-.5)*.06:0;
-    stage.dataset.pose=mode;
+    stage.dataset.pose=mode;stage.dataset.expression=({idle:"relaxed",news:"surprised",repo:"curious",video:"happy"})[mode];
     if(reduced.matches)draw(0,true);
   }
   function draw(t,still=false){
@@ -57,7 +80,18 @@ try{
     const phase=THREE.MathUtils.clamp(current.phase+(still?0:Math.sin(t*.0012)*.038),.02,.97);
     const poseTime=clip?phase*clip.duration:0;
     if(mixer&&clip.duration>0)mixer.setTime(still?0:poseTime);
-    eyes.forEach(({node,blink},i)=>{if(!node)return;const v=still?1:(blink?.evaluate(poseTime)?.[1]??1);node.scale.y=Math.max(.16,v*(i===0?current.eyeL:current.eyeR));});
+    eyes.forEach(({node,blink,smile,ring},i)=>{
+      if(!node)return;
+      const v=still?1:(blink?.evaluate(poseTime)?.[1]??1),expression=i===0?current.eyeL:current.eyeR;
+      node.scale.y=Math.max(.16,(current.ring>.5?Math.max(.85,v):v)*expression);
+      if(smile&&ring){
+        const amount=THREE.MathUtils.clamp(current.ring,0,1);
+        smile.visible=amount<.98;smile.material.opacity=1-amount;
+        ring.visible=amount>.02;ring.material.opacity=amount;
+        ring.rotation.z=(i===0?1:-1)*current.roll*.65;
+      }
+    });
+    if(mixer&&!still)tips.forEach((tip,i)=>tip.rotateZ(Math.sin(t*.0019+i*.7)*current.gesture));
     holder.position.x=still?0:current.x*size.x;
     holder.position.y=(still?0:Math.sin(t*.00075)*size.y*.021)+current.y*size.y;
     holder.rotation.set(still?0:current.pitch,still?0:current.yaw+Math.sin(t*.00035)*.025,still?0:current.roll);

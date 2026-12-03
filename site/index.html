@@ -13,29 +13,29 @@
 <meta name="theme-color" content="#141617">
 <title>AI Radar | JG Next Gen</title>
 <link rel="icon" href="./assets/favicon.png">
-<link rel="stylesheet" href="./styles.css?v=r09b">
+<link rel="stylesheet" href="./styles.css?v=r09c">
 <script type="importmap">{"imports":{"three":"./assets/three/build/three.module.js"}}</script>
-<script src="./app.js?v=r09b" defer></script>
-<script type="module" src="./otto.js?v=r09b"></script>
+<script src="./app.js?v=r09c" defer></script>
+<script type="module" src="./otto.js?v=r09c"></script>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><div class="halo"></div><div id="otto-stage" data-state="loading"><img src="./assets/otto-fallback.png" alt="" class="otto-fallback"></div></div>
 <header class="topbar">
 <a class="brand" href="#inicio" aria-label="JG Next Gen, inicio"><img src="./assets/logo.svg" alt=""><span>JG NEXT GEN <small>AI RADAR</small></span></a>
 <nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#noticias">Radar</a><a href="#repositorios">Repos</a><a href="#videos">Videos</a></nav>
-<span class="version">V3.1</span>
+
 </header>
 <main id="inicio">
 <section class="hero">
-<div class="eyebrow"><i></i> INTELIGENCIA ARTIFICIAL / RADAR</div>
+<div class="eyebrow"><i></i> INTELIGENCIA ARTIFICIAL</div>
 <h1>El futuro,<br>en tu radar<span>.</span></h1>
-<p>Explorá las novedades que realmente importan. Información contrastada, investigación y contenido original de JG Next Gen.</p>
+<p>Explorá las novedades que realmente importan. Noticias, herramientas y contenido original de JG Next Gen.</p>
 <a class="primary" href="#noticias">Explorar radar <span aria-hidden="true">↓</span></a>
 <div class="hero-counts glass"><a href="#noticias"><strong id="total-news">–</strong><span>Noticias</span></a><a href="#repositorios"><strong id="total-repos">–</strong><span>Repositorios</span></a><a href="#videos"><strong id="total-videos">–</strong><span>Videos</span></a></div>
 <div class="otto-label"><span class="pulse"></span> OTTO <small> / Guía del radar</small></div>
 </section>
 <section id="noticias" class="section">
-<div class="section-heading"><div><span class="eyebrow">01 / ACTUALIDAD</span><h2>Descubrí lo nuevo.</h2></div><span id="status" class="status" role="status">Cargando…</span></div>
+<div class="section-heading"><div><span class="eyebrow">ACTUALIDAD</span><h2>Descubrí lo nuevo.</h2></div><span id="status" class="status" role="status">Cargando…</span></div>
 <div class="toolbar glass">
 <div class="filters" role="group" aria-label="Filtrar por fecha"><button type="button" data-period="all" aria-pressed="true">Todo</button><button type="button" data-period="today" aria-pressed="false">Hoy</button><button type="button" data-period="week" aria-pressed="false">Esta semana</button></div>
 <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar novedades" aria-label="Buscar noticias"></label>
@@ -43,23 +43,21 @@
 <label class="category"><select id="archive-date" aria-label="Fecha del acontecimiento"><option value="">Histórico por fecha</option></select></label>
 </div>
 <p class="results" id="news-count" aria-live="polite"></p>
-<div class="editorial-carousel news-wheel" data-carousel="news" aria-label="Rueda de noticias">
+<div id="news-track" class="news-track"><div class="editorial-carousel news-wheel" data-carousel="news" aria-label="Rueda de noticias">
 <div class="carousel-controls"><button type="button" data-step="-1" aria-label="Noticia anterior">↑</button><span class="carousel-count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Noticia siguiente">↓</button></div>
-<button class="wheel-preview wheel-prev" type="button" data-step="-1"><span>ANTERIOR</span><strong></strong></button>
 <div id="news" class="feed carousel-stage" aria-live="polite"></div>
-<button class="wheel-preview wheel-next" type="button" data-step="1"><span>SIGUIENTE</span><strong></strong></button>
 <div class="carousel-dots" aria-label="Elegir noticia"></div>
-</div>
+</div></div>
 </section>
-<section id="repositorios" class="section"><div class="section-heading"><div><span class="eyebrow">02 / OPEN SOURCE</span><h2>Herramientas que valen la pena.</h2></div></div><div class="toolbar glass"><label class="search"><span aria-hidden="true">⌕</span><input id="repo-search" type="search" placeholder="Buscar herramientas" aria-label="Buscar repositorios"></label><span id="repo-count" class="results" aria-live="polite"></span></div><div class="editorial-carousel tool-carousel" data-carousel="repo" aria-label="Carrusel de herramientas">
+<section id="repositorios" class="section"><div class="section-heading"><div><span class="eyebrow">OPEN SOURCE</span><h2>Herramientas que valen la pena.</h2></div></div><div class="toolbar glass"><label class="search"><span aria-hidden="true">⌕</span><input id="repo-search" type="search" placeholder="Buscar herramientas" aria-label="Buscar repositorios"></label><span id="repo-count" class="results" aria-live="polite"></span></div><div class="editorial-carousel tool-carousel" data-carousel="repo" aria-label="Carrusel de herramientas">
 <div class="carousel-controls"><button type="button" data-step="-1" aria-label="Herramienta anterior">←</button><span class="carousel-count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Herramienta siguiente">→</button></div>
 <div id="repo-list" class="feed carousel-stage"></div><div class="carousel-dots" aria-label="Elegir herramienta"></div></div></section>
 <section id="videos" class="section">
-<div class="section-heading"><div><span class="eyebrow">03 / CONTENIDO ORIGINAL</span><h2>Desde nuestro canal.</h2><a class="channel-link" href="https://www.youtube.com/@AtlasIndomito" target="_blank" rel="noopener noreferrer">Atlas Indómito · YouTube ↗</a></div></div>
+<div class="section-heading"><div><span class="eyebrow">NUESTRO CANAL</span><h2>Desde nuestro canal.</h2><a class="channel-link" href="https://www.youtube.com/@AtlasIndomito" target="_blank" rel="noopener noreferrer">Atlas Indómito · YouTube ↗</a></div></div>
 <div id="video-list" class="video-grid"></div>
 </section>
 </main>
-<aside id="otto-guide" class="otto-guide" data-active="false" aria-label="Guía contextual de OTTO"><div class="guide-meta"><span><i class="pulse"></i><span id="guide-kind">OTTO / GUÍA DEL RADAR</span></span><span id="guide-index"></span></div><p id="guide-title">Explorá el radar</p><a id="guide-link" href="#noticias">Ir al contenido ↗</a><div class="guide-track" aria-hidden="true"><div id="guide-progress"></div></div></aside>
-<footer><a href="#inicio">JG NEXT GEN / AI RADAR</a><span>Fuentes trazables · Desarrollo V3.1</span><a href="#inicio">Volver arriba ↑</a></footer>
+<aside id="otto-guide" class="otto-guide" data-active="false" aria-label="Guía contextual de OTTO"><div class="guide-meta"><span><i class="pulse"></i><span id="guide-kind">OTTO</span></span><span id="guide-index"></span></div><p id="guide-title">Explorá el radar</p><a id="guide-link" href="#noticias">Ir al contenido ↗</a><div class="guide-track" aria-hidden="true"><div id="guide-progress"></div></div></aside>
+<footer><a href="#inicio">JG NEXT GEN / AI RADAR</a><span>Noticias y herramientas con fuentes originales</span><a href="#inicio">Volver arriba ↑</a></footer>
 </body>
 </html>
