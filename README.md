@@ -1,0 +1,31 @@
+# JG Next Gen | AI Radar
+
+Proyecto independiente, en desarrollo. La web principal no forma parte de este repositorio.
+
+## Desarrollo local
+```sh
+python3 -m http.server 8765 --directory site
+```
+Abrir http://localhost:8765. Para validar: `python3 scripts/validate.py`.
+
+## Arquitectura
+- `site/`: interfaz estática y datos editoriales publicados. Sin framework ni dependencias instaladas en esta fase.
+- `config/sources.json`: catálogo editable de fuentes autorizadas; las URLs son puntos de referencia, no adaptadores de ingesta verificados todavía.
+- `scripts/validate.py`: comprobación de estructura y referencias.
+- `.github/workflows/validate.yml`: validación de cambios; no publica la web ni modifica otros repositorios.
+
+Flujo previsto: fuentes → recopilación → contraste y revisión editorial → datos públicos → interfaz. YouTube se incorporará desde el canal oficial mediante feed o API; Hermes podrá producir datos sin acceso al sitio principal. Los secretos se guardarán fuera del repositorio. No publicar rumores ni convertir afirmaciones corporativas o preprints en hechos comprobados; registrar fuente original, fecha del hecho, evidencia y correcciones. La lista de fuentes y las frecuencias son configurables; no hay cuotas editoriales rígidas.
+
+## Sincronización
+GitHub es la referencia compartida. Antes de editar: `git pull --ff-only`. Después de validar: `git add <archivos>`, `git commit -m "..." `, `git push`. Si hay cambios divergentes, revisar y resolver sin sobrescribir trabajo local. No se crean copias de seguridad paralelas ni artefactos de compilación versionados. Cualquier otro editor puede clonar el mismo repositorio con acceso autorizado.
+
+## Checkpoints
+- R01: arquitectura inicial, repositorio privado, validación.
+- R02: diseño V3.1 y navegación, OTTO original.
+- R03–R04: fuentes y verificación editorial.
+- R05: YouTube automático (ID oficial pendiente).
+- R06–R08: Hermes, histórico, SEO, actualización y monitoreo.
+- R09: pruebas y aprobación.
+- R10: integración con web principal solo con autorización expresa.
+
+No hay noticias inventadas, ni integración activa, ni publicación pública en R01. El diseño actual es una base técnica, no el diseño aprobado.
