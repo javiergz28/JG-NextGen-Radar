@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Selección diaria de inteligencia artificial, repositorios útiles y videos de JG Next Gen.">
+<meta property="og:title" content="AI Radar | JG Next Gen">
+<meta property="og:description" content="Noticias de IA con fuentes originales, herramientas open source y videos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://javiergz28.github.io/JG-NextGen-Radar/">
+<link rel="canonical" href="https://javiergz28.github.io/JG-NextGen-Radar/">
 <meta name="theme-color" content="#141617">
 <title>AI Radar | JG Next Gen</title>
 <link rel="icon" href="./assets/favicon.png">
@@ -25,18 +31,21 @@
 <h1>El futuro,<br>en tu radar<span>.</span></h1>
 <p>Explorá las novedades que realmente importan. Información contrastada, investigación y contenido original de JG Next Gen.</p>
 <a class="primary" href="#noticias">Explorar radar <span aria-hidden="true">↓</span></a>
+<div class="hero-counts glass"><a href="#noticias"><strong id="total-news">–</strong><span>Noticias</span></a><a href="#repositorios"><strong id="total-repos">–</strong><span>Repositorios</span></a><a href="#videos"><strong id="total-videos">–</strong><span>Videos</span></a></div>
 <div class="otto-label"><span class="pulse"></span> OTTO <small> / Guía del radar</small></div>
 </section>
 <section id="noticias" class="section">
 <div class="section-heading"><div><span class="eyebrow">01 / ACTUALIDAD</span><h2>Descubrí lo nuevo.</h2></div><span id="status" class="status" role="status">Cargando…</span></div>
 <div class="toolbar glass">
-<div class="filters" role="group" aria-label="Filtrar por fecha"><button type="button" data-period="all" aria-pressed="true">Todo</button><button type="button" data-period="today" aria-pressed="false">Hoy</button><button type="button" data-period="week" aria-pressed="false">7 días</button></div>
+<div class="filters" role="group" aria-label="Filtrar por fecha"><button type="button" data-period="all" aria-pressed="true">Todo</button><button type="button" data-period="today" aria-pressed="false">Hoy</button><button type="button" data-period="week" aria-pressed="false">Esta semana</button></div>
 <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar novedades" aria-label="Buscar noticias"></label>
 <label class="category"><select id="category" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select></label>
+<label class="category"><select id="archive-date" aria-label="Fecha del acontecimiento"><option value="">Histórico por fecha</option></select></label>
 </div>
+<p class="results" id="news-count" aria-live="polite"></p>
 <div id="news" class="feed" aria-live="polite"></div>
 </section>
-<section id="repositorios" class="section"><div class="section-heading"><div><span class="eyebrow">02 / OPEN SOURCE</span><h2>Herramientas que valen la pena.</h2></div></div><div id="repo-list" class="feed"></div></section>
+<section id="repositorios" class="section"><div class="section-heading"><div><span class="eyebrow">02 / OPEN SOURCE</span><h2>Herramientas que valen la pena.</h2></div></div><div class="toolbar glass"><label class="search"><span aria-hidden="true">⌕</span><input id="repo-search" type="search" placeholder="Buscar herramientas" aria-label="Buscar repositorios"></label><span id="repo-count" class="results" aria-live="polite"></span></div><div id="repo-list" class="feed"></div></section>
 <section id="videos" class="section">
 <div class="section-heading"><div><span class="eyebrow">03 / CONTENIDO ORIGINAL</span><h2>Desde nuestro canal.</h2><a class="channel-link" href="https://www.youtube.com/@AtlasIndomito" target="_blank" rel="noopener noreferrer">Atlas Indómito · YouTube ↗</a></div></div>
 <div id="video-list" class="video-grid"></div>

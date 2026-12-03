@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T21:45:37.552975Z",
+  "updatedAt": "2026-12-03T22:53:50.617616Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -21,6 +21,72 @@
           "name": "OpenAI",
           "url": "https://openai.com/index/how-we-measure-alignment",
           "supports": "Fecha, descripción de los tres métodos y limitaciones reconocidas por la empresa."
+        }
+      ]
+    },
+    {
+      "id": "1e64b36b869d8d72f4a236f7",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "title": "OpenAI y Salesforce amplían su integración con agentes de IA",
+      "summary": "OpenAI anunció la ampliación de su colaboración con Salesforce. El complemento actualizado, en beta, incorpora flujos comerciales, de marketing y de gestión de ingresos a ChatGPT, además de permitir delegar tareas continuas a dots.",
+      "impact": "Puede facilitar la automatización de seguimientos comerciales y la preparación de reuniones dentro de un CRM. La disponibilidad depende de la configuración y del acceso a los productos correspondientes.",
+      "category": "Agentes y automatización",
+      "publishedAt": "2026-12-03T22:53:50.617616Z",
+      "sourcePublishedAt": "2026-12-02T01:05:00Z",
+      "eventDate": "2026-12-02",
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Anuncio primario de OpenAI fechado el 2 de diciembre; las capacidades se atribuyen a la empresa y no se han probado de forma independiente.",
+      "sources": [
+        {
+          "id": "openai",
+          "name": "OpenAI",
+          "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+          "supports": "Fecha oficial, ampliación de la colaboración, beta y flujos de Salesforce."
+        }
+      ]
+    },
+    {
+      "id": "aefb1c9234289f7ff7c5148a",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma",
+      "title": "Google DeepMind presenta CellGemma para investigar respuestas celulares",
+      "summary": "DeepMind presentó un modelo abierto que predice respuestas de células humanas a posibles tratamientos. La compañía informa que, junto con colaboradores académicos, identificó candidatos que sensibilizaron células tumorales resistentes en pruebas de laboratorio.",
+      "impact": "Puede ayudar a priorizar experimentos biológicos. Los resultados de laboratorio no equivalen a eficacia clínica ni a un tratamiento aprobado.",
+      "category": "Investigación",
+      "publishedAt": "2026-12-03T22:53:50.617616Z",
+      "sourcePublishedAt": "2026-12-01T17:00:00Z",
+      "eventDate": "2026-12-01",
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Publicación oficial de DeepMind del 1 de diciembre; resultados de laboratorio atribuidos a sus autores, sin afirmar validación clínica.",
+      "sources": [
+        {
+          "id": "deepmind",
+          "name": "Google DeepMind",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma",
+          "supports": "Presentación de CellGemma, objetivo y resultados de laboratorio comunicados por los autores."
+        }
+      ]
+    },
+    {
+      "id": "47bb3376ffa7931ebf733622",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed",
+      "title": "Mistral lanza Clipstral para buscar imágenes, videos y texto",
+      "summary": "Mistral presentó un modelo multimodal de aproximadamente 1,2 mil millones de parámetros que representa imágenes, videos y texto multilingüe en un mismo espacio vectorial. Sus pesos y código de inferencia se ofrecen bajo Apache 2.0.",
+      "impact": "Permite explorar búsquedas por significado en bibliotecas multimedia, catálogos de productos y archivos audiovisuales. Las comparaciones de rendimiento provienen del fabricante.",
+      "category": "Modelos y open source",
+      "publishedAt": "2026-12-03T22:53:50.617616Z",
+      "sourcePublishedAt": "2026-11-30T12:00:18Z",
+      "eventDate": "2026-11-30",
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Anuncio oficial de Mistral del 30 de noviembre; no se reproducen afirmaciones de superioridad sin evaluación independiente.",
+      "sources": [
+        {
+          "id": "mistral",
+          "name": "Mistral AI",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed",
+          "supports": "Fecha, modalidad, tamaño aproximado y licencia publicada."
         }
       ]
     }
@@ -94,6 +160,40 @@
       "reviewNote": "README original y metadatos públicos de GitHub revisados; licencia Apache-2.0 y actividad reciente comprobadas.",
       "editorialStatus": "verified",
       "publishedAt": "2026-12-03T21:27:26.991632Z"
+    },
+    {
+      "id": "repo:microsoft/markitdown",
+      "name": "microsoft/markitdown",
+      "url": "https://github.com/microsoft/markitdown",
+      "license": "MIT",
+      "language": "Python",
+      "lastPushAt": "2026-12-03T04:59:30Z",
+      "readmeUrl": "https://github.com/microsoft/markitdown/blob/main/README.md",
+      "title": "MarkItDown",
+      "summary": "Utilidad de Microsoft en Python para convertir documentos y archivos a Markdown, destinada a flujos de análisis de texto y modelos de lenguaje.",
+      "useCase": "Preparar PDF, documentos de oficina y otros formatos para bases de conocimiento, buscadores y automatizaciones.",
+      "requirements": "Python 3.10 a 3.14; instalar las dependencias correspondientes a los formatos necesarios.",
+      "caution": "No garantiza fidelidad visual. Algunos servicios o extensiones opcionales pueden requerir credenciales o generar costos; utilizar conversiones locales si se busca costo cero.",
+      "reviewNote": "README, manifiesto Python y licencia MIT consultados; actividad reciente comprobada mediante GitHub API. Sin instalación ni auditoría de código.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-03T22:53:50.617616Z"
+    },
+    {
+      "id": "repo:langchain-ai/langgraph",
+      "name": "langchain-ai/langgraph",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "license": "MIT",
+      "language": "Python",
+      "lastPushAt": "2026-12-03T22:35:49Z",
+      "readmeUrl": "https://github.com/langchain-ai/langgraph/blob/main/README.md",
+      "title": "LangGraph",
+      "summary": "Framework de orquestación para agentes con estado, ejecución persistente y flujos que pueden incorporar intervención humana.",
+      "useCase": "Diseñar automatizaciones complejas que puedan continuar tras fallos y separar decisiones, herramientas y validaciones.",
+      "requirements": "Entorno Python y dependencias del proyecto; consultar la documentación para configurar almacenamiento y modelos.",
+      "caution": "El framework tiene licencia MIT, pero los proveedores de IA y servicios de alojamiento externos pueden cobrar. No se instaló ni auditó el código.",
+      "reviewNote": "README y metadatos oficiales revisados; licencia MIT y actividad reciente confirmadas.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-03T22:53:50.617616Z"
     }
   ]
 }
