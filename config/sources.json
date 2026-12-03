@@ -150,8 +150,21 @@
       "news": 1,
       "repositories": 1
     },
-    "targetMode": "flexible",
-    "allowSkip": true,
-    "allowAdditional": true
+    "targetMode": "flexible_above_news_minimum",
+    "allowSkip": {
+      "news": false,
+      "repositories": true
+    },
+    "allowAdditional": true,
+    "dailyMinimums": {
+      "news": 1,
+      "repositories": 0
+    },
+    "newsFallback": [
+      "retry_sources",
+      "expand_recent_lookback",
+      "use_preverified_unpublished_news"
+    ],
+    "onNoVerifiedNews": "alert_and_retry_without_publishing_unverified"
   }
 }
