@@ -438,10 +438,10 @@ function updateTentacles(dt){
   stage.dataset.tentacleJoints=String(tentacleActors.reduce((n,a)=>n+a.bones.length,0));
 
   const poses={
-    idle:{yaw:.04,pitch:0,roll:0,x:0,y:0,energy:.35,eyeL:1,eyeR:1,ring:1,phase:.10,gesture:0},
-    news:{yaw:-.13,pitch:-.09,roll:-.025,x:-.025,y:.055,energy:1.1,eyeL:1.07,eyeR:1.07,ring:1,phase:.34,gesture:.12},
-    repo:{yaw:-.14,pitch:.07,roll:.12,x:.018,y:.025,energy:.65,eyeL:.90,eyeR:1.00,ring:1,phase:.60,gesture:.075},
-    video:{yaw:-.04,pitch:-.025,roll:-.07,x:-.01,y:.025,energy:.9,eyeL:.78,eyeR:.78,ring:0,phase:.80,gesture:.16}
+    idle:{yaw:.04,pitch:0,roll:0,x:0,y:0,energy:.35,eyeL:1,eyeR:1,ring:1},
+    news:{yaw:-.13,pitch:-.09,roll:-.025,x:-.025,y:.055,energy:1.1,eyeL:1.07,eyeR:1.07,ring:1},
+    repo:{yaw:-.14,pitch:.07,roll:.12,x:.018,y:.025,energy:.65,eyeL:.90,eyeR:1.00,ring:1},
+    video:{yaw:-.04,pitch:-.025,roll:-.07,x:-.01,y:.025,energy:.9,eyeL:.78,eyeR:.78,ring:0}
   };
   const target={...poses.idle};
   stage.dataset.pose="idle";stage.dataset.expression="relaxed";stage.dataset.eyeRig=eyes.every(e=>e.ring)?"expression-ready":"original";
@@ -459,9 +459,8 @@ function updateTentacles(dt){
   function updateTarget(event){
     const d=event.detail||{};
     const mode=poses[d.mode]?d.mode:"idle",pose=poses[mode];
-    const local=THREE.MathUtils.clamp(d.local||0,0,1),slide=THREE.MathUtils.clamp(d.slide||0,0,1);
+    const slide=THREE.MathUtils.clamp(d.slide||0,0,1);
     Object.assign(target,pose);flowTarget=flowByMode[mode];activeMode=mode;targetColor.set(colors[mode]);stage.dataset.energyTarget=colors[mode];
-    target.phase=THREE.MathUtils.clamp(pose.phase+(local-.5)*.12+(slide-.5)*.10,.03,.94);
     target.yaw+=d.active?(slide-.5)*.09:0;
     target.pitch+=d.active?THREE.MathUtils.clamp((d.relative||0)*.09,-.05,.05):0;
     target.roll+=d.active?(slide-.5)*.06:0;

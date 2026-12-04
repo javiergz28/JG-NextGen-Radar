@@ -72,3 +72,6 @@ La revisión R09.3 no llegó a Pages (artefacto no visible al deploy); se incorp
 
 ### R09.5 — entrada lateral y ojos estables
 OTTO calienta tres fotogramas fuera de pantalla y entra desde la derecha, con tiempo de render y fallback únicamente si falla WebGL. Colores de energía localizados: cyan en inicio, ámbar en noticias, violeta en herramientas, verde en videos; transiciones suaves también al invertir scroll. Los ojos usan el canal de escala original muestreado en tiempo absoluto y un pivot expresivo independiente, sin acumulación, contornos curvos ajustados al visor y oclusión lateral. No se modifican los carruseles, la portada aprobada ni el GLB.
+
+### R09.6 — pulido y limpieza
+Foco óptico exterior de 1,25 px: destello blanco en movimiento con estela tenue del color contextual de OTTO; solo sobre el contenido activo o los controles utilizados, con estado estático para movimiento reducido. Se eliminan estilos y estados que ya no tenían consumidores, sin modificar rueda, modelo, datos ni automatizaciones. La caché local de candidatos y repositorios es regenerable con collect.py y editorial.py discover y no se versiona. Se conserva la licencia y dependencias de Three.js, pruebas y configuración.
