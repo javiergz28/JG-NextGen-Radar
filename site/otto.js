@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "./assets/three/addons/loaders/GLTFLoader.js";
+import { mergeGeometries } from "./assets/three/addons/utils/BufferGeometryUtils.js";
 const stage=document.getElementById("otto-stage");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const mobile=matchMedia("(max-width: 760px)");
@@ -84,6 +85,52 @@ const shaderFragment = `
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
  }`;
+
+const r4BatchRequested=true;
+function batchHeadHardware(root){
+  const result={enabled:r4BatchRequested,groups:0,sources:0,drawCallsSaved:0,meshes:[]};
+  if(!r4BatchRequested)return result;
+  const head=root.getObjectByName('CTRL_HEAD');
+  if(!head?.isBone)return result;
+  const eligible=head.children.filter(o=>{
+    if(!o.isMesh||o.isSkinnedMesh||o.children.length||!o.visible)return false;
+    if(!/^(O6P_[LR]_|O6T_D_MESH_HEADSET_(LEFT|RIGHT)_HINGE)/.test(o.name))return false;
+    const mat=o.material,g=o.geometry;
+    if(Array.isArray(mat)||!mat||mat.transparent||mat.opacity<1||mat.transmission>0)return false;
+    if(!g?.index||g.groups.length||!g.attributes.position||g.morphAttributes.position?.length)return false;
+    o.updateMatrix();
+    return o.matrix.determinant()>0;
+  });
+  const buckets=new Map();
+  for(const mesh of eligible){
+    const g=mesh.geometry,key=mesh.material.uuid+'|'+Object.keys(g.attributes).sort().join(',')+'|'+
+      Object.entries(g.attributes).sort(([a],[b])=>a.localeCompare(b)).map(([name,a])=>
+        name+':'+a.itemSize+':'+a.array.constructor.name+':'+a.normalized).join('|');
+    if(!buckets.has(key))buckets.set(key,[]);
+    buckets.get(key).push(mesh);
+  }
+  for(const meshes of buckets.values()){
+    if(meshes.length<2)continue;
+    const geometries=meshes.map(o=>o.geometry.clone().applyMatrix4(o.matrix));
+    let merged=null;
+    try{merged=mergeGeometries(geometries,false)}finally{
+      for(const geometry of geometries)geometry.dispose();
+    }
+    if(!merged)continue;
+    merged.computeBoundingSphere();
+    const batched=new THREE.Mesh(merged,meshes[0].material);
+    batched.name='OTTO_R4_HEAD_BATCH_'+meshes[0].material.name;
+    batched.renderOrder=meshes[0].renderOrder;
+    head.add(batched);
+    for(const original of meshes)original.visible=false;
+    result.groups++;
+    result.sources+=meshes.length;
+    result.drawCallsSaved+=meshes.length-1;
+    result.meshes.push({name:batched.name,sources:meshes.map(o=>o.name),
+      triangles:merged.index.count/3});
+  }
+  return result;
+}
 
 function buildEnergy(anchor, data) {
   const flat = data.jg_energy_path_xyz || [];
@@ -172,17 +219,18 @@ function decorateMaterials(root) {
 
 
 try{
-  renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
+  renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.28;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.transmissionResolutionScale=.65;
   stage.append(renderer.domElement);
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(38,1,.05,200);
-  scene.add(new THREE.HemisphereLight(0xe9ebed,0x1a1c1e,2));
+  scene.add(new THREE.HemisphereLight(0x91c9f1,0x0b1424,1.15));
   const light=(color,intensity,x,y,z)=>{const l=new THREE.DirectionalLight(color,intensity);l.position.set(x,y,z);scene.add(l);return l};
-  light(0xf5f5f5,3.2,-3.8,5,6);
-  const rim=light(0x00d9e8,1.2,2.8,3.5,-5);
-  light(0xb4b7ba,1.6,4,-1,4);
+  light(0xe4f6ff,3.2,-3.8,5,6);
+  const rim=light(0x00d9e8,2.6,2.8,3.5,-5);
+  light(0x8195b8,1.3,4,-1,4);
   const holder=new THREE.Group();scene.add(holder);
   const gltf=await new GLTFLoader().loadAsync("./assets/otto.glb");
   const model=gltf.scene;
@@ -190,7 +238,10 @@ try{
   model.traverse(o=>{if(o.isMesh&&o.userData?.jg_energy_path_xyz)buildEnergy(o,o.userData)});
   stage.dataset.energyChannels=String(energyTubes.length);
   let flowDistance=0;
-  const flowByMode={idle:.62,news:1.32,repo:.84,video:1.15};
+  const flowByMode={idle:1.35,news:2.15,repo:1.85,video:1.65};
+  const earLights=[-1.5,1.5].map(x=>{const l=new THREE.PointLight(0x00d9e8,.38,3,2);l.position.set(x,3.05,0);model.add(l);return l});
+  try{const batching=batchHeadHardware(model);stage.dataset.drawCallsSaved=String(batching.drawCallsSaved)}catch(e){console.warn("OTTO: batching skipped",e)}
+
   let flowTarget=flowByMode.idle;
 
   const bounds=new THREE.Box3().setFromObject(model),center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
@@ -216,9 +267,152 @@ try{
     ring.visible=false;node.add(ring);
     return {node,blink,smile,ring};
   });
-  const tips=Array.from({length:6},(_,i)=>model.getObjectByName("T0"+(i+1)+"_TIP")).filter(Boolean);
+  const tentacleActors=[];
+  const tentacleGestureWeights={idle:1,greeting:0,processing:0,charging:0,complete:0,failed:0};
+  const GESTURE_KEYS=Object.keys(tentacleGestureWeights);
+  const ottoJointBounds={x:[.27,.44,.53,.59],y:[.25,.38,.45,.49],z:[.30,.43,.53,.59]};
+  const ottoBodyMotion={cog:null,head:null,cogPitch:new THREE.Euler(),headPitch:new THREE.Euler(),cogQ:new THREE.Quaternion(),headQ:new THREE.Quaternion(),bob:0,tilt:0,headTilt:0,accent:0};
+  let tentacleMoodStart=0,tentacleIntensity=1,tentacleApplied=1,tentaclePhase=0,playing=true,currentExpressionMode="greeting";
+  let revealPose={greeting:0,beat:0,flourish:0,progress:1};
+  let activeMode="idle",life=0;
+function setupTentacleActors(root){
+  const segments=['BASE','MID_A','MID_B','TIP'];
+  ottoBodyMotion.cog=root.getObjectByName('CTRL_COG');
+  ottoBodyMotion.head=root.getObjectByName('CTRL_HEAD');
+  if(!ottoBodyMotion.cog?.isBone||!ottoBodyMotion.head?.isBone)throw new Error('CTRL_COG / CTRL_HEAD no disponibles para animación expresiva');
+  for(let i=1;i<=6;i++){
+    const prefix='T'+String(i).padStart(2,'0');
+    const bones=segments.map(s=>root.getObjectByName(prefix+'_'+s));
+    if(bones.some(b=>!b||!b.isBone))throw new Error('Rig de tentáculo incompleto: '+prefix);
+    if(bones[1].parent!==bones[0]||bones[2].parent!==bones[1]||bones[3].parent!==bones[2])
+      throw new Error('Cadena de tentáculo inconsistente: '+prefix);
+    tentacleActors.push({
+      name:prefix,index:i-1,side:i<=3?-1:1,
+      outer:[1,6].includes(i),inner:[3,4].includes(i),
+      bones,deltas:segments.map(()=>new THREE.Quaternion()),
+      eulers:segments.map(()=>new THREE.Euler(0,0,0,'XYZ')),
+      angles:segments.map(()=>new THREE.Vector3()),originalBones:bones.map(b=>b.name)
+    });
+  }
+}
+function updateTentacles(dt){
+  // Never accumulate local rotation while paused or before O5's AnimationMixer update.
+  if(!playing||!mixer||tentacleActors.length!==6)return;
+  const alpha=1-Math.exp(-Math.min(dt,.075)*6.3);
+  for(const key of GESTURE_KEYS){
+    tentacleGestureWeights[key]=THREE.MathUtils.lerp(
+      tentacleGestureWeights[key],key===currentExpressionMode?1:0,alpha);
+  }
+  tentacleApplied=THREE.MathUtils.lerp(tentacleApplied,tentacleIntensity,alpha);
+  const w=tentacleGestureWeights;
+  // Time integral avoids phase jumps when the user adjusts the movement dial.
+  tentaclePhase+=Math.min(dt,.075)*(.55+.75*tentacleApplied);
+  const t=tentaclePhase,strength=1.47*Math.pow(tentacleApplied,1.28);
+  const elapsed=Math.max(0,t-tentacleMoodStart);
+  const arrival=Math.exp(-elapsed*1.35);
+  const cheer=Math.max(0,Math.sin(elapsed*8.2))*Math.exp(-elapsed*.24);
+  const countdown=state.charge;
+  for(const actor of tentacleActors){
+    const i=actor.index,side=actor.side;
+    const outer=actor.outer?1:.55,inner=actor.inner?1:.42;
+    for(let j=0;j<4;j++){
+      const tip=j/3, lag=j*.81;
+      const jointWeight=[.45,.92,1.13,1.03][j];
+      // Idle: clearly readable underwater breathing without frantic movement.
+      let x=w.idle*(.028+.066*tip)*Math.sin(t*1.45+i*.84-lag);
+      let y=w.idle*(.018+.050*tip)*Math.cos(t*1.02+i*.7-lag);
+      let z=w.idle*(.042+.074*tip)*Math.sin(t*1.25+i*1.14-lag);
+      // Greeting: outer arms wave visibly, other arms echo the greeting.
+      // One side starts half a beat later, making the character feel responsive.
+      const hello=Math.sin(t*4.6+(side>0?1.3:0)-j*.93);
+      const waveScale=actor.outer?1:.55;
+      x+=w.greeting*(.087+.215*tip)*waveScale*hello;
+      y+=w.greeting*(.040+.132*tip)*waveScale*Math.cos(t*4.6+(side>0?1.3:0)-j*.93);
+      z+=w.greeting*side*(.090+.206*tip)*waveScale*(.45+.55*Math.sin(t*3.2+i*.36));
+      x+=w.greeting*arrival*.12*(actor.outer?1:.35);
+      // Processing: two central arms perform alternating 'typing' beats.
+      const think=Math.sin(t*5.5+(i%2)*Math.PI+j*.76);
+      x+=w.processing*(.062+.232*tip)*inner*think;
+      y+=w.processing*(.018+.135*tip)*inner*Math.sin(t*4.1+i*.75-j*1.15);
+      z+=w.processing*side*(.066+.169*tip)*inner*Math.sin(t*4.75+i*.45+lag);
+      // Charging: a fast ripple travels from base to tip, amplitude grows with power.
+      const chargeWave=Math.sin(t*(3.5+1.8*countdown)-i*.68-j*1.06);
+      const chargeScale=.54+.46*countdown;
+      x+=w.charging*(.074+.223*tip)*chargeScale*chargeWave;
+      y+=w.charging*(.055+.166*tip)*chargeScale*Math.cos(t*3.15-i*.7-j*1.06);
+      z+=w.charging*side*(.064+.179*tip)*chargeScale*Math.sin(t*2.85+i*.65+j*.85);
+      // Success: arms open in a celebratory V and bounce to two emphatic beats.
+      const dance=Math.sin(t*5.15+i*.57-j*.78);
+      x+=w.complete*side*(.071+.178*tip)*dance;
+      y+=w.complete*(.083+.171*tip)*Math.sin(t*4.4+i*.73-j*.62);
+      z+=w.complete*side*(.148+.236*tip)*(.88+.23*Math.sin(t*4.8+i*.62));
+      z+=w.complete*side*cheer*.09;
+      // Failure: theatrical 'oh no' droop and tiny perplexed oscillation.
+      const shiver=Math.sin(t*6.9+i*1.2+j*.56);
+      x+=w.failed*(-.091-.177*tip)+w.failed*(.023+.009*tip)*shiver;
+      y+=w.failed*(.026+.075*tip)*shiver;
+      z+=w.failed*(-side)*(.111+.192*tip)+w.failed*.022*Math.cos(t*6.6+i*.85-j*.52);
+      // Scroll choreography is additive to O5; outer tentacles lead a two-beat wave.
+      const greet=revealPose.greeting||0,beat=revealPose.beat||0,flourish=revealPose.flourish||0;
+      const lead=actor.outer?1:actor.inner?.28:.55;
+      const delayed=Math.sin((revealPose.progress||0)*Math.PI*9-j*.67+(side>0?0:1.35));
+      x+=greet*lead*(.09+.28*tip)*delayed+flourish*(.06+.09*tip);
+      y+=greet*lead*(.05+.14*tip)*Math.cos((revealPose.progress||0)*Math.PI*9-j*.67);
+      z+=greet*side*lead*(.11+.24*tip)*(1+.25*beat)+flourish*side*.11;
+      // Restrict the roots more strongly than the distal joints to protect the body silhouette.
+      const boundX=ottoJointBounds.x[j],boundY=ottoJointBounds.y[j],boundZ=ottoJointBounds.z[j];
+      x=THREE.MathUtils.clamp(x*jointWeight*strength,-boundX,boundX);
+      y=THREE.MathUtils.clamp(y*jointWeight*strength,-boundY,boundY);
+      z=THREE.MathUtils.clamp(z*jointWeight*strength,-boundZ,boundZ);
+      actor.angles[j].set(x,y,z);
+      actor.eulers[j].set(x,y,z,'XYZ');
+      actor.bones[j].quaternion.multiply(actor.deltas[j].setFromEuler(actor.eulers[j]));
+    }
+  }
+  // A very small whole-body performance makes the motion visible at web scale.
+  // Apply only AFTER O5, with reused quaternions and no frame-to-frame accumulation.
+  const body=ottoBodyMotion;
+  const bob=strength*(
+    w.idle*.035*Math.sin(t*1.35)+
+    w.greeting*(.045*Math.sin(t*4.3)+.032*arrival)+
+    w.processing*.029*Math.sin(t*5.1)+
+    w.charging*(.025+.052*state.charge)*Math.sin(t*3.6)+
+    w.complete*(.052+.073*cheer+.026*Math.sin(t*4.8))+
+    w.failed*(-.081+.016*Math.sin(t*6.1))
+  );
+  const sway=strength*(
+    w.idle*.018*Math.sin(t*1.15)+
+    w.greeting*.055*Math.sin(t*3.15)+
+    w.processing*.028*Math.sin(t*3.8)+
+    w.charging*.040*Math.sin(t*3.2)+
+    w.complete*.076*Math.sin(t*4.4)+
+    w.failed*.036*Math.sin(t*6.7)
+  );
+  const nod=strength*(
+    w.idle*.018*Math.sin(t*1.28)+
+    w.greeting*.040*Math.sin(t*3.75)+
+    w.processing*.053*Math.sin(t*4.5)+
+    w.charging*.033*Math.sin(t*3.8)+
+    w.complete*(-.045+.042*Math.sin(t*5.0))+
+    w.failed*(.077+.018*Math.sin(t*6.5))
+  );
+  body.bob=THREE.MathUtils.clamp(bob,-.12,.17);
+  body.tilt=THREE.MathUtils.clamp(sway,-.09,.09);
+  body.headTilt=THREE.MathUtils.clamp(nod,-.085,.095);
+  body.accent=cheer;
+  body.cog.position.y+=body.bob;
+  body.cogPitch.set(0,0,body.tilt);
+  body.cog.quaternion.multiply(body.cogQ.setFromEuler(body.cogPitch));
+  body.headPitch.set(body.headTilt,0,body.tilt*.28);
+  body.head.quaternion.multiply(body.headQ.setFromEuler(body.headPitch));
+  // SkinnedMesh reads refreshed bone matrices during the next renderer.render.
+}
+
+  setupTentacleActors(model);
+  stage.dataset.tentacleJoints=String(tentacleActors.reduce((n,a)=>n+a.bones.length,0));
+
   const poses={
-    idle:{yaw:.04,pitch:0,roll:0,x:0,y:0,energy:0,eyeL:1,eyeR:1,ring:0,phase:.10,gesture:0},
+    idle:{yaw:.04,pitch:0,roll:0,x:0,y:0,energy:.35,eyeL:1,eyeR:1,ring:1,phase:.10,gesture:0},
     news:{yaw:-.13,pitch:-.09,roll:-.025,x:-.025,y:.055,energy:1.1,eyeL:1.35,eyeR:1.35,ring:1,phase:.34,gesture:.12},
     repo:{yaw:-.14,pitch:.07,roll:.12,x:.018,y:.025,energy:.65,eyeL:.72,eyeR:.98,ring:1,phase:.60,gesture:.075},
     video:{yaw:-.04,pitch:-.025,roll:-.07,x:-.01,y:.025,energy:.9,eyeL:.78,eyeR:.78,ring:0,phase:.80,gesture:.16}
@@ -228,7 +422,7 @@ try{
   const current={...target};
   let stopped=false,frame=0,last=0;
   function resize(){
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile.matches?1.35:1.8));
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile.matches?1.35:1.6));
     const w=Math.max(stage.clientWidth,1),h=Math.max(stage.clientHeight,1);
     renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
     const distance=Math.max(size.y*1.95,size.x/(2*Math.tan(THREE.MathUtils.degToRad(19))*camera.aspect)*1.24,size.z*2.6);
@@ -239,7 +433,7 @@ try{
     const d=event.detail||{};
     const mode=poses[d.mode]?d.mode:"idle",pose=poses[mode];
     const local=THREE.MathUtils.clamp(d.local||0,0,1),slide=THREE.MathUtils.clamp(d.slide||0,0,1);
-    Object.assign(target,pose);flowTarget=flowByMode[mode];
+    Object.assign(target,pose);flowTarget=flowByMode[mode];activeMode=mode;
     target.phase=THREE.MathUtils.clamp(pose.phase+(local-.5)*.12+(slide-.5)*.10,.03,.94);
     target.yaw+=d.active?(slide-.5)*.09:0;
     target.pitch+=d.active?THREE.MathUtils.clamp((d.relative||0)*.09,-.05,.05):0;
@@ -252,12 +446,16 @@ try{
     const dt=Math.min(elapsed,.12);
     const blend=still?1:1-Math.exp(-dt*5);
     for(const k of Object.keys(current))current[k]+=(target[k]-current[k])*blend;
-    const phase=THREE.MathUtils.clamp(current.phase+(still?0:Math.sin(t*.0012)*.038),.02,.97);
-    const poseTime=clip?phase*clip.duration:0;
-    if(mixer&&clip.duration>0)mixer.setTime(still?0:poseTime);
+    if(!still)life+=dt;
+    const greet=activeMode==="idle"&&life<3.2;
+    const nextMode=greet?"greeting":({idle:"idle",news:"greeting",repo:"processing",video:"complete"})[activeMode];
+    if(nextMode!==currentExpressionMode){currentExpressionMode=nextMode;tentacleMoodStart=tentaclePhase}
+    revealPose={greeting:greet?Math.sin(Math.PI*Math.min(1,life/3.2))*.8:0,beat:greet?Math.sin(life*4):0,flourish:0,progress:Math.min(1,life/3.2)};
+    if(mixer){if(still)mixer.setTime(0);else mixer.update(dt);}
+
     eyes.forEach(({node,blink,smile,ring},i)=>{
       if(!node)return;
-      const v=still?1:(blink?.evaluate(poseTime)?.[1]??1),expression=i===0?current.eyeL:current.eyeR;
+      const v=still?1:(node.scale.y||1),expression=i===0?current.eyeL:current.eyeR;
       node.scale.y=Math.max(.16,(current.ring>.5?Math.max(.85,v):v)*expression);
       if(smile&&ring){
         const amount=THREE.MathUtils.clamp(current.ring,0,1);
@@ -266,14 +464,15 @@ try{
         ring.rotation.z=(i===0?1:-1)*current.roll*.65;
       }
     });
-    if(mixer&&!still)tips.forEach((tip,i)=>tip.rotateZ(Math.sin(t*.0019+i*.7)*current.gesture));
+    if(!still)updateTentacles(dt);
     holder.position.x=still?0:current.x*size.x;
     holder.position.y=(still?0:Math.sin(t*.00075)*size.y*.021)+current.y*size.y;
     holder.rotation.set(still?0:current.pitch,still?0:current.yaw+Math.sin(t*.00035)*.025,still?0:current.roll);
     // The exact original optical flow geometry and shader, driven by contextual energy.
-    state.energy=THREE.MathUtils.lerp(.50,.94,THREE.MathUtils.clamp(current.energy,0,1));
+    state.energy=THREE.MathUtils.lerp(.68,1,THREE.MathUtils.clamp(current.energy,0,1));
+    state.fusion=THREE.MathUtils.lerp(.35,.72,THREE.MathUtils.clamp(current.energy,0,1));
     state.flow+=(flowTarget-state.flow)*(still?1:1-Math.exp(-dt*5));
-    if(!still)flowDistance+=Math.min(elapsed,.25)*state.flow*(.68+1.12*state.flow);
+    if(!still)flowDistance+=Math.min(elapsed,.5)*state.flow*(.68+1.12*state.flow);
     const luminous=Math.pow(state.energy,1.55);
     for(const item of energyTubes){
       const u=item.uniforms;
@@ -284,8 +483,10 @@ try{
       r.material.color.copy(state.color).multiplyScalar(r.dark?.11:.18);
       r.material.emissive.copy(state.color).multiplyScalar(r.dark?.012+.058*luminous:.010+.265*luminous);
     }
-    rim.intensity=1.2+current.energy*.85;
+    rim.intensity=.72+2.50*luminous;
+    for(const l of earLights)l.intensity=.05+.92*luminous;
     stage.dataset.energyTravel=flowDistance.toFixed(3);
+    stage.dataset.motionTime=tentaclePhase.toFixed(3);
     renderer.render(scene,camera);
   }
   function animate(t){frame=0;if(stopped||document.hidden||reduced.matches)return;draw(t);frame=requestAnimationFrame(animate)}
