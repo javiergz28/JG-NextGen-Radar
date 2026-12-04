@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04T08:46:25.018743Z",
+  "updatedAt": "2026-12-04T19:42:48.540503Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -116,6 +116,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "youtube:w_AEMFfs5f0",
+      "videoId": "w_AEMFfs5f0",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Creá una web que se actualiza sola con ChatGPT y GitHub | Radar IA",
+      "url": "https://www.youtube.com/watch?v=w_AEMFfs5f0",
+      "thumbnail": "https://i4.ytimg.com/vi/w_AEMFfs5f0/hqdefault.jpg",
+      "description": "Probá el Radar de IA: https://javiergz28.github.io/JG-NextGen-Radar/\nCopiá y adaptá el código: https://github.com/javiergz28/JG-NextGen-Radar\n\n¿Y si tu próxima web buscara y organizara la información que te interesa? Te muestro cómo construí el Radar de IA desde un chat convencional de ChatGPT, con Desktop Commander, GitHub Pages y GitHub Actions, sin usar CoWork.\n\nEl Radar reúne noticias, herramientas y videos de inteligencia artificial. La misma idea se puede adaptar a recetas, deportes, matemáticas o recursos para estudiar. En este recorrido de menos de dos minutos vas a ver qué hace cada herramienta y cómo se conectan el código, las automatizaciones y la web.\n\nHACÉ TU PROPIA VERSIÓN\n1. Visitá el Radar y explorá sus secciones.\n2. Abrí el repositorio y usá Fork para crear una copia en tu cuenta de GitHub.\n3. Leé el README, elegí tus fuentes y adaptá el proyecto a tu tema.\n4. Configurá tus propias automatizaciones y probá cada cambio antes de publicarlo.\n\nEl código original se ofrece con licencia MIT: conservá el aviso de copyright y la licencia. La marca, OTTO y los materiales de terceros mantienen sus propios derechos.\nLicencia: https://github.com/javiergz28/JG-NextGen-Radar/blob/main/LICENSE\n\n00:00 Una web para tus intereses\n00:14 Radar de IA: el proyecto real\n00:24 ChatGPT y Desktop Commander\n00:41 GitHub Pages, código público y MIT\n00:51 Automatizaciones con GitHub Actions\n01:07 Adaptá el radar a tu temática\n01:17 Costos, límites y próximos pasos\n01:31 Seguí explorando con OTTO\n\n¿QUÉ SIGNIFICA USD 0?\nEl alojamiento y las automatizaciones pueden funcionar sin costo adicional dentro de los límites gratuitos. Las herramientas de desarrollo tienen sus propios planes. Para usar GitHub Pages con GitHub Free, el repositorio debe ser público. Revisá las condiciones vigentes antes de configurar tu copia.\n\nJG Next Gen: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nChatGPT: https://chatgpt.com/\nDesktop Commander: https://desktopcommander.app/\nGitHub Pages: https://docs.github.com/en/pages\nGitHub Actions: https://docs.github.com/en/actions\n\nNarración con mi propia voz clonada; música y motion graphics originales. Miniaturas ilustrativas asistidas por IA y capturas auténticas del proyecto en el video.\n\n¿Qué radar crearías vos? Contame la temática en los comentarios.\n\n#ChatGPT #Automatizacion #GitHub #InteligenciaArtificial #DesarrolloWeb",
+      "publishedAt": "2026-12-04T19:15:41Z"
+    },
     {
       "id": "youtube:VvXm-tC58yU",
       "videoId": "VvXm-tC58yU",
