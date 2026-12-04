@@ -75,3 +75,25 @@ OTTO calienta tres fotogramas fuera de pantalla y entra desde la derecha, con ti
 
 ### R09.6 — pulido y limpieza
 Foco óptico exterior de 1,25 px: destello blanco en movimiento con estela tenue del color contextual de OTTO; solo sobre el contenido activo o los controles utilizados, con estado estático para movimiento reducido. Se eliminan estilos y estados que ya no tenían consumidores, sin modificar rueda, modelo, datos ni automatizaciones. La caché local de candidatos y repositorios es regenerable con collect.py y editorial.py discover y no se versiona. Se conserva la licencia y dependencias de Three.js, pruebas y configuración.
+
+## Licencia y reutilización
+
+El código propio del Radar y su documentación técnica se distribuyen bajo la
+[licencia MIT](LICENSE). Podés estudiarlo, crear un fork y adaptarlo a otra
+temática, conservando el aviso de copyright y la licencia.
+
+**Alcance:** la licencia MIT cubre únicamente el código original del proyecto
+(scripts, workflows, configuración, HTML, CSS y JavaScript propios) y la
+documentación técnica original. No concede derechos sobre las marcas JG Next Gen
+o Atlas Indómito, sus logotipos, favicon, identidad gráfica, el personaje OTTO
+ni sus modelos, imágenes o animaciones de personaje, ni sobre textos editoriales,
+miniaturas, fotos, videos, datos o contenidos de terceros. Esos recursos conservan
+sus respectivos derechos y deben reemplazarse o usarse con autorización.
+Los componentes de terceros, incluido Three.js en `site/assets/three/`,
+mantienen sus licencias originales. El acceso público no implica permiso para
+reutilizar cualquier recurso. No se concede licencia de marca.
+
+Para adaptar el Radar, personalizá la temática y las fuentes, sustituí los
+recursos de marca, respetá las condiciones de las fuentes y no publiques secretos.
+GitHub Pages gratuito y los runners estándar de GitHub Actions en repositorios
+públicos permiten una arquitectura sin costo adicional dentro de sus límites.
