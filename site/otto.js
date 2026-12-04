@@ -239,6 +239,10 @@ try{
   stage.dataset.energyChannels=String(energyTubes.length);
   let flowDistance=0;
   const flowByMode={idle:1.35,news:2.15,repo:1.85,video:1.65};
+  // Section colors are confined to the optical energy, eyes and their light.
+  const colors={idle:"#00D9E8",news:"#FFB45C",repo:"#A079FF",video:"#44E7A8"};
+  const targetColor=new THREE.Color(colors.idle);
+  stage.dataset.energyTarget=colors.idle;
   const earLights=[-1.5,1.5].map(x=>{const l=new THREE.PointLight(0x00d9e8,.38,3,2);l.position.set(x,3.05,0);model.add(l);return l});
   try{const batching=batchHeadHardware(model);stage.dataset.drawCallsSaved=String(batching.drawCallsSaved)}catch(e){console.warn("OTTO: batching skipped",e)}
 
@@ -251,21 +255,43 @@ try{
   if(mixer){mixer.clipAction(clip).play();mixer.setTime(0);}
   // Runtime expressions use the original eyes, controls, geometry and cyan material.
   model.updateMatrixWorld(true);
-  const eyes=["CTRL_EYE_L","CTRL_EYE_R"].map(name=>{
-    const node=model.getObjectByName(name),blink=clip?.tracks.find(t=>t.name===name+".scale")?.createInterpolant();
-    if(!node)return {node,blink};
-    let smile;node.traverse(o=>{if(o.isMesh&&!smile)smile=o});
-    if(!smile||Array.isArray(smile.material))return {node,blink};
+  // Preserve the GLB blink track. Expression geometry lives on a separate
+  // pivot; never multiply the previous frame's animated bone scale.
+  const eyes=["CTRL_EYE_L","CTRL_EYE_R"].map((name,i)=>{
+    const node=model.getObjectByName(name);
+    if(!node)return {node};
+    const track=clip?.tracks.find(t=>t.name===name+".scale");
+    const blink=track?.createInterpolant();
+    const base=node.scale.clone();
+    const smile=model.getObjectByName(i===0?"O6T_D_MESH_EYE_LEFT_SMILE":"O6T_D_MESH_EYE_RIGHT_SMILE");
+    if(!smile?.isMesh||Array.isArray(smile.material))return {node,base,blink};
     smile.geometry.computeBoundingBox();
-    const center=node.worldToLocal(smile.localToWorld(smile.geometry.boundingBox.getCenter(new THREE.Vector3())));
-    const extent=smile.geometry.boundingBox.getSize(new THREE.Vector3());
+    const bounds=smile.geometry.boundingBox,center=bounds.getCenter(new THREE.Vector3());
+    const pivot=new THREE.Group();
+    pivot.position.copy(smile.position).add(center.clone().multiply(smile.scale).applyQuaternion(smile.quaternion));
+    pivot.quaternion.copy(smile.quaternion);pivot.scale.copy(smile.scale);
+    node.add(pivot);pivot.add(smile);
+    smile.position.copy(center).negate();smile.quaternion.identity();smile.scale.set(1,1,1);
+    const home=pivot.scale.clone();
+    const attr=smile.geometry.attributes.position;
+    const samples=[];
+    for(let k=0;k<attr.count;k++)samples.push([attr.getX(k)-center.x,attr.getZ(k)-center.z]);
+    function sampledDepth(x){
+      let sum=0,count=0,nearest=Infinity,near=0;
+      for(const point of samples){const d=Math.abs(point[0]-x);if(d<.024){sum+=point[1];count++}if(d<nearest){nearest=d;near=point[1]}}
+      return count?sum/count:near;
+    }
+    const zl=sampledDepth(-.12),zr=sampledDepth(.12),slope=(zr-zl)/.24,depth=(x)=>(zl+zr)*.5+.045+slope*x-.012*Math.pow(x/.19,2);
+    const pts=[],spiralPts=[];
+    for(let k=0;k<64;k++){const a=2*Math.PI*k/64,x=.158*Math.cos(a);pts.push(new THREE.Vector3(x,.15*Math.sin(a),depth(x)))}
+    for(let k=0;k<80;k++){const f=k/79,a=-.35+3.5*Math.PI*f,r=.125*(1-f)+.025,x=r*Math.cos(a);spiralPts.push(new THREE.Vector3(x,r*Math.sin(a),depth(x)+.008))}
     smile.material=smile.material.clone();
-    const ringMaterial=smile.material.clone();
-    for(const m of [smile.material,ringMaterial]){m.transparent=true;m.depthWrite=false;}
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(extent.x*.37,extent.x*.073,12,40),ringMaterial);
-    ring.position.copy(center);ring.position.z+=extent.z*.38;
-    ring.visible=false;node.add(ring);
-    return {node,blink,smile,ring};
+    const ringMaterial=smile.material.clone(),spiralMaterial=smile.material.clone();
+    for(const mat of [smile.material,ringMaterial,spiralMaterial]){mat.transparent=true;mat.depthWrite=false;}
+    const ring=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true,"centripetal"),80,.025,7,true),ringMaterial);
+    const spiral=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiralPts,false,"centripetal"),72,.018,7,false),spiralMaterial);
+    ring.visible=false;spiral.visible=false;pivot.add(ring,spiral);
+    return {node,base,blink,smile,pivot,home,ring,spiral,sign:i===0?-1:1};
   });
   const tentacleActors=[];
   const tentacleGestureWeights={idle:1,greeting:0,processing:0,charging:0,complete:0,failed:0};
@@ -413,14 +439,15 @@ function updateTentacles(dt){
 
   const poses={
     idle:{yaw:.04,pitch:0,roll:0,x:0,y:0,energy:.35,eyeL:1,eyeR:1,ring:1,phase:.10,gesture:0},
-    news:{yaw:-.13,pitch:-.09,roll:-.025,x:-.025,y:.055,energy:1.1,eyeL:1.35,eyeR:1.35,ring:1,phase:.34,gesture:.12},
-    repo:{yaw:-.14,pitch:.07,roll:.12,x:.018,y:.025,energy:.65,eyeL:.72,eyeR:.98,ring:1,phase:.60,gesture:.075},
+    news:{yaw:-.13,pitch:-.09,roll:-.025,x:-.025,y:.055,energy:1.1,eyeL:1.07,eyeR:1.07,ring:1,phase:.34,gesture:.12},
+    repo:{yaw:-.14,pitch:.07,roll:.12,x:.018,y:.025,energy:.65,eyeL:.90,eyeR:1.00,ring:1,phase:.60,gesture:.075},
     video:{yaw:-.04,pitch:-.025,roll:-.07,x:-.01,y:.025,energy:.9,eyeL:.78,eyeR:.78,ring:0,phase:.80,gesture:.16}
   };
   const target={...poses.idle};
   stage.dataset.pose="idle";stage.dataset.expression="relaxed";stage.dataset.eyeRig=eyes.every(e=>e.ring)?"expression-ready":"original";
   const current={...target};
-  let stopped=false,frame=0,last=0;
+  let stopped=false,frame=0,last=0,warmFrames=0,arrival=0;
+  stage.dataset.entrance="preparing";
   function resize(){
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile.matches?1.35:1.6));
     const w=Math.max(stage.clientWidth,1),h=Math.max(stage.clientHeight,1);
@@ -433,7 +460,7 @@ function updateTentacles(dt){
     const d=event.detail||{};
     const mode=poses[d.mode]?d.mode:"idle",pose=poses[mode];
     const local=THREE.MathUtils.clamp(d.local||0,0,1),slide=THREE.MathUtils.clamp(d.slide||0,0,1);
-    Object.assign(target,pose);flowTarget=flowByMode[mode];activeMode=mode;
+    Object.assign(target,pose);flowTarget=flowByMode[mode];activeMode=mode;targetColor.set(colors[mode]);stage.dataset.energyTarget=colors[mode];
     target.phase=THREE.MathUtils.clamp(pose.phase+(local-.5)*.12+(slide-.5)*.10,.03,.94);
     target.yaw+=d.active?(slide-.5)*.09:0;
     target.pitch+=d.active?THREE.MathUtils.clamp((d.relative||0)*.09,-.05,.05):0;
@@ -453,22 +480,44 @@ function updateTentacles(dt){
     revealPose={greeting:greet?Math.sin(Math.PI*Math.min(1,life/3.2))*.8:0,beat:greet?Math.sin(life*4):0,flourish:0,progress:Math.min(1,life/3.2)};
     if(mixer){if(still)mixer.setTime(0);else mixer.update(dt);}
 
-    eyes.forEach(({node,blink,smile,ring},i)=>{
+    // Sample the original scale channel at the absolute clip time. The mixer
+    // can skip writing unchanged values, so reading node.scale would compound
+    // expression scaling frame after frame.
+    const clipTime=clip&&clip.duration>0?mixer.time%clip.duration:0;
+    const cameraYaw=Math.atan2(camera.position.x,camera.position.z)-current.yaw;
+    const rear=1-THREE.MathUtils.smoothstep(Math.abs(cameraYaw),1.35,1.82);
+    let maxEyeScale=0;
+    eyes.forEach(({node,base,blink,smile,pivot,home,ring,spiral,sign},i)=>{
       if(!node)return;
-      const v=still?1:(node.scale.y||1),expression=i===0?current.eyeL:current.eyeR;
-      node.scale.y=Math.max(.16,(current.ring>.5?Math.max(.85,v):v)*expression);
-      if(smile&&ring){
-        const amount=THREE.MathUtils.clamp(current.ring,0,1);
-        smile.visible=amount<.98;smile.material.opacity=1-amount;
-        ring.visible=amount>.02;ring.material.opacity=amount;
-        ring.rotation.z=(i===0?1:-1)*current.roll*.65;
+      const sampled=blink?.evaluate(clipTime);
+      node.scale.set(base.x,THREE.MathUtils.clamp(sampled?.[1]??base.y,.06,1),base.z);
+      if(!pivot)return;
+      const expression=THREE.MathUtils.clamp(i===0?current.eyeL:current.eyeR,.80,1.06);
+      const angle=Math.abs(cameraYaw);
+      const far=cameraYaw*sign<0?1-THREE.MathUtils.smoothstep(angle,.58,.94):1;
+      const visible=rear*far;
+      pivot.scale.copy(home);pivot.scale.y*=expression;
+      pivot.rotation.z=sign*THREE.MathUtils.clamp(current.roll*.22,-.035,.035);
+      const amount=THREE.MathUtils.clamp(current.ring,0,1);
+      const thinking=activeMode==="repo";
+      const opacity=visible*amount;
+      smile.visible=visible*(1-amount)>.025;smile.material.opacity=visible*(1-amount);
+      ring.visible=opacity>.025&&!(thinking&&i===1);ring.material.opacity=opacity;
+      spiral.visible=opacity>.025&&thinking&&i===1;spiral.material.opacity=opacity;
+      for(const glyph of [smile,ring,spiral]){
+        glyph.material.color.copy(state.color);
+        glyph.material.emissive?.copy(state.color);
       }
+      maxEyeScale=Math.max(maxEyeScale,node.scale.y*expression);
     });
+    stage.dataset.eyeMaxScale=maxEyeScale.toFixed(4);
     if(!still)updateTentacles(dt);
     holder.position.x=still?0:current.x*size.x;
     holder.position.y=(still?0:Math.sin(t*.00075)*size.y*.021)+current.y*size.y;
     holder.rotation.set(still?0:current.pitch,still?0:current.yaw+Math.sin(t*.00035)*.025,still?0:current.roll);
     // The exact original optical flow geometry and shader, driven by contextual energy.
+    state.color.lerp(targetColor,still?1:1-Math.exp(-dt*5));
+    stage.dataset.energyColor="#"+state.color.getHexString();
     state.energy=THREE.MathUtils.lerp(.68,1,THREE.MathUtils.clamp(current.energy,0,1));
     state.fusion=THREE.MathUtils.lerp(.35,.72,THREE.MathUtils.clamp(current.energy,0,1));
     state.flow+=(flowTarget-state.flow)*(still?1:1-Math.exp(-dt*5));
@@ -483,11 +532,23 @@ function updateTentacles(dt){
       r.material.color.copy(state.color).multiplyScalar(r.dark?.11:.18);
       r.material.emissive.copy(state.color).multiplyScalar(r.dark?.012+.058*luminous:.010+.265*luminous);
     }
-    rim.intensity=.72+2.50*luminous;
-    for(const l of earLights)l.intensity=.05+.92*luminous;
+    rim.color.copy(state.color);rim.intensity=.72+2.50*luminous;
+    for(const l of earLights){l.color.copy(state.color);l.intensity=.05+.92*luminous;}
     stage.dataset.energyTravel=flowDistance.toFixed(3);
     stage.dataset.motionTime=tentaclePhase.toFixed(3);
     renderer.render(scene,camera);
+    if(still){
+      arrival=1;stage.dataset.entrance="complete";
+      renderer.domElement.style.transform="none";
+    }else{
+      warmFrames++;
+      if(warmFrames>=3){
+        arrival=Math.min(1,arrival+dt/1.15);
+        const ease=1-Math.pow(1-arrival,3);
+        renderer.domElement.style.transform="translate3d("+((1-ease)*112)+"%,0,0) rotate("+((1-ease)*7)+"deg)";
+        stage.dataset.entrance=arrival>=1?"complete":"entering";
+      }
+    }
   }
   function animate(t){frame=0;if(stopped||document.hidden||reduced.matches)return;draw(t);frame=requestAnimationFrame(animate)}
   function sync(){cancelAnimationFrame(frame);frame=0;last=0;if(stopped||document.hidden)return;if(reduced.matches)draw(0,true);else frame=requestAnimationFrame(animate)}

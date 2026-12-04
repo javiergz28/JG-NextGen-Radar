@@ -69,3 +69,6 @@ Rueda vertical aprobada: conserva su lógica y geometría. Títulos con bloop su
 
 ### R09.4 — portada cinematográfica y paridad OTTO
 La revisión R09.3 no llegó a Pages (artefacto no visible al deploy); se incorpora espera de propagación y reintento sin cambiar facturación. Portada con dos líneas animadas, punto cyan, entrada escalonada y bloop visible. Se recupera la coreografía original de las seis cadenas de tentáculos (24 articulaciones), avance continuo del clip O5, shader óptico original, batching del hardware, iluminación y luces de auriculares; flujo más perceptible y preferencia GPU high-performance. Se conserva el GLB original, la rueda aprobada y el carrusel estable. Se mantienen los controles de movimiento reducido y pausa de pestaña oculta.
+
+### R09.5 — entrada lateral y ojos estables
+OTTO calienta tres fotogramas fuera de pantalla y entra desde la derecha, con tiempo de render y fallback únicamente si falla WebGL. Colores de energía localizados: cyan en inicio, ámbar en noticias, violeta en herramientas, verde en videos; transiciones suaves también al invertir scroll. Los ojos usan el canal de escala original muestreado en tiempo absoluto y un pivot expresivo independiente, sin acumulación, contornos curvos ajustados al visor y oclusión lateral. No se modifican los carruseles, la portada aprobada ni el GLB.

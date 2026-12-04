@@ -124,3 +124,11 @@ body{overflow-x:clip}
 @media(min-width:761px){#otto-stage{opacity:1;mask-image:none}body[data-radar-mode=news] #otto-stage,body[data-radar-mode=repo] #otto-stage,body[data-radar-mode=video] #otto-stage{opacity:.95}}
 @media(max-width:760px){#otto-stage{opacity:.58}body[data-radar-mode=news] #otto-stage,body[data-radar-mode=repo] #otto-stage,body[data-radar-mode=video] #otto-stage{opacity:.38}}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero h1 .hero-line>span,.hero h1 .hero-dot,.hero>* ,#otto-stage canvas{animation:none!important;opacity:1;translate:none;scale:1;filter:none}.hero h1 .hero-line>span{transform:none!important}}
+
+/* R09.5: render first, then slide in from outside the right edge. */
+#otto-stage[data-state=loading] .otto-fallback{visibility:hidden}
+#otto-stage[data-state=ready] canvas{animation:none;transform:translate3d(112%,0,0);will-change:transform}
+#otto-stage[data-entrance=preparing] canvas{visibility:hidden}
+#otto-stage[data-entrance=entering] canvas,#otto-stage[data-entrance=complete] canvas{visibility:visible}
+#otto-stage[data-state=fallback] .otto-fallback{visibility:visible}
+@media(prefers-reduced-motion:reduce){#otto-stage canvas{transform:none!important;visibility:visible!important}}
