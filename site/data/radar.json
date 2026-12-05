@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T04:23:44.341598Z",
+  "updatedAt": "2026-12-05T18:58:00.782818Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -141,6 +141,16 @@
   ],
   "videos": [
     {
+      "id": "youtube:w_AEMFfs5f0",
+      "videoId": "w_AEMFfs5f0",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Creá una web que se actualiza sola con ChatGPT y GitHub | Radar IA",
+      "url": "https://www.youtube.com/watch?v=w_AEMFfs5f0",
+      "thumbnail": "https://i4.ytimg.com/vi/w_AEMFfs5f0/hqdefault.jpg",
+      "description": "Probá el Radar de IA: https://javiergz28.github.io/JG-NextGen-Radar/\nCopiá y adaptá el código: https://github.com/javiergz28/JG-NextGen-Radar\n\n¿Y si tu próxima web buscara y organizara la información que te interesa? Te muestro cómo construí el Radar de IA desde un chat convencional de ChatGPT, con Desktop Commander, GitHub Pages y GitHub Actions, sin usar CoWork.\n\nEl Radar reúne noticias, herramientas y videos de inteligencia artificial. La misma idea se puede adaptar a recetas, deportes, matemáticas o recursos para estudiar. En este recorrido de menos de dos minutos vas a ver qué hace cada herramienta y cómo se conectan el código, las automatizaciones y la web.\n\nHACÉ TU PROPIA VERSIÓN\n1. Visitá el Radar y explorá sus secciones.\n2. Abrí el repositorio y usá Fork para crear una copia en tu cuenta de GitHub.\n3. Leé el README, elegí tus fuentes y adaptá el proyecto a tu tema.\n4. Configurá tus propias automatizaciones y probá cada cambio antes de publicarlo.\n\nEl código original se ofrece con licencia MIT: conservá el aviso de copyright y la licencia. La marca, OTTO y los materiales de terceros mantienen sus propios derechos.\nLicencia: https://github.com/javiergz28/JG-NextGen-Radar/blob/main/LICENSE\n\n00:00 Una web para tus intereses\n00:14 Radar de IA: el proyecto real\n00:24 ChatGPT y Desktop Commander\n00:41 GitHub Pages, código público y MIT\n00:51 Automatizaciones con GitHub Actions\n01:07 Adaptá el radar a tu temática\n01:17 Costos, límites y próximos pasos\n01:31 Seguí explorando con OTTO\n\n¿QUÉ SIGNIFICA USD 0?\nEl alojamiento y las automatizaciones pueden funcionar sin costo adicional dentro de los límites gratuitos. Las herramientas de desarrollo tienen sus propios planes. Para usar GitHub Pages con GitHub Free, el repositorio debe ser público. Revisá las condiciones vigentes antes de configurar tu copia.\n\nJG Next Gen: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nChatGPT: https://chatgpt.com/\nDesktop Commander: https://desktopcommander.app/\nGitHub Pages: https://docs.github.com/en/pages\nGitHub Actions: https://docs.github.com/en/actions\n\nNarración con mi propia voz clonada; música y motion graphics originales. Miniaturas ilustrativas asistidas por IA y capturas auténticas del proyecto en el video.\n\n¿Qué radar crearías vos? Contame la temática en los comentarios.\n\n#ChatGPT #Automatizacion #GitHub #InteligenciaArtificial #DesarrolloWeb",
+      "publishedAt": "2026-12-05T16:00:10Z"
+    },
+    {
       "id": "youtube:gUxmyxqUd84",
       "videoId": "gUxmyxqUd84",
       "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
@@ -149,16 +159,6 @@
       "thumbnail": "https://i4.ytimg.com/vi/gUxmyxqUd84/hqdefault.jpg",
       "description": "Ocho gigantes tecnológicos pidieron acelerar la transición a la criptografía poscuántica el 2 de diciembre de 2026. ¿Qué descubrió Claude y qué significa para nuestra seguridad digital?\n\nHAWK, AES reducido y cuatro trabajos sobre retículas: explico los hallazgos públicos, sus límites y los tres estándares NIST (ML-KEM, ML-DSA y SLH-DSA). No se ha demostrado una ruptura general del cifrado. Los descubrimientos reservados de la NSA no se identifican con los trabajos públicos sin evidencia.\n\nJG Next Gen: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nEnlaces disponibles también en el perfil del canal.\nVideo relacionado: Singularidad tecnológica.\n\nFuentes primarias y archivo:\nComunicado conjunto / Joint statement (02/12/2026): https://openai.com/index/joint-statement-post-quantum-cryptography/\nAnthropic — comunicado / statement: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography\nNSA — aviso / advisory: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/\nONCD / NSA / CISA — documento / statement: https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf\nAnthropic — HAWK / AES (28/07/2026): https://www.anthropic.com/research/discovering-cryptographic-weaknesses\nAnthropic — retículas / lattices (30/11/2026): https://github.com/anthropics/formal-math\nCIRG — evaluación / assessment (30/11/2026): https://cirg.org/statements/1/\nNCSC — evaluación / assessment (01/12/2026): https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_1.pdf\nNIST — FIPS 203, 204, 205: https://csrc.nist.gov/Projects/Post-Quantum-Cryptography\n\nDocumentos oficiales de Estados Unidos y del NCSC británico reproducidos con atribución. Diagramas conceptuales, motion graphics 2D y música original. Narración con mi voz clonada autorizada (ElevenLabs). Retrato de portada editado mediante IA.\n\n#InteligenciaArtificial #Ciberseguridad #Criptografía #PostQuantum #JGNextGen #Shorts",
       "publishedAt": "2026-12-04T23:00:12Z"
-    },
-    {
-      "id": "youtube:w_AEMFfs5f0",
-      "videoId": "w_AEMFfs5f0",
-      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
-      "title": "Creá una web que se actualiza sola con ChatGPT y GitHub | Radar IA",
-      "url": "https://www.youtube.com/watch?v=w_AEMFfs5f0",
-      "thumbnail": "https://i4.ytimg.com/vi/w_AEMFfs5f0/hqdefault.jpg",
-      "description": "Probá el Radar de IA: https://javiergz28.github.io/JG-NextGen-Radar/\nCopiá y adaptá el código: https://github.com/javiergz28/JG-NextGen-Radar\n\n¿Y si tu próxima web buscara y organizara la información que te interesa? Te muestro cómo construí el Radar de IA desde un chat convencional de ChatGPT, con Desktop Commander, GitHub Pages y GitHub Actions, sin usar CoWork.\n\nEl Radar reúne noticias, herramientas y videos de inteligencia artificial. La misma idea se puede adaptar a recetas, deportes, matemáticas o recursos para estudiar. En este recorrido de menos de dos minutos vas a ver qué hace cada herramienta y cómo se conectan el código, las automatizaciones y la web.\n\nHACÉ TU PROPIA VERSIÓN\n1. Visitá el Radar y explorá sus secciones.\n2. Abrí el repositorio y usá Fork para crear una copia en tu cuenta de GitHub.\n3. Leé el README, elegí tus fuentes y adaptá el proyecto a tu tema.\n4. Configurá tus propias automatizaciones y probá cada cambio antes de publicarlo.\n\nEl código original se ofrece con licencia MIT: conservá el aviso de copyright y la licencia. La marca, OTTO y los materiales de terceros mantienen sus propios derechos.\nLicencia: https://github.com/javiergz28/JG-NextGen-Radar/blob/main/LICENSE\n\n00:00 Una web para tus intereses\n00:14 Radar de IA: el proyecto real\n00:24 ChatGPT y Desktop Commander\n00:41 GitHub Pages, código público y MIT\n00:51 Automatizaciones con GitHub Actions\n01:07 Adaptá el radar a tu temática\n01:17 Costos, límites y próximos pasos\n01:31 Seguí explorando con OTTO\n\n¿QUÉ SIGNIFICA USD 0?\nEl alojamiento y las automatizaciones pueden funcionar sin costo adicional dentro de los límites gratuitos. Las herramientas de desarrollo tienen sus propios planes. Para usar GitHub Pages con GitHub Free, el repositorio debe ser público. Revisá las condiciones vigentes antes de configurar tu copia.\n\nJG Next Gen: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nChatGPT: https://chatgpt.com/\nDesktop Commander: https://desktopcommander.app/\nGitHub Pages: https://docs.github.com/en/pages\nGitHub Actions: https://docs.github.com/en/actions\n\nNarración con mi propia voz clonada; música y motion graphics originales. Miniaturas ilustrativas asistidas por IA y capturas auténticas del proyecto en el video.\n\n¿Qué radar crearías vos? Contame la temática en los comentarios.\n\n#ChatGPT #Automatizacion #GitHub #InteligenciaArtificial #DesarrolloWeb",
-      "publishedAt": "2026-12-04T19:15:41Z"
     },
     {
       "id": "youtube:VvXm-tC58yU",
