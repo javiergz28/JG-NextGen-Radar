@@ -31,6 +31,9 @@ def validate(config,data):
             if collection=="news":
                 check(item["editorialStatus"]=="verified","Unverified news")
                 check(all(item.get(k) for k in ("summary","impact","category","reviewNote","basis","sources")),"Missing editorial data")
+                if item.get("reviewMode") in ("source_article","reviewed_article"):
+                    check(isinstance(item.get("sections"),list) and 2<=len(item["sections"])<=3,"Missing full article")
+                    check(all(isinstance(s,dict) and isinstance(s.get("heading"),str) and s["heading"].strip() and isinstance(s.get("text"),str) and s["text"].strip() for s in item["sections"]),"Invalid article section")
                 check(date(item["sourcePublishedAt"]) and stamp(item["sourcePublishedAt"])<=stamp(item["publishedAt"]),"Invalid source date")
                 check(item["basis"] in ("primary_announcement","independent_corroboration","research_publication","preprint"),"Invalid evidence basis")
                 for ref in item["sources"]:

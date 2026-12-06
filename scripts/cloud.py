@@ -13,6 +13,7 @@ from urllib.error import HTTPError
 from collect import ROOT, canonical, stamp
 from editorial import read_json, source_hosts, news_record, repo_record, repo_metadata, add_unique, daily_status
 from validate import validate
+from article import ArticleText, compose
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
@@ -66,7 +67,8 @@ def verify_page(item,source):
     parser=PageMeta();parser.feed(raw.decode("utf-8",errors="replace"))
     title=parser.values.get("og:title") or parser.values.get("twitter:title") or parser.title
     if not title_match(item["title"],title):raise ValueError("Feed/page title mismatch")
-    return True
+    content=ArticleText();content.feed(raw.decode("utf-8",errors="replace"))
+    return content.body()
 
 def choose_free(options,token):
     """Only rank IDs. No model-generated factual statements are published."""
@@ -98,22 +100,24 @@ def eligible(candidates,data):
     terms={"ai","model","models","agent","agents","automation","security","developer","coding","intelligence","gemini","mcp","openai","research"}
     return sorted(candidates,key=lambda x:(bool(words(x["title"])&terms),x["publishedAt"]),reverse=True)
 
-def build_news(item,config,now):
-    # Restrict fallback to attributed headline and provenance. No fabricated summary or impact.
+def build_news(item,config,now,body):
+    draft=compose(item,body)
     review={"candidateId":item["id"],"decision":"approved","basis":"primary_announcement",
-      "title":item["title"],"summary":f"{item['sourceName']} publicó este anuncio en su sitio oficial. Se comprobó que el título del feed coincide con el de la publicación original.",
-      "impact":"Consultá el anuncio original para conocer el alcance, los requisitos y las limitaciones. Esta ficha no constituye una evaluación independiente.",
-      "category":"Novedades de IA","eventDate":None,"reviewNote":"Verificación automática de procedencia: feed autorizado, respuesta HTTP 200, dominio y título coincidentes. No se verifican de forma independiente las afirmaciones del anuncio.",
-      "sources":[{"id":item["sourceId"],"url":item["url"],"supports":"Existencia y título de la publicación oficial."}]}
-    result=news_record(review,item,config,now);result["sourceTitle"]=item["title"];result["reviewMode"]="source_only"
+      "title":draft["title"],"summary":draft["summary"],"impact":draft["impact"],
+      "category":"Novedades de IA","eventDate":None,
+      "reviewNote":"Redacción automática en español basada en el artículo original; se validaron estructura, fragmentos de evidencia y cifras. No constituye verificación independiente.",
+      "sources":[{"id":item["sourceId"],"url":item["url"],"supports":"Contenido del anuncio original."}]}
+    result=news_record(review,item,config,now)
+    result.update(sourceTitle=item["title"],reviewMode="source_article",sections=draft["sections"])
     return result
 
 def run(force=False,dry_run=False):
     config=read_json(ROOT/"config/sources.json")
     if config["editorial"]["cloud"]["billingAllowed"] is not False:raise ValueError("Billing policy violated")
     path=ROOT/"site/data/radar.json";data=read_json(path);now=datetime.now(timezone.utc)
-    status=daily_status(data,config,now);changed=False
+    status=daily_status(data,config,now);changed=False;news_added=False
     if not status["newsMinimumMet"] or force:
+        draft_attempts=0
         for days in (7,30):
             cache=ROOT/".cache/candidates.json"
             cache.unlink(missing_ok=True)
@@ -130,13 +134,17 @@ def run(force=False,dry_run=False):
             sources={x["id"]:x for x in config["sources"]}
             for item in candidates[:20]:
                 try:
-                    verify_page(item,sources[item["sourceId"]])
-                    record=build_news(item,config,now)
-                    changed=add_unique(data,"news",record) or changed
+                    if draft_attempts>=3:break
+                    body=verify_page(item,sources[item["sourceId"]])
+                    if len(body)<350:continue
+                    draft_attempts+=1
+                    record=build_news(item,config,now,body)
+                    news_added=add_unique(data,"news",record)
+                    changed=news_added or changed
                     break
                 except Exception as exc:
                     print("Candidate skipped:",item["id"],type(exc).__name__)
-            if changed:break
+            if changed or draft_attempts>=3:break
     if status["counts"]["repositories"]<config["editorial"]["dailyTargets"]["repositories"] or force:
         try:
             subprocess.run([sys.executable,str(ROOT/"scripts/editorial.py"),"discover"],check=True)
@@ -163,7 +171,7 @@ def run(force=False,dry_run=False):
         else:
             print("DRY RUN: validated prospective edition; no write")
     status=daily_status(data,config,now);print(json.dumps(status,ensure_ascii=False))
-    return 0 if status["newsMinimumMet"] else 1
+    return 0 if status["newsMinimumMet"] and (not force or news_added) else 1
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--force",action="store_true");p.add_argument("--dry-run",action="store_true")

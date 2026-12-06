@@ -15,7 +15,10 @@ def main():
         for item in data[collection]:
             title=escape(item["title"]);url=escape(item["url"],quote=True)
             summary=escape(item.get("summary",""))
-            cards.append(f'<article class="news-card"><h3><a href="{url}">{title}</a></h3><p>{summary}</p></article>')
+            detail=""
+            if item.get("sections"):
+                detail="<details><summary>Leer noticia completa</summary>"+"".join("<h4>"+escape(x["heading"])+"</h4><p>"+escape(x["text"])+"</p>" for x in item["sections"])+"</details>"
+            cards.append(f'<article class="news-card"><h3><a href="{url}">{title}</a></h3><p>{summary}</p>{detail}</article>')
         marker=f'id="{target}"'
         start=html.index(">",html.index(marker))+1
         end=html.index("</div>",start)

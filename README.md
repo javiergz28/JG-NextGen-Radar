@@ -97,3 +97,6 @@ Para adaptar el Radar, personalizá la temática y las fuentes, sustituí los
 recursos de marca, respetá las condiciones de las fuentes y no publiques secretos.
 GitHub Pages gratuito y los runners estándar de GitHub Actions en repositorios
 públicos permiten una arquitectura sin costo adicional dentro de sus límites.
+
+## R11 — edición para público general
+Cada noticia nueva requiere lectura del cuerpo original, resumen en español, contexto ampliable y relevancia. El redactor CPU utiliza llama.cpp y Qwen2.5 1.5B GGUF fijados por SHA256 en runner público estándar; descarga temporal solo al necesitar redactar, sin claves, endpoints pagos ni modelos almacenados en Git. La validación exige evidencia literal de la fuente, estructura, español y cifras presentes en el original; no demuestra veracidad semántica. Ante fallo no publica fichas genéricas: conserva las noticias y reintenta según el monitor. Se corregieron las siete noticias existentes con fuentes originales sin cambiar sus fechas de incorporación. Lector modal accesible sin modificar la altura de la rueda.

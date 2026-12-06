@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T04:18:40.972187Z",
+  "updatedAt": "2026-12-06T16:21:19.331871Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -14,15 +14,26 @@
       "eventDate": "2026-12-03",
       "editorialStatus": "verified",
       "basis": "primary_announcement",
-      "reviewNote": "Leída la publicación primaria completa; se verifica que la empresa describe estos métodos, no su eficacia independiente.",
+      "reviewNote": "Redacción editorial en español a partir de la fuente original. Las afirmaciones se atribuyen a sus autores; no son una evaluación independiente.",
       "sources": [
         {
           "id": "openai",
           "name": "OpenAI",
           "url": "https://openai.com/index/how-we-measure-alignment",
-          "supports": "Fecha, descripción de los tres métodos y limitaciones reconocidas por la empresa."
+          "supports": "Contenido y contexto de la publicación original."
         }
-      ]
+      ],
+      "sections": [
+        {
+          "heading": "Cómo se mide la alineación",
+          "text": "Las pruebas repetibles permiten comparar modelos y detectar regresiones ante riesgos ya conocidos. OpenAI también observa el comportamiento durante el entrenamiento y el uso, y emplea auditorías diseñadas para provocar fallos difíciles de detectar."
+        },
+        {
+          "heading": "Qué no demuestra una prueba",
+          "text": "Un resultado favorable en una evaluación no garantiza que un modelo actúe correctamente en escenarios nuevos. La combinación de métodos busca reunir evidencia complementaria, no certificar una seguridad absoluta."
+        }
+      ],
+      "reviewMode": "reviewed_article"
     },
     {
       "id": "1e64b36b869d8d72f4a236f7",
@@ -36,15 +47,26 @@
       "eventDate": "2026-12-02",
       "editorialStatus": "verified",
       "basis": "primary_announcement",
-      "reviewNote": "Anuncio primario de OpenAI fechado el 2 de diciembre; las capacidades se atribuyen a la empresa y no se han probado de forma independiente.",
+      "reviewNote": "Redacción editorial en español a partir de la fuente original. Las afirmaciones se atribuyen a sus autores; no son una evaluación independiente.",
       "sources": [
         {
           "id": "openai",
           "name": "OpenAI",
           "url": "https://openai.com/index/expanding-our-salesforce-partnership",
-          "supports": "Fecha oficial, ampliación de la colaboración, beta y flujos de Salesforce."
+          "supports": "Contenido y contexto de la publicación original."
         }
-      ]
+      ],
+      "sections": [
+        {
+          "heading": "Qué cambia para los equipos",
+          "text": "La integración conecta información comercial con ChatGPT para preparar reuniones, revisar cuentas y coordinar seguimientos. Los dots pueden mantener una tarea activa entre conversaciones y avisar cuando cambian los datos relevantes."
+        },
+        {
+          "heading": "Disponibilidad y control",
+          "text": "La ampliación se anunció como una beta. Las organizaciones deben comprobar el acceso a las funciones y mantener sus permisos y procesos de revisión antes de delegar tareas."
+        }
+      ],
+      "reviewMode": "reviewed_article"
     },
     {
       "id": "aefb1c9234289f7ff7c5148a",
@@ -58,15 +80,26 @@
       "eventDate": "2026-12-01",
       "editorialStatus": "verified",
       "basis": "primary_announcement",
-      "reviewNote": "Publicación oficial de DeepMind del 1 de diciembre; resultados de laboratorio atribuidos a sus autores, sin afirmar validación clínica.",
+      "reviewNote": "Redacción editorial en español a partir de la fuente original. Las afirmaciones se atribuyen a sus autores; no son una evaluación independiente.",
       "sources": [
         {
           "id": "deepmind",
           "name": "Google DeepMind",
           "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma",
-          "supports": "Presentación de CellGemma, objetivo y resultados de laboratorio comunicados por los autores."
+          "supports": "Contenido y contexto de la publicación original."
         }
-      ]
+      ],
+      "sections": [
+        {
+          "heading": "Qué intenta resolver",
+          "text": "CellGemma busca anticipar cómo podrían reaccionar células humanas ante intervenciones. El objetivo es orientar la selección de experimentos, reduciendo el espacio de hipótesis que los investigadores tienen que estudiar en el laboratorio."
+        },
+        {
+          "heading": "Qué significa el resultado",
+          "text": "Los experimentos reportados por DeepMind apuntan a posibles combinaciones de tratamientos que merecen investigación adicional. No acreditan por sí mismos una terapia eficaz para pacientes ni sustituyen los ensayos clínicos."
+        }
+      ],
+      "reviewMode": "reviewed_article"
     },
     {
       "id": "47bb3376ffa7931ebf733622",
@@ -80,87 +113,128 @@
       "eventDate": "2026-11-30",
       "editorialStatus": "verified",
       "basis": "primary_announcement",
-      "reviewNote": "Anuncio oficial de Mistral del 30 de noviembre; no se reproducen afirmaciones de superioridad sin evaluación independiente.",
+      "reviewNote": "Redacción editorial en español a partir de la fuente original. Las afirmaciones se atribuyen a sus autores; no son una evaluación independiente.",
       "sources": [
         {
           "id": "mistral",
           "name": "Mistral AI",
           "url": "https://mistral.ai/news/mistral-multimodal-embed",
-          "supports": "Fecha, modalidad, tamaño aproximado y licencia publicada."
+          "supports": "Contenido y contexto de la publicación original."
         }
-      ]
+      ],
+      "sections": [
+        {
+          "heading": "Cómo funciona una búsqueda multimodal",
+          "text": "El modelo transforma imágenes, videos y texto en representaciones que pueden compararse entre sí. Esto permite buscar contenidos por su significado, aunque la consulta y el resultado pertenezcan a formatos diferentes."
+        },
+        {
+          "heading": "Dónde puede ser útil",
+          "text": "Un catálogo, un archivo audiovisual o una biblioteca documental podrían emplear estas representaciones para recuperar materiales relacionados o detectar duplicados. Mistral publica los pesos y el código de inferencia; las comparaciones de precisión son del fabricante."
+        }
+      ],
+      "reviewMode": "reviewed_article"
     },
     {
       "id": "5eca8860eaebf67e99754b5d",
       "url": "https://huggingface.co/blog/qwen4",
-      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-      "summary": "Hugging Face publicó este anuncio en su sitio oficial. Se comprobó que el título del feed coincide con el de la publicación original.",
-      "impact": "Consultá el anuncio original para conocer el alcance, los requisitos y las limitaciones. Esta ficha no constituye una evaluación independiente.",
-      "category": "Novedades de IA",
+      "title": "Qwen 4 llega con un modelo multimodal de pesos abiertos",
+      "summary": "Hugging Face anunció el lanzamiento de Qwen4-35B-A3B, desarrollado por el equipo Qwen de Alibaba. El modelo procesa texto, imágenes y videos y cuenta con pesos bajo Apache 2.0. Está diseñado para ofrecer alternativas de ejecución local y en servidores.",
+      "impact": "Abre nuevas posibilidades para trabajar con contenido multimedia sin depender siempre de una API externa. Ejecutarlo localmente requiere hardware suficiente; no significa que funcione en cualquier dispositivo.",
+      "category": "Modelos y open source",
       "publishedAt": "2026-12-04T08:46:25.018743Z",
       "sourcePublishedAt": "2026-12-04T00:00:00Z",
-      "eventDate": null,
+      "eventDate": "2026-12-04",
       "editorialStatus": "verified",
       "basis": "primary_announcement",
-      "reviewNote": "Verificación automática de procedencia: feed autorizado, respuesta HTTP 200, dominio y título coincidentes. No se verifican de forma independiente las afirmaciones del anuncio.",
+      "reviewNote": "Redacción editorial en español a partir de la fuente original. Las afirmaciones se atribuyen a sus autores; no son una evaluación independiente.",
       "sources": [
         {
           "id": "huggingface",
           "name": "Hugging Face",
           "url": "https://huggingface.co/blog/qwen4",
-          "supports": "Existencia y título de la publicación oficial."
+          "supports": "Contenido y contexto de la publicación original."
         }
       ],
       "sourceTitle": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-      "reviewMode": "source_only"
+      "reviewMode": "reviewed_article",
+      "sections": [
+        {
+          "heading": "Qué aporta Qwen 4",
+          "text": "El modelo emplea una arquitectura de expertos que activa una parte de sus parámetros para cada token, además de componentes de representación adicionales. Su ventana de contexto anunciada alcanza un millón de tokens y admite entradas de texto, imágenes y video."
+        },
+        {
+          "heading": "Cómo se puede utilizar",
+          "text": "Hugging Face informa que existen formatos cuantizados y compatibilidad con herramientas como Transformers, llama.cpp y MLX. La elección depende de la memoria disponible y del trabajo que se quiera realizar. Las cifras de rendimiento comunicadas por sus desarrolladores requieren evaluación en cada caso."
+        }
+      ]
     },
     {
       "id": "7dd96501f27b5a89d487bc23",
       "url": "https://openai.com/index/expanding-ai-access-california-government",
-      "title": "Expanding AI access for California’s public servants",
-      "summary": "OpenAI publicó este anuncio en su sitio oficial. Se comprobó que el título del feed coincide con el de la publicación original.",
-      "impact": "Consultá el anuncio original para conocer el alcance, los requisitos y las limitaciones. Esta ficha no constituye una evaluación independiente.",
-      "category": "Novedades de IA",
+      "title": "California amplía el acceso a herramientas de IA para empleados públicos",
+      "summary": "OpenAI anunció un acuerdo con el estado de California para facilitar el acceso de organismos estatales y locales a herramientas de inteligencia artificial. La iniciativa apunta a reducir tareas administrativas y mejorar la prestación de servicios a la población.",
+      "impact": "La incorporación de IA podría agilizar procesos como la revisión de documentos y el acceso a información pública, siempre que se utilice con controles adecuados y supervisión humana.",
+      "category": "IA y sociedad",
       "publishedAt": "2026-12-05T04:23:44.341598Z",
       "sourcePublishedAt": "2026-12-04T16:00:00Z",
-      "eventDate": null,
+      "eventDate": "2026-12-04",
       "editorialStatus": "verified",
       "basis": "primary_announcement",
-      "reviewNote": "Verificación automática de procedencia: feed autorizado, respuesta HTTP 200, dominio y título coincidentes. No se verifican de forma independiente las afirmaciones del anuncio.",
+      "reviewNote": "Redacción editorial en español a partir de la fuente original. Las afirmaciones se atribuyen a sus autores; no son una evaluación independiente.",
       "sources": [
         {
           "id": "openai",
           "name": "OpenAI",
           "url": "https://openai.com/index/expanding-ai-access-california-government",
-          "supports": "Existencia y título de la publicación oficial."
+          "supports": "Contenido y contexto de la publicación original."
         }
       ],
       "sourceTitle": "Expanding AI access for California’s public servants",
-      "reviewMode": "source_only"
+      "reviewMode": "reviewed_article",
+      "sections": [
+        {
+          "heading": "Qué contempla el acuerdo",
+          "text": "Las agencias elegibles pueden contratar ChatGPT Enterprise bajo condiciones específicas del acuerdo estatal, sin cuota mensual de plataforma por usuario y con descuento sobre el uso. No se trata de acceso gratuito ilimitado ni de una obligación de adopción."
+        },
+        {
+          "heading": "Qué puede cambiar para la ciudadanía",
+          "text": "La empresa propone aplicaciones como apoyo en trámites, presupuestos y documentos complejos. La mejora efectiva dependerá de la implementación de cada organismo y de la protección de datos y la revisión de las respuestas generadas."
+        }
+      ]
     },
     {
       "id": "4f74d0be62886077cb1d8596",
       "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-      "summary": "OpenAI publicó este anuncio en su sitio oficial. Se comprobó que el título del feed coincide con el de la publicación original.",
-      "impact": "Consultá el anuncio original para conocer el alcance, los requisitos y las limitaciones. Esta ficha no constituye una evaluación independiente.",
-      "category": "Novedades de IA",
+      "title": "OpenAI y Anthropic alertan sobre debilidades criptográficas",
+      "summary": "OpenAI y Anthropic comunicaron que, durante pruebas con modelos aún no publicados, sus investigadores detectaron por separado debilidades matemáticas en ciertos sistemas criptográficos. Las empresas aclararon que los hallazgos no representan una amenaza inmediata para el público ni afectan los estándares poscuánticos de NIST.",
+      "impact": "El anuncio refuerza la necesidad de que las organizaciones planifiquen la transición a estándares criptográficos resistentes a futuros avances, sin confundir una advertencia preventiva con un ataque confirmado.",
+      "category": "Seguridad y criptografía",
       "publishedAt": "2026-12-06T04:18:40.972187Z",
       "sourcePublishedAt": "2026-12-05T09:00:00Z",
-      "eventDate": null,
+      "eventDate": "2026-12-05",
       "editorialStatus": "verified",
       "basis": "primary_announcement",
-      "reviewNote": "Verificación automática de procedencia: feed autorizado, respuesta HTTP 200, dominio y título coincidentes. No se verifican de forma independiente las afirmaciones del anuncio.",
+      "reviewNote": "Redacción editorial en español a partir de la fuente original. Las afirmaciones se atribuyen a sus autores; no son una evaluación independiente.",
       "sources": [
         {
           "id": "openai",
           "name": "OpenAI",
           "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-          "supports": "Existencia y título de la publicación oficial."
+          "supports": "Contenido y contexto de la publicación original."
         }
       ],
       "sourceTitle": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-      "reviewMode": "source_only"
+      "reviewMode": "reviewed_article",
+      "sections": [
+        {
+          "heading": "Qué se conoce",
+          "text": "Los laboratorios informaron a las autoridades estadounidenses y respaldan acelerar la migración a criptografía poscuántica. Según el comunicado, las debilidades estaban presentes en la matemática subyacente y fueron identificadas mediante pruebas de capacidades de modelos."
+        },
+        {
+          "heading": "Qué implica para las organizaciones",
+          "text": "Ambas empresas anunciaron que adelantarán la transición de sus sistemas hacia los nuevos estándares durante la primera mitad de 2027. El comunicado no prueba que se estén explotando las debilidades contra usuarios ni que todos los sistemas de cifrado actuales hayan quedado comprometidos."
+        }
+      ]
     }
   ],
   "videos": [
