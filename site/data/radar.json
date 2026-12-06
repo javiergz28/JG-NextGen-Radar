@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T18:58:00.782818Z",
+  "updatedAt": "2026-12-06T04:18:40.972187Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -136,6 +136,30 @@
         }
       ],
       "sourceTitle": "Expanding AI access for California’s public servants",
+      "reviewMode": "source_only"
+    },
+    {
+      "id": "4f74d0be62886077cb1d8596",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "summary": "OpenAI publicó este anuncio en su sitio oficial. Se comprobó que el título del feed coincide con el de la publicación original.",
+      "impact": "Consultá el anuncio original para conocer el alcance, los requisitos y las limitaciones. Esta ficha no constituye una evaluación independiente.",
+      "category": "Novedades de IA",
+      "publishedAt": "2026-12-06T04:18:40.972187Z",
+      "sourcePublishedAt": "2026-12-05T09:00:00Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Verificación automática de procedencia: feed autorizado, respuesta HTTP 200, dominio y título coincidentes. No se verifican de forma independiente las afirmaciones del anuncio.",
+      "sources": [
+        {
+          "id": "openai",
+          "name": "OpenAI",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+          "supports": "Existencia y título de la publicación oficial."
+        }
+      ],
+      "sourceTitle": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
       "reviewMode": "source_only"
     }
   ],
@@ -297,6 +321,24 @@
       "reviewNote": "Repositorio público, activo, licencia declarada y README comprobados mediante GitHub API; recomendación exploratoria automática.",
       "editorialStatus": "verified",
       "publishedAt": "2026-12-05T04:23:44.341598Z",
+      "reviewMode": "metadata_only"
+    },
+    {
+      "id": "repo:deepseek-ai/deepseek-harness",
+      "name": "deepseek-ai/deepseek-harness",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "license": "MIT",
+      "language": "TypeScript",
+      "lastPushAt": "2026-12-05T14:05:59Z",
+      "readmeUrl": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.md",
+      "title": "deepseek-ai/deepseek-harness",
+      "summary": "Descripción original del proyecto: DeepSeek Harness: Everything is a Plugin.",
+      "useCase": "Candidato para explorar herramientas de IA, automatización o desarrollo; revisá el README para confirmar si se adapta a tu caso.",
+      "requirements": "Consultar el README oficial antes de instalar.",
+      "caution": "No se ejecutó ni auditó el código. Revisá dependencias, permisos y licencia.",
+      "reviewNote": "Repositorio público, activo, licencia declarada y README comprobados mediante GitHub API; recomendación exploratoria automática.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-06T04:18:40.972187Z",
       "reviewMode": "metadata_only"
     }
   ]
