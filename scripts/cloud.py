@@ -11,9 +11,9 @@ from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from urllib.parse import urlsplit
 from urllib.error import HTTPError
 from collect import ROOT, canonical, stamp
-from editorial import read_json, source_hosts, news_record, repo_record, repo_metadata, add_unique, daily_status
+from editorial import gh, read_json, source_hosts, news_record, repo_record, repo_metadata, add_unique, daily_status
 from validate import validate
-from article import ArticleText, compose
+from article import ArticleText, compose, compose_tool
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
@@ -143,7 +143,7 @@ def run(force=False,dry_run=False):
                     changed=news_added or changed
                     break
                 except Exception as exc:
-                    print("Candidate skipped:",item["id"],type(exc).__name__)
+                    print("Candidate skipped:",item["id"],type(exc).__name__,str(exc) if type(exc) is ValueError else "")
             if changed or draft_attempts>=3:break
     if status["counts"]["repositories"]<config["editorial"]["dailyTargets"]["repositories"] or force:
         try:
@@ -151,17 +151,20 @@ def run(force=False,dry_run=False):
             repos=read_json(ROOT/".cache/repositories.json")
             seen={x["name"].lower() for x in data["repositories"]}
             repos=[r for r in repos if r["name"].lower() not in seen and r.get("description")]
-            for item in repos[:10]:
+            for item in repos[:3]:
                 try:
+                    import base64
                     metadata=repo_metadata(item["name"])
-                    review={"decision":"approved","title":metadata["name"],"summary":"Descripción original del proyecto: "+item["description"],
-                        "useCase":"Candidato para explorar herramientas de IA, automatización o desarrollo; revisá el README para confirmar si se adapta a tu caso.",
-                        "requirements":"Consultar el README oficial antes de instalar.","caution":"No se ejecutó ni auditó el código. Revisá dependencias, permisos y licencia.",
-                        "reviewNote":"Repositorio público, activo, licencia declarada y README comprobados mediante GitHub API; recomendación exploratoria automática."}
-                    record=repo_record(review,metadata,now);record["reviewMode"]="metadata_only"
+                    doc=gh("repos/"+metadata["name"]+"/readme")
+                    if doc.get("encoding")!="base64" or not doc.get("content"):raise ValueError("README unavailable")
+                    body=base64.b64decode(doc["content"]).decode("utf-8",errors="replace")
+                    draft=compose_tool(metadata,body)
+                    review={"decision":"approved","title":metadata["name"].split("/")[-1],**draft,
+                        "reviewNote":"Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad."}
+                    record=repo_record(review,metadata,now);record.update(reviewMode="source_guide",steps=draft["steps"])
                     changed=add_unique(data,"repositories",record) or changed
                     break
-                except Exception as exc:print("Repository skipped:",type(exc).__name__)
+                except Exception as exc:print("Repository skipped:",type(exc).__name__,str(exc) if type(exc) is ValueError else "")
         except Exception as exc:print("Repository discovery unavailable:",type(exc).__name__)
     if changed:
         from collect import iso

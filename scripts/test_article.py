@@ -1,5 +1,5 @@
 import unittest
-from article import ArticleText, validate_draft, compose
+from article import ArticleText, validate_draft, compose, validate_tool_draft, parse_draft
 class ArticleTests(unittest.TestCase):
     def setUp(self):
         self.body="The company announced a new model for public research and local experimentation. The model accepts images and text and the announcement describes several supported tools. The authors explain that real-world performance still needs independent testing."
@@ -21,4 +21,16 @@ class ArticleTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate_draft(self.draft,self.body)
     def test_no_body(self):
         with self.assertRaises(ValueError):compose({"title":"Test","sourceName":"Test"},"Short")
+    def test_tool_guide(self):
+        draft={"summary":"La herramienta permite organizar el trabajo de los agentes y preparar flujos para la investigación y las tareas locales.",
+        "useCase":"Sirve para revisar los resultados de una tarea con un agente y preparar una prueba de funcionamiento.",
+        "requirements":"Preparar el entorno local y consultar las dependencias del proyecto.",
+        "caution":"Revisar los permisos de las herramientas y comprobar los resultados antes de trabajar con datos reales.",
+        "steps":["Consultar el README y revisar las instrucciones de configuración.","Preparar un entorno de prueba para la investigación local.","Comprobar los resultados del agente con una revisión independiente."],
+        "evidence":["The company announced a new model for public research and local experimentation","The authors explain that real-world performance still needs independent testing"]}
+        self.assertEqual(validate_tool_draft(draft,self.body)["steps"],draft["steps"])
+        draft["evidence"][0]="This is a fabricated quote not in the source."
+        with self.assertRaises(ValueError):validate_tool_draft(draft,self.body)
+    def test_fenced_json(self):
+        self.assertEqual(parse_draft("\x60\x60\x60json\n{\"ok\":true}\n\x60\x60\x60"),{"ok":True})
 if __name__=="__main__":unittest.main()

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T16:21:19.331871Z",
+  "updatedAt": "2026-12-06T17:38:43.200647Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -319,13 +319,19 @@
       "lastPushAt": "2026-12-01T22:33:59Z",
       "readmeUrl": "https://github.com/microsoft/playwright-mcp/blob/main/README.md",
       "title": "Playwright MCP",
-      "summary": "Servidor MCP de Microsoft que permite a agentes interactuar con páginas web mediante Playwright y representaciones estructuradas de accesibilidad.",
-      "useCase": "Útil para validar interfaces, recorrer flujos web y automatizar tareas de navegador con agentes compatibles.",
-      "requirements": "Node.js 20 o superior y un cliente MCP compatible; consultar el README para la configuración.",
-      "caution": "Otorgar acceso únicamente a navegadores y sitios autorizados; revisar permisos y no ejecutar acciones sensibles sin control. No se realizó una auditoría de seguridad ni una instalación.",
-      "reviewNote": "README original y metadatos públicos de GitHub revisados; licencia Apache-2.0 y actividad reciente comprobadas.",
+      "summary": "Conecta asistentes de inteligencia artificial con un navegador para explorar páginas, completar formularios y comprobar aplicaciones web.",
+      "useCase": "Probar una tienda online o verificar que un formulario funcione después de actualizar una web.",
+      "requirements": "Node.js 20 o superior, un navegador compatible y un cliente que admita MCP.",
+      "caution": "Limitar el acceso a sitios y sesiones autorizados. Revisar las acciones que puedan modificar datos o realizar compras.",
+      "reviewNote": "Guía editorial elaborada a partir del README original. No implica instalación, auditoría de seguridad ni validación práctica.",
       "editorialStatus": "verified",
-      "publishedAt": "2026-12-03T21:27:26.991632Z"
+      "publishedAt": "2026-12-03T21:27:26.991632Z",
+      "steps": [
+        "Comprobá que tu equipo tiene Node.js y que tu asistente admite servidores MCP.",
+        "Consultá la configuración oficial de Playwright MCP para tu cliente y añadí el servidor.",
+        "Empezá con una página de prueba y pedile al agente que inspeccione su estructura y compruebe un formulario sin enviar datos reales."
+      ],
+      "reviewMode": "reviewed_guide"
     },
     {
       "id": "repo:microsoft/markitdown",
@@ -336,13 +342,19 @@
       "lastPushAt": "2026-12-03T04:59:30Z",
       "readmeUrl": "https://github.com/microsoft/markitdown/blob/main/README.md",
       "title": "MarkItDown",
-      "summary": "Utilidad de Microsoft en Python para convertir documentos y archivos a Markdown, destinada a flujos de análisis de texto y modelos de lenguaje.",
-      "useCase": "Preparar PDF, documentos de oficina y otros formatos para bases de conocimiento, buscadores y automatizaciones.",
-      "requirements": "Python 3.10 a 3.14; instalar las dependencias correspondientes a los formatos necesarios.",
-      "caution": "No garantiza fidelidad visual. Algunos servicios o extensiones opcionales pueden requerir credenciales o generar costos; utilizar conversiones locales si se busca costo cero.",
-      "reviewNote": "README, manifiesto Python y licencia MIT consultados; actividad reciente comprobada mediante GitHub API. Sin instalación ni auditoría de código.",
+      "summary": "Convierte PDF, Word, Excel y otros archivos a Markdown para que los asistentes de IA puedan leer y analizar su contenido.",
+      "useCase": "Transformar manuales o documentos de trabajo en una base de conocimiento consultable por un agente.",
+      "requirements": "Python 3.10 a 3.14; dependencias opcionales según el formato de archivo.",
+      "caution": "La conversión no reproduce necesariamente el diseño original. Algunos complementos de IA y servicios externos pueden generar costos. Usá archivos autorizados y conversión local cuando corresponda.",
+      "reviewNote": "Guía editorial elaborada a partir del README original. No implica instalación, auditoría de seguridad ni validación práctica.",
       "editorialStatus": "verified",
-      "publishedAt": "2026-12-03T22:53:50.617616Z"
+      "publishedAt": "2026-12-03T22:53:50.617616Z",
+      "steps": [
+        "Prepará un entorno virtual de Python y elegí los formatos que necesitás convertir.",
+        "Instalá la herramienta siguiendo su README oficial, con las dependencias correspondientes.",
+        "Probá con un documento propio, revisá el Markdown generado y luego incorporalo a tu base de conocimiento."
+      ],
+      "reviewMode": "reviewed_guide"
     },
     {
       "id": "repo:langchain-ai/langgraph",
@@ -353,13 +365,19 @@
       "lastPushAt": "2026-12-03T22:35:49Z",
       "readmeUrl": "https://github.com/langchain-ai/langgraph/blob/main/README.md",
       "title": "LangGraph",
-      "summary": "Framework de orquestación para agentes con estado, ejecución persistente y flujos que pueden incorporar intervención humana.",
-      "useCase": "Diseñar automatizaciones complejas que puedan continuar tras fallos y separar decisiones, herramientas y validaciones.",
-      "requirements": "Entorno Python y dependencias del proyecto; consultar la documentación para configurar almacenamiento y modelos.",
-      "caution": "El framework tiene licencia MIT, pero los proveedores de IA y servicios de alojamiento externos pueden cobrar. No se instaló ni auditó el código.",
-      "reviewNote": "README y metadatos oficiales revisados; licencia MIT y actividad reciente confirmadas.",
+      "summary": "Framework para organizar agentes y automatizaciones en flujos con estado, memoria y puntos de supervisión humana.",
+      "useCase": "Crear un asistente que investiga, prepara un resultado y espera aprobación antes de actuar; puede recuperar el estado si se interrumpe.",
+      "requirements": "Python y las dependencias del proyecto; configurar persistencia y un modelo si el flujo lo necesita.",
+      "caution": "El framework es abierto, pero los modelos y servicios externos pueden tener costos. La recuperación requiere configurar persistencia correctamente.",
+      "reviewNote": "Guía editorial elaborada a partir del README original. No implica instalación, auditoría de seguridad ni validación práctica.",
       "editorialStatus": "verified",
-      "publishedAt": "2026-12-03T22:53:50.617616Z"
+      "publishedAt": "2026-12-03T22:53:50.617616Z",
+      "steps": [
+        "Consultá el tutorial inicial de LangGraph y prepará un entorno Python.",
+        "Definí un flujo pequeño con un estado compartido y dos o tres pasos claramente separados.",
+        "Añadí persistencia y un punto de aprobación; probá cómo responde el flujo ante una interrupción."
+      ],
+      "reviewMode": "reviewed_guide"
     },
     {
       "id": "repo:morluto/rea",
@@ -369,15 +387,20 @@
       "language": "TypeScript",
       "lastPushAt": "2026-12-04T08:42:14Z",
       "readmeUrl": "https://github.com/morluto/rea/blob/main/README.md",
-      "title": "morluto/rea",
-      "summary": "Descripción original del proyecto: Reverse engineer anything with agents, from app behavior down to native binaries.",
-      "useCase": "Candidato para explorar herramientas de IA, automatización o desarrollo; revisá el README para confirmar si se adapta a tu caso.",
-      "requirements": "Consultar el README oficial antes de instalar.",
-      "caution": "No se ejecutó ni auditó el código. Revisá dependencias, permisos y licencia.",
-      "reviewNote": "Repositorio público, activo, licencia declarada y README comprobados mediante GitHub API; recomendación exploratoria automática.",
+      "title": "REA — Reverse Engineer Anything",
+      "summary": "Conecta agentes de programación con herramientas de análisis de software para estudiar cómo funciona una aplicación y documentar sus hallazgos.",
+      "useCase": "Comprender el comportamiento de una aplicación propia o de un proyecto autorizado, por ejemplo, para documentar una función existente.",
+      "requirements": "Node.js, un agente compatible y, según el análisis, herramientas adicionales descritas por el proyecto.",
+      "caution": "Usar únicamente sobre software propio o con autorización. Revisar licencias, permisos y dependencias; no es una certificación de seguridad ni una invitación a eludir protecciones.",
+      "reviewNote": "Guía editorial elaborada a partir del README original. No implica instalación, auditoría de seguridad ni validación práctica.",
       "editorialStatus": "verified",
       "publishedAt": "2026-12-04T08:46:25.018743Z",
-      "reviewMode": "metadata_only"
+      "reviewMode": "reviewed_guide",
+      "steps": [
+        "Leé la guía oficial de instalación y confirmá que tu agente y sistema operativo sean compatibles.",
+        "Prepará un proyecto propio o una muestra de práctica autorizada.",
+        "Seguí la guía del proyecto y pedí una explicación del comportamiento observado, comprobando las evidencias y limitaciones."
+      ]
     },
     {
       "id": "repo:affaan-m/ecc",
@@ -387,15 +410,20 @@
       "language": "JavaScript",
       "lastPushAt": "2026-12-01T22:33:12Z",
       "readmeUrl": "https://github.com/affaan-m/ECC/blob/main/README.md",
-      "title": "affaan-m/ECC",
-      "summary": "Descripción original del proyecto: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
-      "useCase": "Candidato para explorar herramientas de IA, automatización o desarrollo; revisá el README para confirmar si se adapta a tu caso.",
-      "requirements": "Consultar el README oficial antes de instalar.",
-      "caution": "No se ejecutó ni auditó el código. Revisá dependencias, permisos y licencia.",
-      "reviewNote": "Repositorio público, activo, licencia declarada y README comprobados mediante GitHub API; recomendación exploratoria automática.",
+      "title": "ECC",
+      "summary": "Conjunto de habilidades, agentes, reglas y flujos reutilizables para mejorar la organización del trabajo de asistentes de programación.",
+      "useCase": "Estandarizar cómo un agente planifica una modificación, ejecuta pruebas, revisa sus resultados y conserva aprendizajes.",
+      "requirements": "Un agente de programación compatible; consultar la matriz oficial de soporte porque las funciones dependen del cliente.",
+      "caution": "Usar únicamente canales oficiales y revisar qué permisos solicita cada extensión. El repositorio abierto es MIT; sus servicios alojados comerciales son independientes.",
+      "reviewNote": "Guía editorial elaborada a partir del README original. No implica instalación, auditoría de seguridad ni validación práctica.",
       "editorialStatus": "verified",
       "publishedAt": "2026-12-05T04:23:44.341598Z",
-      "reviewMode": "metadata_only"
+      "reviewMode": "reviewed_guide",
+      "steps": [
+        "Identificá tu cliente de programación y consultá la matriz de compatibilidad del README.",
+        "Elegí un único método de instalación oficial y revisá qué reglas, habilidades y permisos incorpora.",
+        "Probá primero un proyecto de ejemplo: planificación, cambio pequeño, pruebas y revisión antes de adoptar nuevos flujos."
+      ]
     },
     {
       "id": "repo:deepseek-ai/deepseek-harness",
@@ -405,15 +433,20 @@
       "language": "TypeScript",
       "lastPushAt": "2026-12-05T14:05:59Z",
       "readmeUrl": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.md",
-      "title": "deepseek-ai/deepseek-harness",
-      "summary": "Descripción original del proyecto: DeepSeek Harness: Everything is a Plugin.",
-      "useCase": "Candidato para explorar herramientas de IA, automatización o desarrollo; revisá el README para confirmar si se adapta a tu caso.",
-      "requirements": "Consultar el README oficial antes de instalar.",
-      "caution": "No se ejecutó ni auditó el código. Revisá dependencias, permisos y licencia.",
-      "reviewNote": "Repositorio público, activo, licencia declarada y README comprobados mediante GitHub API; recomendación exploratoria automática.",
+      "title": "DeepSeek Harness",
+      "summary": "Entorno abierto para construir y ejecutar agentes mediante una arquitectura modular de complementos, con interfaz web local.",
+      "useCase": "Experimentar con un agente de desarrollo al que se incorporan funcionalidades mediante plugins sin reconstruir todo el sistema.",
+      "requirements": "Node.js; para compilar desde el código fuente también se requiere pnpm. Consultar las instrucciones y el aviso de seguridad oficiales.",
+      "caution": "Está en vista previa para desarrolladores y puede introducir cambios incompatibles. Revisar el aislamiento y los permisos antes de usar datos o proyectos reales; un proveedor de IA externo puede cobrar.",
+      "reviewNote": "Guía editorial elaborada a partir del README original. No implica instalación, auditoría de seguridad ni validación práctica.",
       "editorialStatus": "verified",
       "publishedAt": "2026-12-06T04:18:40.972187Z",
-      "reviewMode": "metadata_only"
+      "reviewMode": "reviewed_guide",
+      "steps": [
+        "Revisá la documentación y el aviso de seguridad del proyecto antes de instalarlo.",
+        "Prepará un entorno de prueba con Node.js y seguí la opción de ejecución desde npm descrita en el README.",
+        "Abrí la interfaz local, probá un flujo sencillo y evaluá los complementos individualmente antes de usarlos en producción."
+      ]
     }
   ]
 }

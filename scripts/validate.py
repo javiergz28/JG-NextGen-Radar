@@ -51,6 +51,8 @@ def validate(config,data):
             elif collection=="repositories":
                 check(item["editorialStatus"]=="verified" and item["url"]=="https://github.com/"+item["name"],"Invalid repo")
                 check(all(item.get(k) for k in ("license","summary","useCase","requirements","caution","reviewNote","readmeUrl")),"Missing repository review")
+                if item.get("reviewMode") in ("reviewed_guide","source_guide"):
+                    check(isinstance(item.get("steps"),list) and 2<=len(item["steps"])<=4 and all(isinstance(x,str) and x.strip() for x in item["steps"]),"Invalid tool guide")
                 check(item["license"]!="NOASSERTION" and date(item["lastPushAt"]) and https(item["readmeUrl"]),"Invalid repo metadata")
             else:
                 check(item.get("channelId")==config["youtube"]["channelId"],"Wrong YouTube channel")

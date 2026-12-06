@@ -15,11 +15,19 @@ function link(url,text,cls){const href=safeURL(url);if(!href)return null;const a
 function empty(host,title,description){const card=el("div","empty");card.append(el("strong","",title),el("p","",description));host.append(card)}
 function formatDate(value){try{return dateFormat.format(new Date(value))}catch{return ""}}
 const fold=text=>String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es");
-function matches(item,query){return !query||fold([item.title,item.summary,item.description,item.category,item.name,item.useCase,item.impact,...(item.sources||[]).map(s=>s.name)].filter(Boolean).join(" ")).includes(query)}
+function matches(item,query){return !query||fold([item.title,item.summary,item.description,item.category,item.name,item.useCase,item.impact,item.requirements,...(item.steps||[]),...(item.sources||[]).map(s=>s.name)].filter(Boolean).join(" ")).includes(query)}
 function newsCard(item){const card=el("article","news-card");card.id="news-"+item.id;card.dataset.radarKind="news";const meta=el("div","meta");meta.append(el("span","verified",({primary_announcement:"Anuncio oficial",independent_corroboration:"Contrastada",research_publication:"Investigación",preprint:"Preprint"})[item.basis]||"Revisada"),el("span","",item.category||"Inteligencia artificial"),el("span","",prettyDay(editorialDay(item))));card.append(meta,el("h3","",item.title),el("p","",item.summary));if(item.reviewMode==="source_only")card.append(el("div","meta","Anuncio original · Sin evaluación independiente"));if(item.sections?.length){const read=el("button","read-news","Leer noticia completa");read.type="button";read.addEventListener("click",()=>openArticle(item,read));card.append(read)}else if(item.impact)card.append(el("p","","Por qué importa: "+item.impact));card.append(el("div","meta","Incorporada al Radar: "+formatDate(item.publishedAt)));const sources=el("div","sources");sources.append(el("span","","Fuentes:"));for(const source of item.sources||[]){const a=link(source.url,source.name||source.id);if(a)sources.append(a)}card.append(sources);const a=link(item.url,"Leer fuente original ↗","article-link");if(a)card.append(a);return card}
 function inPeriod(item){const day=editorialDay(item),today=dayOf(new Date());if(state.period==="today")return day===today;if(state.period==="week")return day>=monday(today)&&day<=shift(monday(today),6);if(state.period==="date")return day===$("archive-date").value;return true}
 function renderNews(){const host=$("news");host.replaceChildren();if(!state.ready)return;const q=fold($("search").value.trim()),category=$("category").value;const items=state.news.filter(i=>inPeriod(i)&&(!category||category===i.category)&&matches(i,q));$("news-count").textContent=items.length+" de "+state.news.length+" noticias";if(!items.length)empty(host,"No hay coincidencias","Probá otros filtros o términos de búsqueda.");else items.forEach(item=>host.append(newsCard(item)));setupCarousel("news",host)}
-function renderRepos(){const host=$("repo-list");host.replaceChildren();const q=fold($("repo-search").value.trim());const items=state.repositories.filter(i=>matches(i,q));$("repo-count").textContent=items.length+" de "+state.repositories.length+" repositorios";if(!items.length)empty(host,"No hay repositorios que coincidan","Probá otro término.");else for(const item of items){const card=el("article","news-card");card.id="repo-"+item.id.replace(/[^a-zA-Z0-9_-]/g,"-");card.dataset.radarKind="repo";card.append(el("div","meta",item.license+" · "+(item.language||"")+" · "+formatDate(item.publishedAt)),el("h3","",item.title),el("p","",item.summary),el("p","","Aplicación: "+item.useCase),el("p","","Requisitos: "+item.requirements),el("p","","Precaución: "+item.caution));const a=link(item.url,"Ver repositorio original ↗","article-link");if(a)card.append(a);host.append(card)}setupCarousel("repo",host)}
+function repoCard(item){
+  const card=el("article","news-card tool-card");card.id="repo-"+item.id.replace(/[^a-zA-Z0-9_-]/g,"-");card.dataset.radarKind="repo";
+  const meta=el("div","meta tool-meta");meta.append(el("span","tool-license",item.license),el("span","",item.language||"Open source"),el("span","",formatDate(item.publishedAt)));
+  card.append(meta,el("h3","",item.title),el("p","tool-summary",item.summary));
+  const example=el("div","tool-example");example.append(el("span","tool-label","PARA QUÉ SIRVE"),el("p","",item.useCase));card.append(example);
+  const actions=el("div","tool-actions");const read=el("button","read-news","Cómo usarla");read.type="button";read.addEventListener("click",()=>openTool(item,read));actions.append(read);
+  const a=link(item.url,"Ver repositorio ↗","article-link");if(a)actions.append(a);card.append(actions);return card;
+}
+function renderRepos(){const host=$("repo-list");host.replaceChildren();const q=fold($("repo-search").value.trim());const items=state.repositories.filter(i=>matches(i,q));$("repo-count").textContent=items.length+" de "+state.repositories.length+" herramientas";if(!items.length)empty(host,"No hay herramientas que coincidan","Probá otro término.");else items.forEach(item=>host.append(repoCard(item)));setupCarousel("repo",host)}
 function renderVideos(){const host=$("video-list");host.replaceChildren();if(!state.videos.length){empty(host,"Próximamente, nuestros videos","Las publicaciones públicas aparecerán automáticamente.");return}for(const item of state.videos){const card=el("article","video-card");card.id="video-"+item.videoId;card.dataset.radarKind="video";const imgURL=safeURL(item.thumbnail);if(imgURL){const img=el("img");img.src=imgURL;img.alt="";img.loading="lazy";card.append(img)}card.append(el("div","meta",formatDate(item.publishedAt)),el("h3","",item.title));if(item.description){const details=el("details","video-description");details.append(el("summary","","Descripción"),el("p","",item.description));card.append(details)}const a=link(item.url,"Ver en YouTube ↗","article-link");if(a)card.append(a);host.append(card)}}
 function setPeriod(period){state.period=period;document.querySelectorAll("[data-period]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.period===period)));if(period!=="date")$("archive-date").value="";renderNews()}
 document.querySelectorAll("[data-period]").forEach(b=>b.addEventListener("click",()=>setPeriod(b.dataset.period)));
@@ -197,7 +205,7 @@ for(const id of ["news","repo-list","video-list"])new MutationObserver(refreshFo
 refreshFocus();
 
 const reader=document.getElementById("news-reader");
-let readerTrigger=null;
+let readerTrigger=null,readerScroll=0;
 function openArticle(item,trigger){
   readerTrigger=trigger;
   const content=document.getElementById("reader-content");content.replaceChildren();
@@ -207,8 +215,19 @@ function openArticle(item,trigger){
   content.append(el("h3","","Fuentes"));
   for(const source of item.sources||[]){const a=link(source.url,source.name||source.id,"article-link");if(a)content.append(a)}
   content.append(el("p","reader-note",item.reviewMode==="source_article"?"Redacción asistida por IA basada en la fuente original. No equivale a una comprobación independiente.":"Información elaborada a partir de las fuentes citadas."));
-  reader.showModal();reader.scrollTop=0;reader.querySelector(".reader-close").focus();
+  reader.setAttribute("aria-label","Noticia completa");showReader(trigger);
+}
+function showReader(trigger){readerTrigger=trigger;readerScroll=window.scrollY;reader.showModal();reader.scrollTop=0;reader.querySelector(".reader-close").focus({preventScroll:true});}
+function openTool(item,trigger){
+  const content=$("reader-content");content.replaceChildren();
+  content.append(el("div","meta",item.license+" · "+(item.language||"Open source")),el("h2","reader-title",item.title),el("p","reader-lead",item.summary),el("h3","","Para qué sirve"),el("p","",item.useCase),el("h3","","Cómo empezar"));
+  if(item.steps?.length){const steps=el("ol","tool-steps");for(const step of item.steps)steps.append(el("li","",step));content.append(steps)}
+  else content.append(el("p","","Consultá el README oficial antes de probar la herramienta."));
+  content.append(el("h3","","Qué necesitás"),el("p","",item.requirements),el("h3","","Antes de utilizarla"),el("p","",item.caution),el("h3","","Enlaces oficiales"));
+  const repo=link(item.url,"Abrir repositorio en GitHub ↗","article-link"),docs=link(item.readmeUrl,"Ver documentación (README) ↗","article-link");if(repo)content.append(repo);if(docs)content.append(docs);
+  content.append(el("p","reader-note","Guía basada en la documentación del proyecto. No constituye una auditoría de seguridad ni una prueba de instalación."));
+  reader.setAttribute("aria-label","Guía de herramienta");showReader(trigger);
 }
 reader.querySelector(".reader-close").addEventListener("click",()=>reader.close());
 reader.addEventListener("click",e=>{if(e.target===reader)reader.close()});
-reader.addEventListener("close",()=>readerTrigger?.focus({preventScroll:true}));
+reader.addEventListener("close",()=>{readerTrigger?.focus({preventScroll:true});window.scrollTo({top:readerScroll,behavior:"instant"});scheduleFocus()});

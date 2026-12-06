@@ -18,6 +18,8 @@ def main():
             detail=""
             if item.get("sections"):
                 detail="<details><summary>Leer noticia completa</summary>"+"".join("<h4>"+escape(x["heading"])+"</h4><p>"+escape(x["text"])+"</p>" for x in item["sections"])+"</details>"
+            if collection=="repositories" and item.get("steps"):
+                detail="<details><summary>Cómo usarla</summary><h4>Para qué sirve</h4><p>"+escape(item["useCase"])+"</p><ol>"+"".join("<li>"+escape(step)+"</li>" for step in item["steps"])+"</ol><h4>Qué necesitás</h4><p>"+escape(item["requirements"])+"</p><h4>Precauciones</h4><p>"+escape(item["caution"])+"</p><p><a href='"+escape(item["readmeUrl"],quote=True)+"'>Documentación original</a></p></details>"
             cards.append(f'<article class="news-card"><h3><a href="{url}">{title}</a></h3><p>{summary}</p>{detail}</article>')
         marker=f'id="{target}"'
         start=html.index(">",html.index(marker))+1

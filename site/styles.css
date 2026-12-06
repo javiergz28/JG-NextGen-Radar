@@ -193,3 +193,16 @@ body[data-radar-mode=video]{--focus-tint:#44E7A8}
 #reader-content .article-link{display:block}
 #reader-content .reader-note{font-size:12px;margin-top:24px}
 body:has(#news-reader[open]){overflow:hidden}
+
+/* R12 — practical tool cards, uniform deck dimensions, shared reader. */
+#repo-list .tool-card .tool-summary{font-size:clamp(.93rem,1.5vw,1.07rem);line-height:1.55;margin-bottom:16px}
+#repo-list .tool-card .tool-example{padding:12px 15px;margin-bottom:14px;border-radius:14px;background:#ffffff07;border:1px solid #ffffff0d}
+#repo-list .tool-card .tool-example p{margin:6px 0 0;line-height:1.5}
+.tool-label{font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.tool-license{border:1px solid #ffffff24;border-radius:20px;padding:3px 8px}
+#repo-list .tool-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:auto;padding-top:6px}
+#repo-list .tool-actions .read-news{margin:0}
+#repo-list .tool-actions .article-link{align-self:center;margin:0;padding:0}
+#reader-content .tool-steps{padding-left:23px;color:var(--muted);line-height:1.65}
+#reader-content .tool-steps li{padding-left:5px;margin-bottom:12px}
+@media(max-width:760px){#repo-list .tool-actions{gap:10px}#repo-list .tool-card .tool-example{padding:10px 12px}}
