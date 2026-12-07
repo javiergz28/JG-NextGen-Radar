@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T17:38:43.200647Z",
+  "updatedAt": "2026-12-07T22:56:57.015353Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -235,6 +235,40 @@
           "text": "Ambas empresas anunciaron que adelantarán la transición de sus sistemas hacia los nuevos estándares durante la primera mitad de 2027. El comunicado no prueba que se estén explotando las debilidades contra usuarios ni que todos los sistemas de cifrado actuales hayan quedado comprometidos."
         }
       ]
+    },
+    {
+      "id": "cc0676b033594f75df681dc0",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027",
+      "title": "Google y Kaggle lanzan un curso gratuito para evaluar agentes de IA",
+      "summary": "Google anunció una formación gratuita junto a Kaggle para desarrolladores que necesitan comprobar el funcionamiento de sus agentes de inteligencia artificial. La inscripción ya está abierta y el curso se realizará del 25 al 29 de enero de 2027.",
+      "impact": "La propuesta permite conocer métodos de evaluación reproducibles para detectar problemas antes de que los agentes lleguen a los usuarios, sin depender de un proveedor o modelo específico.",
+      "category": "Formación en IA",
+      "publishedAt": "2026-12-07T22:56:57.015353Z",
+      "sourcePublishedAt": "2026-12-07T18:00:00Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Redacción revisada a partir del anuncio oficial de Google; fecha futura del curso diferenciada de la publicación. No implica comprobación independiente.",
+      "sources": [
+        {
+          "id": "deepmind",
+          "name": "Google DeepMind",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027",
+          "supports": "Anuncio, fechas y contenidos del curso."
+        }
+      ],
+      "sourceTitle": "Join Google and Kaggle’s new AI Evaluation Intensive",
+      "reviewMode": "source_article",
+      "sections": [
+        {
+          "heading": "Qué propone el curso",
+          "text": "La formación está orientada a equipos que ya construyeron un agente y quieren reemplazar las comprobaciones informales por pruebas sistemáticas. Google explica que el programa combina documentos técnicos, podcasts, laboratorios prácticos, casos de evaluación de Kaggle y sesiones en directo."
+        },
+        {
+          "heading": "Por qué importa para tus proyectos",
+          "text": "Si estás automatizando tareas con agentes, comprobar solamente que responden no alcanza. El objetivo de la formación es aprender a diseñar evaluaciones repetibles que permitan identificar fallos y medir el comportamiento relevante para cada aplicación, independientemente del modelo utilizado."
+        }
+      ]
     }
   ],
   "videos": [
@@ -446,6 +480,29 @@
         "Revisá la documentación y el aviso de seguridad del proyecto antes de instalarlo.",
         "Prepará un entorno de prueba con Node.js y seguí la opción de ejecución desde npm descrita en el README.",
         "Abrí la interfaz local, probá un flujo sencillo y evaluá los complementos individualmente antes de usarlos en producción."
+      ]
+    },
+    {
+      "id": "repo:microsoft/agent-framework",
+      "name": "microsoft/agent-framework",
+      "url": "https://github.com/microsoft/agent-framework",
+      "license": "MIT",
+      "language": "Python",
+      "lastPushAt": "2026-12-07T21:59:52Z",
+      "readmeUrl": "https://github.com/microsoft/agent-framework/blob/main/README.md",
+      "title": "Microsoft Agent Framework",
+      "summary": "Framework abierto de Microsoft para desarrollar agentes de inteligencia artificial y coordinar flujos de trabajo con múltiples agentes en Python o .NET.",
+      "useCase": "Permite organizar un flujo donde distintos agentes colaboran, por ejemplo para investigar información, preparar una respuesta y someterla a una revisión humana.",
+      "requirements": "Un entorno compatible con Python o .NET y acceso al proveedor de modelos elegido.",
+      "caution": "Revisá los permisos, costos del proveedor y el comportamiento de cada agente antes de conectarlo a sistemas reales.",
+      "reviewNote": "Guía revisada a partir del README oficial. No implica prueba práctica, auditoría de seguridad ni gratuidad de los proveedores de modelos.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-07T22:56:57.015353Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Consultá la documentación oficial y elegí el entorno de desarrollo.",
+        "Probá el ejemplo de un agente en un entorno aislado.",
+        "Explorá los ejemplos de flujos colaborativos y añadí supervisión humana cuando corresponda."
       ]
     }
   ]
