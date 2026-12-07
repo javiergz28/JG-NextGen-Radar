@@ -1,5 +1,6 @@
 import unittest
-from article import ArticleText, validate_draft, compose, validate_tool_draft, parse_draft
+import json
+from article import ArticleText, validate_draft, compose, validate_tool_draft, parse_draft, validated_generation
 class ArticleTests(unittest.TestCase):
     def setUp(self):
         self.body="The company announced a new model for public research and local experimentation. The model accepts images and text and the announcement describes several supported tools. The authors explain that real-world performance still needs independent testing."
@@ -31,6 +32,26 @@ class ArticleTests(unittest.TestCase):
         self.assertEqual(validate_tool_draft(draft,self.body)["steps"],draft["steps"])
         draft["evidence"][0]="This is a fabricated quote not in the source."
         with self.assertRaises(ValueError):validate_tool_draft(draft,self.body)
+    def test_repair_revalidates(self):
+        calls=[]
+        responses=iter([json.dumps({**self.draft,"sections":[]}),json.dumps(self.draft)])
+        def generate(messages):
+            calls.append(messages)
+            return next(responses)
+        result=validated_generation([{"role":"system","content":"editor"}],generate,validate_draft,self.body)
+        self.assertEqual(result["title"],self.draft["title"])
+        self.assertEqual(len(calls),2)
+        self.assertIn("Missing article sections",calls[-1][-1]["content"])
+    def test_repair_does_not_bypass_validation(self):
+        calls=[]
+        def generate(messages):
+            calls.append(messages)
+            return "{}"
+        with self.assertRaises(ValueError):validated_generation([],generate,validate_draft,self.body)
+        self.assertEqual(len(calls),2)
+        calls.clear()
+        with self.assertRaises(ValueError):validated_generation([],generate,validate_draft,self.body,repair=False)
+        self.assertEqual(len(calls),1)
     def test_fenced_json(self):
         self.assertEqual(parse_draft("\x60\x60\x60json\n{\"ok\":true}\n\x60\x60\x60"),{"ok":True})
 if __name__=="__main__":unittest.main()

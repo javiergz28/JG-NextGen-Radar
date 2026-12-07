@@ -100,8 +100,8 @@ def eligible(candidates,data):
     terms={"ai","model","models","agent","agents","automation","security","developer","coding","intelligence","gemini","mcp","openai","research"}
     return sorted(candidates,key=lambda x:(bool(words(x["title"])&terms),x["publishedAt"]),reverse=True)
 
-def build_news(item,config,now,body):
-    draft=compose(item,body)
+def build_news(item,config,now,body,repair=True):
+    draft=compose(item,body,repair=repair)
     review={"candidateId":item["id"],"decision":"approved","basis":"primary_announcement",
       "title":draft["title"],"summary":draft["summary"],"impact":draft["impact"],
       "category":"Novedades de IA","eventDate":None,
@@ -118,6 +118,7 @@ def run(force=False,dry_run=False):
     status=daily_status(data,config,now);changed=False;news_added=False
     if not status["newsMinimumMet"] or force:
         draft_attempts=0
+        attempted_ids=set()
         for days in (7,30):
             cache=ROOT/".cache/candidates.json"
             cache.unlink(missing_ok=True)
@@ -135,35 +136,38 @@ def run(force=False,dry_run=False):
             for item in candidates[:20]:
                 try:
                     if draft_attempts>=3:break
+                    if item["id"] in attempted_ids:continue
+                    attempted_ids.add(item["id"])
                     body=verify_page(item,sources[item["sourceId"]])
                     if len(body)<350:continue
                     draft_attempts+=1
-                    record=build_news(item,config,now,body)
+                    record=build_news(item,config,now,body,repair=draft_attempts==1)
                     news_added=add_unique(data,"news",record)
                     changed=news_added or changed
-                    break
+                    if news_added:break
                 except Exception as exc:
                     print("Candidate skipped:",item["id"],type(exc).__name__,str(exc) if type(exc) is ValueError else "")
-            if changed or draft_attempts>=3:break
+            if news_added or draft_attempts>=3:break
     if status["counts"]["repositories"]<config["editorial"]["dailyTargets"]["repositories"] or force:
         try:
             subprocess.run([sys.executable,str(ROOT/"scripts/editorial.py"),"discover"],check=True)
             repos=read_json(ROOT/".cache/repositories.json")
             seen={x["name"].lower() for x in data["repositories"]}
             repos=[r for r in repos if r["name"].lower() not in seen and r.get("description")]
-            for item in repos[:3]:
+            for attempt,item in enumerate(repos[:3]):
                 try:
                     import base64
                     metadata=repo_metadata(item["name"])
                     doc=gh("repos/"+metadata["name"]+"/readme")
                     if doc.get("encoding")!="base64" or not doc.get("content"):raise ValueError("README unavailable")
                     body=base64.b64decode(doc["content"]).decode("utf-8",errors="replace")
-                    draft=compose_tool(metadata,body)
+                    draft=compose_tool(metadata,body,repair=attempt==0)
                     review={"decision":"approved","title":metadata["name"].split("/")[-1],**draft,
                         "reviewNote":"Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad."}
                     record=repo_record(review,metadata,now);record.update(reviewMode="source_guide",steps=draft["steps"])
-                    changed=add_unique(data,"repositories",record) or changed
-                    break
+                    added=add_unique(data,"repositories",record)
+                    changed=added or changed
+                    if added:break
                 except Exception as exc:print("Repository skipped:",type(exc).__name__,str(exc) if type(exc) is ValueError else "")
         except Exception as exc:print("Repository discovery unavailable:",type(exc).__name__)
     if changed:
