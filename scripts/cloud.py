@@ -14,6 +14,9 @@ from collect import ROOT, canonical, stamp
 from editorial import gh, read_json, source_hosts, news_record, repo_record, repo_metadata, add_unique, daily_status
 from validate import validate
 from article import ArticleText, compose, compose_tool
+from reserve import recover, inventory
+import base64
+import time
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
@@ -111,12 +114,21 @@ def build_news(item,config,now,body,repair=True):
     result.update(sourceTitle=item["title"],reviewMode="source_article",sections=draft["sections"])
     return result
 
-def run(force=False,dry_run=False):
+def repo_readme(name):
+    doc=gh("repos/"+name+"/readme")
+    if doc.get("encoding")!="base64" or not doc.get("content"):raise ValueError("README unavailable")
+    return base64.b64decode(doc["content"]).decode("utf-8",errors="replace")
+
+def run(force=False,dry_run=False,reserve_only=False):
+    if reserve_only and force and not dry_run:raise ValueError("Forced reserve editions require dry-run")
+    started=time.monotonic()
     config=read_json(ROOT/"config/sources.json")
     if config["editorial"]["cloud"]["billingAllowed"] is not False:raise ValueError("Billing policy violated")
     path=ROOT/"site/data/radar.json";data=read_json(path);now=datetime.now(timezone.utc)
     status=daily_status(data,config,now);changed=False;news_added=False
-    if not status["newsMinimumMet"] or force:
+    need_news=not status["newsMinimumMet"] or force
+    need_repo=status["counts"]["repositories"]<config["editorial"]["dailyTargets"]["repositories"] or force
+    if need_news and not reserve_only:
         draft_attempts=0
         attempted_ids=set()
         for days in (7,30):
@@ -135,7 +147,7 @@ def run(force=False,dry_run=False):
             sources={x["id"]:x for x in config["sources"]}
             for item in candidates[:20]:
                 try:
-                    if draft_attempts>=3:break
+                    if draft_attempts>=3 or time.monotonic()-started>600:break
                     if item["id"] in attempted_ids:continue
                     attempted_ids.add(item["id"])
                     body=verify_page(item,sources[item["sourceId"]])
@@ -147,29 +159,34 @@ def run(force=False,dry_run=False):
                     if news_added:break
                 except Exception as exc:
                     print("Candidate skipped:",item["id"],type(exc).__name__,str(exc) if type(exc) is ValueError else "")
-            if news_added or draft_attempts>=3:break
-    if status["counts"]["repositories"]<config["editorial"]["dailyTargets"]["repositories"] or force:
+            if news_added or draft_attempts>=3 or time.monotonic()-started>600:break
+    if need_news and not news_added:
+        news_added=recover(data,config,now,"news",verify_page,repo_metadata,repo_readme)
+        changed=news_added or changed
+    repo_added=False
+    if need_repo and not reserve_only and time.monotonic()-started<900:
         try:
-            subprocess.run([sys.executable,str(ROOT/"scripts/editorial.py"),"discover"],check=True)
+            subprocess.run([sys.executable,str(ROOT/"scripts/editorial.py"),"discover"],check=True,timeout=90)
             repos=read_json(ROOT/".cache/repositories.json")
             seen={x["name"].lower() for x in data["repositories"]}
             repos=[r for r in repos if r["name"].lower() not in seen and r.get("description")]
             for attempt,item in enumerate(repos[:3]):
+                if time.monotonic()-started>900:break
                 try:
-                    import base64
                     metadata=repo_metadata(item["name"])
-                    doc=gh("repos/"+metadata["name"]+"/readme")
-                    if doc.get("encoding")!="base64" or not doc.get("content"):raise ValueError("README unavailable")
-                    body=base64.b64decode(doc["content"]).decode("utf-8",errors="replace")
+                    body=repo_readme(metadata["name"])
                     draft=compose_tool(metadata,body,repair=attempt==0)
                     review={"decision":"approved","title":metadata["name"].split("/")[-1],**draft,
                         "reviewNote":"Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad."}
                     record=repo_record(review,metadata,now);record.update(reviewMode="source_guide",steps=draft["steps"])
                     added=add_unique(data,"repositories",record)
                     changed=added or changed
-                    if added:break
+                    if added:repo_added=True;break
                 except Exception as exc:print("Repository skipped:",type(exc).__name__,str(exc) if type(exc) is ValueError else "")
         except Exception as exc:print("Repository discovery unavailable:",type(exc).__name__)
+    if need_repo and not repo_added:
+        repo_added=recover(data,config,now,"repositories",verify_page,repo_metadata,repo_readme)
+        changed=repo_added or changed
     if changed:
         from collect import iso
         data["updatedAt"]=iso(now);validate(config,data)
@@ -177,9 +194,9 @@ def run(force=False,dry_run=False):
             tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(path)
         else:
             print("DRY RUN: validated prospective edition; no write")
-    status=daily_status(data,config,now);print(json.dumps(status,ensure_ascii=False))
-    return 0 if status["newsMinimumMet"] and (not force or news_added) else 1
+    status=daily_status(data,config,now);status["reserve"]=inventory(data,now);print(json.dumps(status,ensure_ascii=False))
+    return 0 if status["newsMinimumMet"] and (not force or (news_added and repo_added)) else 1
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--force",action="store_true");p.add_argument("--dry-run",action="store_true")
-    args=p.parse_args();raise SystemExit(run(args.force,args.dry_run))
+    p=argparse.ArgumentParser();p.add_argument("--force",action="store_true");p.add_argument("--dry-run",action="store_true");p.add_argument("--reserve-only",action="store_true")
+    args=p.parse_args();raise SystemExit(run(args.force,args.dry_run,args.reserve_only))

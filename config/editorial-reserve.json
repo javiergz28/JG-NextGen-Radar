@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "news": [
+    {
+      "candidate": {
+        "id": "f58d010746dbdb644e0b4a57",
+        "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+        "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
+        "publishedAt": "2026-12-07T16:54:29Z",
+        "sourceId": "github",
+        "sourceName": "GitHub Blog"
+      },
+      "category": "Herramientas de IA",
+      "draft": {
+        "title": "GitHub presenta Copilot Fusion para elegir modelos durante la programación",
+        "summary": "GitHub anunció la disponibilidad general de Copilot Fusion, un sistema que decide qué modelo, flujo de trabajo y nivel de razonamiento utilizar durante cada etapa de una tarea de programación con agentes.",
+        "impact": "La propuesta busca reducir el gasto en operaciones rutinarias sin perder capacidad en las decisiones complejas, aunque el rendimiento real dependerá de cada proyecto y de los modelos utilizados.",
+        "sections": [
+          {
+            "heading": "Cómo funciona la selección",
+            "text": "El usuario elige un nivel de esfuerzo según la complejidad de la tarea. El sistema analiza el contexto de cada paso y selecciona una combinación de modelos y estrategias para resolverlo, según explica GitHub."
+          },
+          {
+            "heading": "Qué conviene comprobar",
+            "text": "GitHub comunica resultados favorables en evaluaciones de agentes de programación, pero no deben interpretarse como una garantía de ahorro para todos los proyectos. Los modelos se facturan según sus tarifas y conviene medir el consumo real."
+          }
+        ],
+        "evidence": [
+          "Copilot Fusion decides which models to use, how they work together, and how hard each one should think",
+          "You're billed for each model Copilot Fusion uses, at that model's standard rate"
+        ]
+      },
+      "reviewedAt": "2026-12-07T23:01:44.116765Z",
+      "expiresAt": "2026-12-14T16:54:29Z"
+    },
+    {
+      "candidate": {
+        "id": "3004f5d5b76a50efbb48e376",
+        "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+        "url": "https://blogs.nvidia.com/blog/neurips-open-models-research",
+        "publishedAt": "2026-12-07T22:09:17Z",
+        "sourceId": "nvidia",
+        "sourceName": "NVIDIA"
+      },
+      "category": "Investigación en IA",
+      "draft": {
+        "title": "NVIDIA presenta investigaciones abiertas para agentes y robótica en NeurIPS",
+        "summary": "NVIDIA anunció una serie de demostraciones e investigaciones en NeurIPS sobre modelos abiertos, evaluación de agentes y datos para inteligencia artificial física. Entre las iniciativas figuran modelos de razonamiento y nuevas herramientas de simulación.",
+        "impact": "Los investigadores pueden estudiar enfoques de generación de texto y evaluación con usuarios simulados, además de explorar cómo los datos sintéticos ayudan a entrenar sistemas físicos.",
+        "sections": [
+          {
+            "heading": "Nuevos enfoques para agentes",
+            "text": "NVIDIA describe un modelo experimental que genera bloques de texto en lugar de producirlos de forma estrictamente secuencial. También presenta un taller sobre simulación de usuarios para detectar errores antes de exponer agentes a personas reales."
+          },
+          {
+            "heading": "Aplicaciones en el mundo físico",
+            "text": "La empresa destaca que obtener datos reales suficientes sigue siendo un desafío para la robótica. Sus investigaciones incluyen métodos para evaluar vídeos sintéticos y estudiar si representan situaciones físicamente plausibles, con el fin de mejorar los datos de entrenamiento."
+          }
+        ],
+        "evidence": [
+          "It writes a block of text at once",
+          "tests agents on simulated users to improve safety and efficiency by catching mistakes before real users do",
+          "a shortage of real-world training data"
+        ]
+      },
+      "reviewedAt": "2026-12-07T23:01:44.116765Z",
+      "expiresAt": "2026-12-14T22:09:17Z"
+    }
+  ],
+  "repositories": [
+    {
+      "candidate": {
+        "id": "repo:openai/openai-agents-python",
+        "name": "openai/openai-agents-python",
+        "url": "https://github.com/openai/openai-agents-python",
+        "license": "MIT"
+      },
+      "title": "OpenAI Agents SDK",
+      "draft": {
+        "summary": "SDK de Python para construir flujos con agentes de IA, herramientas, delegación de tareas y mecanismos de supervisión y seguimiento.",
+        "useCase": "Sirve para dividir una tarea compleja entre agentes especializados, registrar sus ejecuciones y definir cuándo se requiere la intervención de una persona.",
+        "requirements": "Entorno Python compatible, el paquete del SDK y acceso a un proveedor de modelos.",
+        "caution": "Revisá el costo del proveedor, los permisos de cada herramienta y las condiciones de aprobación antes de utilizar datos reales.",
+        "steps": [
+          "Consultá la documentación oficial y prepará un entorno Python aislado.",
+          "Probá el ejemplo de un agente con una tarea sencilla y sin datos privados.",
+          "Explorá la delegación de tareas y las validaciones antes de conectar herramientas externas."
+        ],
+        "evidence": [
+          "a lightweight yet powerful framework for building multi-agent workflows",
+          "Built-in mechanisms for involving humans across agent runs",
+          "Configurable safety checks for input and output validation"
+        ]
+      },
+      "reviewedAt": "2026-12-07T23:01:44.116765Z",
+      "expiresAt": "2026-12-21T23:01:44.116765Z"
+    },
+    {
+      "candidate": {
+        "id": "repo:prefecthq/fastmcp",
+        "name": "PrefectHQ/fastmcp",
+        "url": "https://github.com/PrefectHQ/fastmcp",
+        "license": "Apache-2.0"
+      },
+      "title": "FastMCP",
+      "draft": {
+        "summary": "Framework para crear servidores, clientes y aplicaciones MCP, que conectan modelos de lenguaje con herramientas y datos mediante interfaces programables.",
+        "useCase": "Permite exponer una función propia como herramienta de un agente, por ejemplo para consultar datos de una aplicación controlada por vos.",
+        "requirements": "Un entorno de desarrollo compatible con el framework y revisar la documentación para configurar el transporte elegido.",
+        "caution": "Limitá los permisos de las herramientas y verificá la autenticación antes de exponer recursos que contengan información privada.",
+        "steps": [
+          "Leé la guía inicial y elegí el tipo de aplicación MCP.",
+          "Creá una función sencilla en un entorno de prueba aislado.",
+          "Conectá un cliente compatible y comprobá las entradas y salidas de la herramienta."
+        ],
+        "evidence": [
+          "FastMCP is a full MCP application framework for servers, clients, and interactive apps",
+          "Declare a tool with a Python function, and the schema, validation, and documentation are generated automatically"
+        ]
+      },
+      "reviewedAt": "2026-12-07T23:01:44.116765Z",
+      "expiresAt": "2026-12-21T23:01:44.116765Z"
+    }
+  ]
+}

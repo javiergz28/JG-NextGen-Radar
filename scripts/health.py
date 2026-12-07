@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from collect import ROOT, stamp
 from editorial import read_json, daily_status
 from validate import validate
+from reserve import inventory
 
 BASE="https://javiergz28.github.io/JG-NextGen-Radar/"
 def missing_days(config,data,now):
@@ -41,7 +42,7 @@ def main():
     config=read_json(ROOT/"config/sources.json");data=read_json(ROOT/"site/data/radar.json");validate(config,data)
     now=datetime.now(timezone.utc)
     status=daily_status(data,config,now)
-    result={"date":status["date"],"newsMinimumMet":status["newsMinimumMet"],"missingDays":missing_days(config,data,now),"publicMatches":public_check(config,data)}
+    result={"date":status["date"],"newsMinimumMet":status["newsMinimumMet"],"repoTargetMet":status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"],"reserve":inventory(data,now),"missingDays":missing_days(config,data,now),"publicMatches":public_check(config,data)}
     with open(args.output,"w") as f:json.dump(result,f)
     print(json.dumps(result))
 if __name__=="__main__":main()

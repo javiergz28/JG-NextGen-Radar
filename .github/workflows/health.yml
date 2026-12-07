@@ -50,8 +50,20 @@ jobs:
                   gh("issue","create","--title",title,"--body",body)
           for day in result["missingDays"]:
               issue("Radar: edición diaria faltante "+day,"No se registró el mínimo editorial en la fecha indicada (Uruguay). Revisar Radar Cloud y las fuentes. No se debe publicar información sin evidencia para cubrir el faltante.")
-          if not result["newsMinimumMet"]:
-              gh("workflow","run","cloud.yml","--ref","main")
+          if not result["newsMinimumMet"] or not result["repoTargetMet"]:
+              runs=json.loads(gh("run","list","--workflow","cloud.yml","--branch","main","--limit","10","--json","status,conclusion"))
+              if not any(r["status"] in ("queued","in_progress","waiting","pending","requested") for r in runs):
+                  args=["workflow","run","cloud.yml","--ref","main"]
+                  if runs and runs[0]["conclusion"] in ("failure","timed_out","cancelled"):
+                      args.extend(["-f","reserve_only=true"])
+                  gh(*args)
+          low=any(n<2 for n in result["reserve"].values())
+          title="Radar: reserva editorial baja"
+          if low:
+              issue(title,"Quedan menos de dos piezas elegibles en alguna categoría. Revisar y reponer la reserva en config/editorial-reserve.json; no reutilizar piezas ya publicadas.")
+          else:
+              for x in json.loads(gh("issue","list","--state","open","--search",title+" in:title","--json","number,title")):
+                  if x["title"]==title:gh("issue","close",str(x["number"]),"--comment","Reserva repuesta y elegible.")
           if not result["publicMatches"]:
               gh("workflow","run","pages.yml","--ref","main")
               issue("Radar: publicación web desactualizada","La web pública no coincide con la versión validada del repositorio. Se solicitó un nuevo despliegue automático. Revisar Radar Pages si persiste.")

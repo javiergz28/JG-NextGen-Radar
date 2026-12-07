@@ -12,9 +12,14 @@ on:
         description: Validate selection without publishing
         type: boolean
         default: false
+      reserve_only:
+        description: 'Recover missing daily targets without using the model'
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
+  issues: write
 concurrency:
   group: radar-content-write
   cancel-in-progress: false
@@ -36,10 +41,12 @@ jobs:
           RADAR_CPU_WRITER: '1'
           FORCE: ${{ inputs.force }}
           DRY_RUN: ${{ inputs.dry_run }}
+          RESERVE_ONLY: ${{ inputs.reserve_only }}
         run: |
           args=()
           if [ "$FORCE" = true ]; then args+=(--force); fi
           if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
+          if [ "$RESERVE_ONLY" = true ]; then args+=(--reserve-only); fi
           python scripts/cloud.py "${args[@]}"
       - run: python scripts/validate.py
         if: always() && steps.editorial.outcome != 'skipped'
@@ -57,3 +64,9 @@ jobs:
           git commit -m 'Publish cloud radar edition'
           git push origin HEAD:main
           gh workflow run pages.yml --ref main
+      - name: Report editorial incident
+        if: always() && !cancelled() && steps.editorial.outcome != 'skipped' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+        run: python scripts/incident.py
