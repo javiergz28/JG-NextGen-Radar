@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T22:56:57.015353Z",
+  "updatedAt": "2026-12-08T00:35:13.799791Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -272,6 +272,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "youtube:TYapk4JopLs",
+      "videoId": "TYapk4JopLs",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "¿Qué es ChatGPT? Dale una tarea real | Aprendiendo IA a la par #01",
+      "url": "https://www.youtube.com/watch?v=TYapk4JopLs",
+      "thumbnail": "https://i1.ytimg.com/vi/TYapk4JopLs/hqdefault.jpg",
+      "description": "¿Usás ChatGPT solo para hacer preguntas? Descubrí qué es, para qué sirve y cómo darle una tarea concreta. En este primer episodio aprendemos a estructurar una instrucción con rol, objetivo, estilo y resultado esperado. Verificá siempre los resultados.\n\nAprendiendo IA a la par — JG Next Gen.\n#ChatGPT #InteligenciaArtificial #AprendiendoIA",
+      "publishedAt": "2026-12-07T23:00:12Z"
+    },
     {
       "id": "youtube:w_AEMFfs5f0",
       "videoId": "w_AEMFfs5f0",
