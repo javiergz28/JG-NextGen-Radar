@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T00:35:13.799791Z",
+  "updatedAt": "2026-12-08T13:15:30.133279Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -269,6 +269,40 @@
           "text": "Si estás automatizando tareas con agentes, comprobar solamente que responden no alcanza. El objetivo de la formación es aprender a diseñar evaluaciones repetibles que permitan identificar fallos y medir el comportamiento relevante para cada aplicación, independientemente del modelo utilizado."
         }
       ]
+    },
+    {
+      "id": "f58d010746dbdb644e0b4a57",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
+      "title": "GitHub presenta Copilot Fusion para elegir modelos durante la programación",
+      "summary": "GitHub anunció la disponibilidad general de Copilot Fusion, un sistema que decide qué modelo, flujo de trabajo y nivel de razonamiento utilizar durante cada etapa de una tarea de programación con agentes.",
+      "impact": "La propuesta busca reducir el gasto en operaciones rutinarias sin perder capacidad en las decisiones complejas, aunque el rendimiento real dependerá de cada proyecto y de los modelos utilizados.",
+      "category": "Herramientas de IA",
+      "publishedAt": "2026-12-08T13:15:30.133279Z",
+      "sourcePublishedAt": "2026-12-07T16:54:29Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Reserva editorial revisada; evidencia revalidada en la fuente oficial al publicar. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub Blog",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
+          "supports": "Anuncio original y alcance de la novedad."
+        }
+      ],
+      "sourceTitle": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "reviewMode": "reviewed_article",
+      "sections": [
+        {
+          "heading": "Cómo funciona la selección",
+          "text": "El usuario elige un nivel de esfuerzo según la complejidad de la tarea. El sistema analiza el contexto de cada paso y selecciona una combinación de modelos y estrategias para resolverlo, según explica GitHub."
+        },
+        {
+          "heading": "Qué conviene comprobar",
+          "text": "GitHub comunica resultados favorables en evaluaciones de agentes de programación, pero no deben interpretarse como una garantía de ahorro para todos los proyectos. Los modelos se facturan según sus tarifas y conviene medir el consumo real."
+        }
+      ]
     }
   ],
   "videos": [
@@ -513,6 +547,29 @@
         "Consultá la documentación oficial y elegí el entorno de desarrollo.",
         "Probá el ejemplo de un agente en un entorno aislado.",
         "Explorá los ejemplos de flujos colaborativos y añadí supervisión humana cuando corresponda."
+      ]
+    },
+    {
+      "id": "repo:openai/openai-agents-python",
+      "name": "openai/openai-agents-python",
+      "url": "https://github.com/openai/openai-agents-python",
+      "license": "MIT",
+      "language": "Python",
+      "lastPushAt": "2026-12-08T08:06:35Z",
+      "readmeUrl": "https://github.com/openai/openai-agents-python/blob/main/README.md",
+      "title": "OpenAI Agents SDK",
+      "summary": "SDK de Python para construir flujos con agentes de IA, herramientas, delegación de tareas y mecanismos de supervisión y seguimiento.",
+      "useCase": "Sirve para dividir una tarea compleja entre agentes especializados, registrar sus ejecuciones y definir cuándo se requiere la intervención de una persona.",
+      "requirements": "Entorno Python compatible, el paquete del SDK y acceso a un proveedor de modelos.",
+      "caution": "Revisá el costo del proveedor, los permisos de cada herramienta y las condiciones de aprobación antes de utilizar datos reales.",
+      "reviewNote": "Reserva editorial revisada; README y licencia revalidados al publicar. No implica auditoría ni prueba práctica.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-08T13:15:30.133279Z",
+      "reviewMode": "reviewed_guide",
+      "steps": [
+        "Consultá la documentación oficial y prepará un entorno Python aislado.",
+        "Probá el ejemplo de un agente con una tarea sencilla y sin datos privados.",
+        "Explorá la delegación de tareas y las validaciones antes de conectar herramientas externas."
       ]
     }
   ]
