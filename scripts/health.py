@@ -9,6 +9,7 @@ from collect import ROOT, stamp
 from editorial import read_json, daily_status
 from validate import validate
 from reserve import inventory
+from youtube import fetch as fetch_youtube, parse_feed
 
 BASE="https://javiergz28.github.io/JG-NextGen-Radar/"
 def missing_days(config,data,now):
@@ -37,12 +38,26 @@ def public_check(config,expected):
         if attempt<2:time.sleep(5*(attempt+1))
     return False
 
+def youtube_check(config,data,now,fetcher=fetch_youtube):
+    """Compare the official feed with the saved edition independently of cron status."""
+    channel=config["youtube"]["channelId"]
+    try:
+        videos=parse_feed(fetcher(channel),channel,now)
+        if not videos and data["videos"]:
+            raise ValueError("Unexpected empty YouTube feed")
+        current={v["videoId"] for v in data["videos"]}
+        return {"available":True,"matches":videos==data["videos"],
+                "missingIds":[v["videoId"] for v in videos if v["videoId"] not in current],
+                "latestId":videos[0]["videoId"] if videos else None}
+    except Exception as exc:
+        return {"available":False,"matches":False,"missingIds":[],"error":type(exc).__name__}
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--output",required=True);args=p.parse_args()
     config=read_json(ROOT/"config/sources.json");data=read_json(ROOT/"site/data/radar.json");validate(config,data)
     now=datetime.now(timezone.utc)
     status=daily_status(data,config,now)
-    result={"date":status["date"],"newsMinimumMet":status["newsMinimumMet"],"repoTargetMet":status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"],"reserve":inventory(data,now),"missingDays":missing_days(config,data,now),"publicMatches":public_check(config,data)}
+    result={"date":status["date"],"newsMinimumMet":status["newsMinimumMet"],"repoTargetMet":status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"],"reserve":inventory(data,now),"missingDays":missing_days(config,data,now),"publicMatches":public_check(config,data),"youtube":youtube_check(config,data,now)}
     with open(args.output,"w") as f:json.dump(result,f)
     print(json.dumps(result))
 if __name__=="__main__":main()

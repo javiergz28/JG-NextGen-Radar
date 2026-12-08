@@ -1,6 +1,8 @@
 import unittest
 from datetime import datetime, timezone
-from health import missing_days, snapshot_matches
+from health import missing_days, snapshot_matches, youtube_check
+from test_youtube import C,V,NOW,feed
+from youtube import parse_feed
 class HealthTests(unittest.TestCase):
     def setUp(self):
         self.config={"editorial":{"timezone":"America/Montevideo","dailyMinimums":{"news":1},"monitoring":{"startDate":"2026-12-03"}}}
@@ -16,4 +18,20 @@ class HealthTests(unittest.TestCase):
     def test_snapshot(self):
         self.assertTrue(snapshot_matches(self.data,dict(self.data)))
         self.assertFalse(snapshot_matches(self.data,{**self.data,"videos":[{}]}))
+    def test_youtube_health_detects_missing(self):
+        cfg={"youtube":{"channelId":C}}
+        result=youtube_check(cfg,{"videos":[]},NOW,lambda _:feed())
+        self.assertTrue(result["available"])
+        self.assertFalse(result["matches"])
+        self.assertEqual(result["missingIds"],[V])
+    def test_youtube_health_matches(self):
+        cfg={"youtube":{"channelId":C}}
+        result=youtube_check(cfg,{"videos":parse_feed(feed(),C,NOW)},NOW,lambda _:feed())
+        self.assertTrue(result["matches"])
+    def test_youtube_health_failure_preserves_snapshot(self):
+        cfg={"youtube":{"channelId":C}}
+        data={"videos":parse_feed(feed(),C,NOW)}
+        result=youtube_check(cfg,data,NOW,lambda _:b"<html/>")
+        self.assertFalse(result["available"])
+        self.assertEqual(len(data["videos"]),1)
 if __name__=="__main__":unittest.main()

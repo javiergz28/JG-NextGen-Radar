@@ -57,6 +57,16 @@ jobs:
                   if runs and runs[0]["conclusion"] in ("failure","timed_out","cancelled"):
                       args.extend(["-f","reserve_only=true"])
                   gh(*args)
+          yt=result["youtube"]
+          title="Radar: sincronización YouTube pendiente"
+          if not yt["available"] or not yt["matches"]:
+              runs=json.loads(gh("run","list","--workflow","youtube.yml","--branch","main","--limit","10","--json","status"))
+              if not any(r["status"] in ("queued","in_progress","waiting","pending","requested") for r in runs):
+                  gh("workflow","run","youtube.yml","--ref","main")
+              issue(title,"El feed oficial no coincide con la edición guardada o no está disponible. Se solicitó recuperación si no había otra ejecución activa. Se conserva la última edición válida. Revisar Sync YouTube.")
+          else:
+              for x in json.loads(gh("issue","list","--state","open","--search",title+" in:title","--json","number,title")):
+                  if x["title"]==title:gh("issue","close",str(x["number"]),"--comment","El feed oficial coincide con la edición guardada.")
           low=any(n<2 for n in result["reserve"].values())
           title="Radar: reserva editorial baja"
           if low:
