@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T13:15:30.133279Z",
+  "updatedAt": "2026-12-09T14:31:01.174213Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -306,6 +306,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "youtube:cOD5Dyb8pyA",
+      "videoId": "cOD5Dyb8pyA",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "¿100 dólares? Recreé esto con ChatGPT y Blender",
+      "url": "https://www.youtube.com/watch?v=cOD5Dyb8pyA",
+      "thumbnail": "https://i4.ytimg.com/vi/cOD5Dyb8pyA/hqdefault.jpg",
+      "description": "¿Se puede crear una animación 3D con solo tres prompts? Inspirado por un video de @elxokasshorts, puse a prueba ChatGPT, Desktop Commander y Blender para recrear un personaje y animarlo sin comprar herramientas adicionales para este experimento.\n\nEn menos de un minuto te muestro los mensajes reales, el modelado, las cámaras, el corte del texto y el salto mortal. Un cuarto mensaje mejoró el movimiento y el sonido. Al final, Bloodfang y OTTO comparten escena.\n\nNo es una comparación de presupuestos equivalentes ni una afirmación de que todos los servicios sean gratuitos. Es una prueba independiente de IA aplicada.\n\n¿Qué crearías vos con estas herramientas? Dejalo en los comentarios.\n\nFUENTES Y HERRAMIENTAS\nVideo original: https://www.youtube.com/shorts/WPiVlhvWJyk\nCanal original: https://www.youtube.com/@elxokasshorts\nChatGPT: https://chatgpt.com/\nDesktop Commander: https://desktopcommander.app/\nBlender: https://www.blender.org/\nRadar de IA: https://javiergz28.github.io/JG-Soluciones-Informaticas/radar/\n\nMúsica: Sci-Fi Score — Arulo (Mixkit).\n\n#ChatGPT #Blender #Animacion3D #InteligenciaArtificial #Automatizacion",
+      "publishedAt": "2026-12-09T13:35:12Z"
+    },
     {
       "id": "youtube:TYapk4JopLs",
       "videoId": "TYapk4JopLs",
