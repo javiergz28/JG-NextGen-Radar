@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T14:31:01.174213Z",
+  "updatedAt": "2026-12-09T14:54:07.032142Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -303,6 +303,40 @@
           "text": "GitHub comunica resultados favorables en evaluaciones de agentes de programación, pero no deben interpretarse como una garantía de ahorro para todos los proyectos. Los modelos se facturan según sus tarifas y conviene medir el consumo real."
         }
       ]
+    },
+    {
+      "id": "3004f5d5b76a50efbb48e376",
+      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research",
+      "title": "NVIDIA presenta investigaciones abiertas para agentes y robótica en NeurIPS",
+      "summary": "NVIDIA anunció una serie de demostraciones e investigaciones en NeurIPS sobre modelos abiertos, evaluación de agentes y datos para inteligencia artificial física. Entre las iniciativas figuran modelos de razonamiento y nuevas herramientas de simulación.",
+      "impact": "Los investigadores pueden estudiar enfoques de generación de texto y evaluación con usuarios simulados, además de explorar cómo los datos sintéticos ayudan a entrenar sistemas físicos.",
+      "category": "Investigación en IA",
+      "publishedAt": "2026-12-09T14:54:07.032142Z",
+      "sourcePublishedAt": "2026-12-07T22:09:17Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Reserva editorial revisada; evidencia revalidada en la fuente oficial al publicar. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "nvidia",
+          "name": "NVIDIA",
+          "url": "https://blogs.nvidia.com/blog/neurips-open-models-research",
+          "supports": "Anuncio original y alcance de la novedad."
+        }
+      ],
+      "sourceTitle": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+      "reviewMode": "reviewed_article",
+      "sections": [
+        {
+          "heading": "Nuevos enfoques para agentes",
+          "text": "NVIDIA describe un modelo experimental que genera bloques de texto en lugar de producirlos de forma estrictamente secuencial. También presenta un taller sobre simulación de usuarios para detectar errores antes de exponer agentes a personas reales."
+        },
+        {
+          "heading": "Aplicaciones en el mundo físico",
+          "text": "La empresa destaca que obtener datos reales suficientes sigue siendo un desafío para la robótica. Sus investigaciones incluyen métodos para evaluar vídeos sintéticos y estudiar si representan situaciones físicamente plausibles, con el fin de mejorar los datos de entrenamiento."
+        }
+      ]
     }
   ],
   "videos": [
@@ -580,6 +614,29 @@
         "Consultá la documentación oficial y prepará un entorno Python aislado.",
         "Probá el ejemplo de un agente con una tarea sencilla y sin datos privados.",
         "Explorá la delegación de tareas y las validaciones antes de conectar herramientas externas."
+      ]
+    },
+    {
+      "id": "repo:prefecthq/fastmcp",
+      "name": "PrefectHQ/fastmcp",
+      "url": "https://github.com/PrefectHQ/fastmcp",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "lastPushAt": "2026-12-09T15:07:43Z",
+      "readmeUrl": "https://github.com/PrefectHQ/fastmcp/blob/main/README.md",
+      "title": "FastMCP",
+      "summary": "Framework para crear servidores, clientes y aplicaciones MCP, que conectan modelos de lenguaje con herramientas y datos mediante interfaces programables.",
+      "useCase": "Permite exponer una función propia como herramienta de un agente, por ejemplo para consultar datos de una aplicación controlada por vos.",
+      "requirements": "Un entorno de desarrollo compatible con el framework y revisar la documentación para configurar el transporte elegido.",
+      "caution": "Limitá los permisos de las herramientas y verificá la autenticación antes de exponer recursos que contengan información privada.",
+      "reviewNote": "Reserva editorial revisada; README y licencia revalidados al publicar. No implica auditoría ni prueba práctica.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-09T14:54:07.032142Z",
+      "reviewMode": "reviewed_guide",
+      "steps": [
+        "Leé la guía inicial y elegí el tipo de aplicación MCP.",
+        "Creá una función sencilla en un entorno de prueba aislado.",
+        "Conectá un cliente compatible y comprobá las entradas y salidas de la herramienta."
       ]
     }
   ]
