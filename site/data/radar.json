@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T14:54:07.032142Z",
+  "updatedAt": "2026-12-10T01:45:45.831684Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -340,6 +340,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "youtube:AVqhOC9ZfPQ",
+      "videoId": "AVqhOC9ZfPQ",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Google AI Studio: creá una app con IA desde cero | Aprendiendo IA #02",
+      "url": "https://www.youtube.com/watch?v=AVqhOC9ZfPQ",
+      "thumbnail": "https://i2.ytimg.com/vi/AVqhOC9ZfPQ/hqdefault.jpg",
+      "description": "¿Cómo convertir una idea en una app con Google AI Studio? En este episodio creamos Mi Día, un organizador de tareas generado con Gemini en el modo Build.\n\n• Describí el problema y las funciones.\n• Generá un prototipo y revisá la vista previa.\n• Probá las tareas y la barra de progreso antes de seguir mejorando.\n\nLa demo muestra la aplicación original exportada y ejecutada localmente. No es necesario saber programar para empezar, pero sí verificar lo generado. El acceso gratuito tiene límites; algunos servicios y despliegues pueden tener costes.\n\nGoogle AI Studio: https://aistudio.google.com/\nJG Next Gen: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nEncontrá más episodios en la playlist Aprendiendo IA a la par y los enlaces del perfil.\n\n#GoogleAIStudio #Gemini #InteligenciaArtificial #AprendiendoIA",
+      "publishedAt": "2026-12-09T23:00:04Z"
+    },
     {
       "id": "youtube:cOD5Dyb8pyA",
       "videoId": "cOD5Dyb8pyA",
