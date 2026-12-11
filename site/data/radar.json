@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T01:45:45.831684Z",
+  "updatedAt": "2026-12-11T04:25:51.459776Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -335,6 +335,40 @@
         {
           "heading": "Aplicaciones en el mundo físico",
           "text": "La empresa destaca que obtener datos reales suficientes sigue siendo un desafío para la robótica. Sus investigaciones incluyen métodos para evaluar vídeos sintéticos y estudiar si representan situaciones físicamente plausibles, con el fin de mejorar los datos de entrenamiento."
+        }
+      ]
+    },
+    {
+      "id": "a180b58704452dd2719e8d4b",
+      "url": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026",
+      "title": "Microsoft Presenta 175 Papers en NeurIPS 2026 sobre Avances en IA",
+      "summary": "Microsoft presentó 175 papers en NeurIPS 2026, siete seleccionados para presentación oral. Los estudios abordan navegación de agentes, razonamiento visual, evaluación de equidad, alineación 3D y eficiencia en entrenamiento de modelos. El enfoque busca hacer la IA más confiable, eficiente y accesible para aplicaciones reales.",
+      "impact": "Estos avances contribuyen a hacer la IA más segura, precisa y eficiente en entornos críticos como el empleo o la medicina. La investigación aborda desafíos fundamentales como la navegación sin destino conocido, la precisión en imágenes y la confiabilidad en evaluaciones de equidad.",
+      "category": "Novedades de IA",
+      "publishedAt": "2026-12-11T04:25:51.459776Z",
+      "sourcePublishedAt": "2026-12-11T02:00:19Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Redacción automática en español basada en el artículo original; se validaron estructura, fragmentos de evidencia y cifras. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "microsoft",
+          "name": "Microsoft Research",
+          "url": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026",
+          "supports": "Contenido del anuncio original."
+        }
+      ],
+      "sourceTitle": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+      "reviewMode": "source_article",
+      "sections": [
+        {
+          "heading": "Navegación sin destino conocido",
+          "text": "Un equipo de Microsoft desarrolló un benchmark con 39,016 trayectorias de navegación y 117,048 instrucciones verificadas por humanos. Probaron dos enfoques: uno imagina vistas futuras para actuar, y otro predice simultáneamente lo que ve y qué debe hacer. El primero produce rutas más coherentes, mientras el segundo se adapta mejor a entornos desconocidos. Este trabajo avanza en la capacidad de agentes de IA para moverse en espacios desconocidos sin destino previo."
+        },
+        {
+          "heading": "Evaluación de equidad en selección de empleados",
+          "text": "Un estudio revisó 40 investigaciones sobre sesgos de género y raza en sistemas de selección de empleados. Aunque usaban métodos similares, llegaron a conclusiones muy distintas. Al cambiar solo elementos como nombres en resumes o modelos, el 38% a 81% de los resultados cambiaron. Esto muestra que decisiones aparentemente pequeñas influyen fuertemente en la percepción de equidad, destacando la necesidad de métodos más rigurosos en evaluaciones de IA."
         }
       ]
     }
