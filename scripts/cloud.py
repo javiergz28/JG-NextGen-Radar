@@ -194,7 +194,11 @@ def run(force=False,dry_run=False,reserve_only=False):
             tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(path)
         else:
             print("DRY RUN: validated prospective edition; no write")
-    status=daily_status(data,config,now);status["reserve"]=inventory(data,now);print(json.dumps(status,ensure_ascii=False))
+    status=daily_status(data,config,now);status["reserve"]=inventory(data,now)
+    status["repoTargetMet"]=status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"]
+    if not status["repoTargetMet"]:
+        print("::warning title=Radar editorial incompleto::No se alcanzó la meta de herramientas; no se publicó material sin verificar.")
+    print(json.dumps(status,ensure_ascii=False))
     return 0 if status["newsMinimumMet"] and (not force or (news_added and repo_added)) else 1
 
 if __name__=="__main__":

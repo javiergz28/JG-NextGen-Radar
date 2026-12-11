@@ -10,6 +10,11 @@ class HealthTests(unittest.TestCase):
     def test_previous_day_uy(self):
         now=datetime(2026,12,4,15,tzinfo=timezone.utc)
         self.assertEqual(missing_days(self.config,self.data,now),[])
+    def test_recovered_edition_does_not_change_publication_time(self):
+        now=datetime(2026,12,11,13,tzinfo=timezone.utc)
+        item={"publishedAt":"2026-12-11T12:30:00Z"}
+        self.assertEqual(missing_days(self.config,{"news":[item]},now),["2026-12-10"])
+        self.assertEqual(missing_days(self.config,{"news":[{**item,"editionDate":"2026-12-10"}]},now),[])
     def test_missing_end_of_day(self):
         now=datetime(2026,12,5,2,45,tzinfo=timezone.utc)
         self.assertEqual(missing_days(self.config,self.data,now),["2026-12-04"])

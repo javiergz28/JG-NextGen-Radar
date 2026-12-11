@@ -65,6 +65,70 @@
       },
       "reviewedAt": "2026-12-07T23:01:44.116765Z",
       "expiresAt": "2026-12-14T22:09:17Z"
+    },
+    {
+      "candidate": {
+        "id": "49df305af12e6f1436ff185b",
+        "title": "Amazon SES introduces Autonomous Replies to enable AI-powered email conversations",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-autonomous-replies",
+        "publishedAt": "2026-12-10T00:00:00-03:00",
+        "sourceId": "aws",
+        "sourceName": "AWS What’s New"
+      },
+      "category": "Herramientas de IA",
+      "draft": {
+        "title": "Amazon SES suma respuestas interactivas por correo",
+        "summary": "AWS anunció una función de Amazon SES que permite conectar agentes a conversaciones por correo. La herramienta elabora el hilo y entrega respuestas, y admite tanto mensajes iniciados por un usuario como respuestas a correos que envía una empresa.",
+        "impact": "La función puede servir para prototipos de atención sin salir del correo. Antes de usarla con clientes conviene verificar el precio y decidir qué consultas necesitan revisión humana.",
+        "sections": [
+          {
+            "heading": "Qué automatiza Amazon SES",
+            "text": "AWS explica que SES administra la recepción y entrega de mensajes, el historial y la agrupación en conversaciones. La lógica de respuesta puede conectarse a agentes en Bedrock AgentCore o a componentes propios mediante AWS Lambda."
+          },
+          {
+            "heading": "Cómo probar sin arriesgar datos",
+            "text": "Una evaluación inicial puede usar un buzón de pruebas y mensajes ficticios. Interesa comprobar la conexión del historial al caso correcto, cuándo debe detenerse el agente y qué información no debe revelar."
+          }
+        ],
+        "evidence": [
+          "Amazon SES manages email receiving, message threading, conversation history, and response delivery",
+          "connect AI agents running on Amazon Bedrock AgentCore"
+        ]
+      },
+      "reviewedAt": "2026-12-11T12:20:35.012088Z",
+      "expiresAt": "2026-12-17T00:00:00-03:00"
+    },
+    {
+      "candidate": {
+        "id": "51ea8ac2b55d746aba9337e2",
+        "title": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
+        "publishedAt": "2026-12-10T00:00:00-03:00",
+        "sourceId": "aws",
+        "sourceName": "AWS What’s New"
+      },
+      "category": "Herramientas de IA",
+      "draft": {
+        "title": "OpenSearch facilita indexar datos estructurados desde S3",
+        "summary": "Amazon Web Services añadió a los dominios administrados de OpenSearch una función para incorporar datos estructurados directamente desde S3. El servicio puede leer registros JSON y aplicar transformaciones antes de indexarlos, sin que el equipo tenga que operar su propio proceso de ingestión.",
+        "impact": "Para proyectos con eventos o registros guardados en S3, es una opción para comparar búsqueda textual y semántica usando los mismos datos. Requiere revisar los permisos y costos del servicio.",
+        "sections": [
+          {
+            "heading": "Lotes o actualización continua",
+            "text": "La función ofrece un trabajo de ingestión para migrar datos existentes y un flujo para incorporar registros nuevos. AWS indica que admite archivos JSON, NDJSON y arreglos JSON como formatos de entrada."
+          },
+          {
+            "heading": "Cuándo probarlo",
+            "text": "Una prueba acotada puede indexar un conjunto de datos no sensibles y medir calidad de las búsquedas, latencia y costos. También conviene verificar los accesos antes de conectar una fuente de otra cuenta."
+          }
+        ],
+        "evidence": [
+          "makes data searchable in your domain without building or running an ingestion pipeline",
+          "generate sparse vector embeddings during ingestion through automatic semantic enrichment"
+        ]
+      },
+      "reviewedAt": "2026-12-11T12:20:35.012088Z",
+      "expiresAt": "2026-12-17T00:00:00-03:00"
     }
   ],
   "repositories": [
@@ -120,6 +184,58 @@
       },
       "reviewedAt": "2026-12-07T23:01:44.116765Z",
       "expiresAt": "2026-12-21T23:01:44.116765Z"
+    },
+    {
+      "candidate": {
+        "id": "repo:ggml-org/llama.cpp",
+        "name": "ggml-org/llama.cpp",
+        "url": "https://github.com/ggml-org/llama.cpp",
+        "license": "MIT"
+      },
+      "title": "llama.cpp",
+      "draft": {
+        "summary": "Motor de inferencia en C y C++ para ejecutar modelos de lenguaje en diferentes equipos, con herramientas de consola y un servidor compatible con la API de OpenAI.",
+        "useCase": "Permite comparar cuánto tarda el mismo modelo y cuánto rinde en equipos diferentes sin confundir cambios de configuración con diferencias de hardware.",
+        "requirements": "Un equipo compatible y un modelo GGUF apropiado para la memoria disponible.",
+        "caution": "Verificá la licencia del modelo y sus requisitos. Para comparar resultados usá los mismos pesos, cuantización, contexto y parámetros.",
+        "steps": [
+          "Consultá el binario o la guía de compilación indicada para tu sistema operativo.",
+          "Elegí un modelo GGUF compatible con la memoria de tu equipo.",
+          "Repetí el mismo caso varias veces y anotá latencia y velocidad por separado."
+        ],
+        "evidence": [
+          "inference with minimal setup and state-of-the-art performance on a wide range of hardware",
+          "Download and run a model directly from Hugging Face"
+        ]
+      },
+      "reviewedAt": "2026-12-11T12:20:35.012088Z",
+      "expiresAt": "2026-12-25T12:20:35.012088Z"
+    },
+    {
+      "candidate": {
+        "id": "repo:ggml-org/whisper.cpp",
+        "name": "ggml-org/whisper.cpp",
+        "url": "https://github.com/ggml-org/whisper.cpp",
+        "license": "MIT"
+      },
+      "title": "whisper.cpp",
+      "draft": {
+        "summary": "Implementación en C y C++ de Whisper para transcribir audio, con soporte para inferencia en CPU y opciones de aceleración según el equipo.",
+        "useCase": "Puede servir para transcribir una grabación de práctica y revisar si el resultado alcanza para preparar subtítulos sin enviar el archivo a una API.",
+        "requirements": "Un equipo compatible, el ejecutable y los archivos del modelo que elijas.",
+        "caution": "La precisión depende del audio y del idioma. Verificá nombres, números y pasajes dudosos antes de publicar una transcripción.",
+        "steps": [
+          "Revisá las opciones de instalación para tu sistema en el README oficial.",
+          "Elegí un modelo y probalo con un audio breve que tengas permiso de procesar.",
+          "Escuchá los tramos dudosos y compará el tiempo entre distintas configuraciones."
+        ],
+        "evidence": [
+          "High-performance inference of OpenAI's Whisper automatic speech recognition (ASR) model",
+          "optimized via ARM NEON, Accelerate framework"
+        ]
+      },
+      "reviewedAt": "2026-12-11T12:20:35.012088Z",
+      "expiresAt": "2026-12-25T12:20:35.012088Z"
     }
   ]
 }

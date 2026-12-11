@@ -139,6 +139,16 @@
       "allowedHosts": [
         "arxiv.org"
       ]
+    },
+    {
+      "id": "aws",
+      "name": "AWS What’s New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/",
+      "type": "primary",
+      "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "allowedHosts": [
+        "aws.amazon.com"
+      ]
     }
   ],
   "youtube": {

@@ -19,7 +19,9 @@ def missing_days(config,data,now):
     previous=today.date()-timedelta(days=1)
     days=[previous] if previous>=start else []
     if today.hour>=23 and today.date()>=start:days.append(today.date())
-    return [str(d) for d in days if sum(stamp(i["publishedAt"]).astimezone(tz).date()==d for i in data["news"])<config["editorial"]["dailyMinimums"]["news"]]
+    return [str(d) for d in days if sum(
+        i.get("editionDate",stamp(i["publishedAt"]).astimezone(tz).date().isoformat())==d.isoformat()
+        for i in data["news"])<config["editorial"]["dailyMinimums"]["news"]]
 
 def snapshot_matches(expected,actual):
     return all(expected[k]==actual.get(k) for k in ("news","repositories","videos"))
@@ -58,6 +60,7 @@ def main():
     now=datetime.now(timezone.utc)
     status=daily_status(data,config,now)
     result={"date":status["date"],"newsMinimumMet":status["newsMinimumMet"],"repoTargetMet":status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"],"reserve":inventory(data,now),"missingDays":missing_days(config,data,now),"publicMatches":public_check(config,data),"youtube":youtube_check(config,data,now)}
+    result["recoveredDays"]=sorted({i["editionDate"] for i in data["news"] if "editionDate" in i})
     with open(args.output,"w") as f:json.dump(result,f)
     print(json.dumps(result))
 if __name__=="__main__":main()

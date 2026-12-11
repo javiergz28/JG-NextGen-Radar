@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T04:25:51.459776Z",
+  "updatedAt": "2026-12-11T12:20:35.012088Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -371,6 +371,42 @@
           "text": "Un estudio revisó 40 investigaciones sobre sesgos de género y raza en sistemas de selección de empleados. Aunque usaban métodos similares, llegaron a conclusiones muy distintas. Al cambiar solo elementos como nombres en resumes o modelos, el 38% a 81% de los resultados cambiaron. Esto muestra que decisiones aparentemente pequeñas influyen fuertemente en la percepción de equidad, destacando la necesidad de métodos más rigurosos en evaluaciones de IA."
         }
       ]
+    },
+    {
+      "id": "49d75e745f6bea559806f66f",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune",
+      "title": "AWS presenta NeptuneMemory para compartir contexto entre agentes",
+      "summary": "Amazon Web Services presentó NeptuneMemory, un servidor para compartir memoria persistente entre agentes compatibles con MCP. La herramienta guarda decisiones, evidencias y procedimientos en un grafo de Amazon Neptune Analytics, en lugar de copiar archivos de contexto entre proyectos y herramientas.",
+      "impact": "Puede ayudar a un equipo a conservar el contexto cuando cambia de agente. La utilidad depende de qué se guarde y quién pueda consultarlo; el servicio de grafo de AWS puede tener costo.",
+      "category": "Agentes de IA",
+      "publishedAt": "2026-12-11T12:20:35.012088Z",
+      "sourcePublishedAt": "2026-12-10T00:00:00-03:00",
+      "eventDate": "2026-12-10",
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Anuncio revisado en fuente oficial. Edición del 10 recuperada el 11, sin antedatar la publicación. La fuente indica el día, no la hora.",
+      "sources": [
+        {
+          "id": "aws",
+          "name": "AWS What’s New",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune",
+          "supports": "Anuncio, memoria en grafo, compatibilidad con MCP y costo de Neptune."
+        }
+      ],
+      "editionDate": "2026-12-10",
+      "sourceDatePrecision": "day",
+      "sourceTitle": "Amazon Neptune announces NeptuneMemory, open source persistent memory for AI agents",
+      "reviewMode": "reviewed_article",
+      "sections": [
+        {
+          "heading": "Qué guarda el sistema",
+          "text": "Según AWS, el grafo conserva decisiones con sus motivos y evidencias, junto con reglas y procedimientos. Los agentes recuperan información por significado y pueden seguir relaciones entre registros para incorporar contexto pertinente."
+        },
+        {
+          "heading": "Cómo evaluar su uso",
+          "text": "Conviene empezar con un proyecto de prueba y datos ficticios para comprobar qué contexto recupera el agente. Antes de usarlo con información interna, definí permisos, retención y un presupuesto para el servicio de grafo."
+        }
+      ]
     }
   ],
   "videos": [
@@ -681,6 +717,29 @@
         "Leé la guía inicial y elegí el tipo de aplicación MCP.",
         "Creá una función sencilla en un entorno de prueba aislado.",
         "Conectá un cliente compatible y comprobá las entradas y salidas de la herramienta."
+      ]
+    },
+    {
+      "id": "repo:huggingface/smolagents",
+      "name": "huggingface/smolagents",
+      "url": "https://github.com/huggingface/smolagents",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "lastPushAt": "2026-12-09T15:44:54Z",
+      "readmeUrl": "https://github.com/huggingface/smolagents/blob/main/README.md",
+      "title": "smolagents",
+      "summary": "Biblioteca de Python para construir agentes que llaman herramientas o escriben código, con distintas opciones para conectar el modelo.",
+      "useCase": "Sirve para preparar un agente pequeño que clasifique ejemplos de prueba y comparar su desempeño con un flujo de reglas antes de integrar aplicaciones reales.",
+      "requirements": "Un entorno Python y un modelo compatible, local o de un proveedor, según el modo elegido.",
+      "caution": "Restringí herramientas y datos de prueba. Si el agente ejecuta código, revisá su aislamiento; si usa un proveedor, verificá las tarifas.",
+      "reviewNote": "README y licencia revisados; no implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-11T12:20:35.012088Z",
+      "reviewMode": "reviewed_guide",
+      "steps": [
+        "Prepará un entorno de Python aislado y revisá las opciones del modelo en la documentación.",
+        "Probá una tarea con datos ficticios y una herramienta de alcance limitado.",
+        "Registrá qué herramientas invocó y revisá errores antes de sumar datos reales."
       ]
     }
   ]

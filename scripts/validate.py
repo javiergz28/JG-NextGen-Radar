@@ -2,7 +2,8 @@
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
-from datetime import datetime, timezone
+from datetime import date as calendar_date, datetime, timezone
+from zoneinfo import ZoneInfo
 from collect import canonical, stamp
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -35,6 +36,12 @@ def validate(config,data):
                     check(isinstance(item.get("sections"),list) and 2<=len(item["sections"])<=3,"Missing full article")
                     check(all(isinstance(s,dict) and isinstance(s.get("heading"),str) and s["heading"].strip() and isinstance(s.get("text"),str) and s["text"].strip() for s in item["sections"]),"Invalid article section")
                 check(date(item["sourcePublishedAt"]) and stamp(item["sourcePublishedAt"])<=stamp(item["publishedAt"]),"Invalid source date")
+                if "editionDate" in item:
+                    day=calendar_date.fromisoformat(item["editionDate"])
+                    zone=ZoneInfo(config["editorial"]["timezone"])
+                    pub=stamp(item["publishedAt"]).astimezone(zone).date()
+                    source_day=stamp(item["sourcePublishedAt"]).astimezone(zone).date()
+                    check(item.get("reviewMode")=="reviewed_article" and item.get("eventDate")==day.isoformat() and source_day==day<pub,"Invalid recovered edition date")
                 check(item["basis"] in ("primary_announcement","independent_corroboration","research_publication","preprint"),"Invalid evidence basis")
                 for ref in item["sources"]:
                     check(ref["id"] in sources and bool(ref.get("supports")),"Unknown or unsupported source")

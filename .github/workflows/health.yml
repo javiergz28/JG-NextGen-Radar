@@ -50,11 +50,16 @@ jobs:
                   gh("issue","create","--title",title,"--body",body)
           for day in result["missingDays"]:
               issue("Radar: edición diaria faltante "+day,"No se registró el mínimo editorial en la fecha indicada (Uruguay). Revisar Radar Cloud y las fuentes. No se debe publicar información sin evidencia para cubrir el faltante.")
+          for day in result["recoveredDays"]:
+              title="Radar: edición diaria faltante "+day
+              for x in json.loads(gh("issue","list","--state","open","--search",title+" in:title","--json","number,title")):
+                  if x["title"]==title:gh("issue","close",str(x["number"]),"--comment","La cobertura fue incorporada con fecha real de publicación y fecha de edición separadas.")
           if not result["newsMinimumMet"] or not result["repoTargetMet"]:
               runs=json.loads(gh("run","list","--workflow","cloud.yml","--branch","main","--limit","10","--json","status,conclusion"))
               if not any(r["status"] in ("queued","in_progress","waiting","pending","requested") for r in runs):
                   args=["workflow","run","cloud.yml","--ref","main"]
-                  if runs and runs[0]["conclusion"] in ("failure","timed_out","cancelled"):
+                  needed=[k for k,missing in (("news",not result["newsMinimumMet"]),("repositories",not result["repoTargetMet"])) if missing]
+                  if runs and runs[0]["conclusion"] in ("failure","timed_out","cancelled") and all(result["reserve"][k]>0 for k in needed):
                       args.extend(["-f","reserve_only=true"])
                   gh(*args)
           yt=result["youtube"]

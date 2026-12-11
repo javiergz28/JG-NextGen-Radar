@@ -13,7 +13,7 @@ class ReserveTests(unittest.TestCase):
         self.now=stamp(self.r["news"][0]["reviewedAt"])+timedelta(minutes=1)
         self.n=self.r["news"][0]
     def test_expiration(self):
-        self.assertEqual(available(self.r,self.data,"news",self.now+timedelta(days=8)),[])
+        self.assertEqual(available(self.r,self.data,"news",max(stamp(x["expiresAt"]) for x in self.r["news"])+timedelta(seconds=1)),[])
     def test_consumed_id_and_url(self):
         self.data["news"]=[self.n["candidate"]]
         self.assertEqual(len(available(self.r,self.data,"news",self.now)),1)

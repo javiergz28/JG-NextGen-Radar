@@ -116,3 +116,7 @@ Dos ejecuciones de Radar Cloud fallaron por secciones, longitud y evidencia de b
 
 ### YouTube — recuperación y control de frescura (07/12/2026 UYT)
 Sync YouTube mantiene su cron de 30 minutos, no garantizado por GitHub. Radar Health compara ahora el feed oficial completo (IDs y metadatos) con la edición guardada; ante discrepancia o fallo solicita Sync YouTube solo si no hay otra ejecución activa y registra una incidencia deduplicada. La cierra cuando coincide. No se cambia el canal ni se usan credenciales de YouTube, no se incluyen videos privados/programados. Radar integrado consume el JSON editorial vivo al cargar la página; su JSON propio es exclusivamente contingencia del build, no debe sincronizarse mediante commits adicionales a LIVE.
+
+### Recuperación del 11/12/2026
+- La edición recuperada usa editionDate para cobertura histórica; publishedAt sigue siendo la incorporación real. Health cierra la incidencia de un día solo cuando la cobertura revisada quedó incorporada. Hubo un día de retraso: no se reescribe la historia del cron.
+- El objetivo de herramientas sigue siendo flexible: si no se cumple, Radar Cloud deja una advertencia visible y mantiene la incidencia editorial. Health solo usa recuperación exclusiva de reserva tras un fallo si hay candidatos elegibles para cada faltante; si no, deja reintentar la búsqueda normal.
