@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T04:13:34.493044Z",
+  "updatedAt": "2026-12-12T04:31:34.428078Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -444,6 +444,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "youtube:VVAMvvrnmNg",
+      "videoId": "VVAMvvrnmNg",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "¿Qué es GitHub y cómo usarlo sin programar?",
+      "url": "https://www.youtube.com/watch?v=VVAMvvrnmNg",
+      "thumbnail": "https://i3.ytimg.com/vi/VVAMvvrnmNg/hqdefault.jpg",
+      "description": "¿Qué es GitHub y cómo podés aprovecharlo sin saber programar? Descubrí cómo encontrar herramientas gratuitas y proyectos de código abierto, entender un repositorio y probar una aplicación real desde tu navegador.\n\nEn este episodio de Aprendiendo IA a la par:\n• Buscá un proyecto que te interese en GitHub.\n• Leé el README para entender qué hace y cómo se usa.\n• Encontrá la demo en About o en la documentación, si está disponible.\n• Descargá el código con Code → Download ZIP.\n\nProbalo con Excalidraw, una herramienta de dibujo y diagramas:\nRepositorio: https://github.com/excalidraw/excalidraw\nDemo oficial: https://excalidraw.com/\nGuía de descarga de código: https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives\n\nImportante: descargar el ZIP no instala una aplicación. Revisá la procedencia, la licencia y las instrucciones antes de ejecutar código.\n\n¿Qué herramienta te gustaría aprender en el próximo episodio? Contame en los comentarios.\nPara ver un proyecto real construido con GitHub y ChatGPT, tocá el video relacionado de este Short.\n\nAprendiendo IA a la par · EP003 | JG Next Gen\nMúsica: Sci-Fi Score — Arulo (Mixkit).\n\n#GitHub #GitHubParaPrincipiantes #AprendiendoIA",
+      "publishedAt": "2026-12-11T23:00:04Z"
+    },
     {
       "id": "youtube:AVqhOC9ZfPQ",
       "videoId": "AVqhOC9ZfPQ",
