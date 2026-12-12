@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T12:20:35.012088Z",
+  "updatedAt": "2026-12-12T04:13:34.493044Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -407,6 +407,40 @@
           "text": "Conviene empezar con un proyecto de prueba y datos ficticios para comprobar qué contexto recupera el agente. Antes de usarlo con información interna, definí permisos, retención y un presupuesto para el servicio de grafo."
         }
       ]
+    },
+    {
+      "id": "91b785aab1db8f55ead9060c",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock",
+      "title": "OpenAI GPT-6.3 Astra Lanzado en Amazon Bedrock",
+      "summary": "OpenAI presenta GPT-6.3 Astra, modelo especializado en coding, diseño visual y trabajo profesional, disponible en Amazon Bedrock. Está diseñado para mantener contexto, colaborar con menos instrucciones y resolver tareas complejas en áreas como ingeniería, finanzas y derecho.",
+      "impact": "Permite a empresas realizar tareas profesionales complejas con mayor eficiencia, mejorando el rendimiento y reduciendo costos mediante menos iteraciones y mejores resultados en procesos de análisis y desarrollo.",
+      "category": "Novedades de IA",
+      "publishedAt": "2026-12-12T04:13:34.493044Z",
+      "sourcePublishedAt": "2026-12-11T18:54:00Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Redacción automática en español basada en el artículo original; se validaron estructura, fragmentos de evidencia y cifras. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "aws",
+          "name": "AWS What’s New",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock",
+          "supports": "Contenido del anuncio original."
+        }
+      ],
+      "sourceTitle": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
+      "reviewMode": "source_article",
+      "sections": [
+        {
+          "heading": "Lanzamiento del modelo GPT-6.3 Astra",
+          "text": "AWS anunció la disponibilidad general de GPT-6.3 Astra, sucesor de GPT-6.2 Astra, diseñado para tareas complejas en coding, diseño visual y trabajo profesional. El modelo es más inteligente, rápido y capaz de mantener contexto a lo largo de revisiones, colaborando con menos instrucciones y completando tareas más exigentes en múltiples áreas como ingeniería, finanzas, derecho y análisis de datos."
+        },
+        {
+          "heading": "Uso y características clave",
+          "text": "GPT-6.3 Astra se enfoca en proyectos que requieren razonamiento sostenido y juicio experto, como analizar código complejo, reconciliar entradas contradictorias o crear entregables profesionales. Está optimizado para generar resultados útiles con poca instrucción detallada, mejorando la eficiencia de tokens y reduciendo el costo por tarea. Los usuarios pueden acceder a través de la consola de Amazon Bedrock o APIs, con soporte en regiones específicas y políticas de seguridad y gobierno de acceso."
+        }
+      ]
     }
   ],
   "videos": [
@@ -740,6 +774,29 @@
         "Prepará un entorno de Python aislado y revisá las opciones del modelo en la documentación.",
         "Probá una tarea con datos ficticios y una herramienta de alcance limitado.",
         "Registrá qué herramientas invocó y revisá errores antes de sumar datos reales."
+      ]
+    },
+    {
+      "id": "repo:ggml-org/llama.cpp",
+      "name": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "license": "MIT",
+      "language": "C++",
+      "lastPushAt": "2026-12-12T04:21:11Z",
+      "readmeUrl": "https://github.com/ggml-org/llama.cpp/blob/master/README.md",
+      "title": "llama.cpp",
+      "summary": "Motor de inferencia en C y C++ para ejecutar modelos de lenguaje en diferentes equipos, con herramientas de consola y un servidor compatible con la API de OpenAI.",
+      "useCase": "Permite comparar cuánto tarda el mismo modelo y cuánto rinde en equipos diferentes sin confundir cambios de configuración con diferencias de hardware.",
+      "requirements": "Un equipo compatible y un modelo GGUF apropiado para la memoria disponible.",
+      "caution": "Verificá la licencia del modelo y sus requisitos. Para comparar resultados usá los mismos pesos, cuantización, contexto y parámetros.",
+      "reviewNote": "Reserva editorial revisada; README y licencia revalidados al publicar. No implica auditoría ni prueba práctica.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-12T04:13:34.493044Z",
+      "reviewMode": "reviewed_guide",
+      "steps": [
+        "Consultá el binario o la guía de compilación indicada para tu sistema operativo.",
+        "Elegí un modelo GGUF compatible con la memoria de tu equipo.",
+        "Repetí el mismo caso varias veces y anotá latencia y velocidad por separado."
       ]
     }
   ]
