@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T01:35:05.357579Z",
+  "updatedAt": "2026-12-13T03:19:18.063316Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -441,6 +441,40 @@
           "text": "GPT-6.3 Astra se enfoca en proyectos que requieren razonamiento sostenido y juicio experto, como analizar código complejo, reconciliar entradas contradictorias o crear entregables profesionales. Está optimizado para generar resultados útiles con poca instrucción detallada, mejorando la eficiencia de tokens y reduciendo el costo por tarea. Los usuarios pueden acceder a través de la consola de Amazon Bedrock o APIs, con soporte en regiones específicas y políticas de seguridad y gobierno de acceso."
         }
       ]
+    },
+    {
+      "id": "49df305af12e6f1436ff185b",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-autonomous-replies",
+      "title": "Amazon SES suma respuestas interactivas por correo",
+      "summary": "AWS anunció una función de Amazon SES que permite conectar agentes a conversaciones por correo. La herramienta elabora el hilo y entrega respuestas, y admite tanto mensajes iniciados por un usuario como respuestas a correos que envía una empresa.",
+      "impact": "La función puede servir para prototipos de atención sin salir del correo. Antes de usarla con clientes conviene verificar el precio y decidir qué consultas necesitan revisión humana.",
+      "category": "Herramientas de IA",
+      "publishedAt": "2026-12-13T03:19:18.063316Z",
+      "sourcePublishedAt": "2026-12-10T00:00:00-03:00",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Reserva editorial revisada; evidencia revalidada en la fuente oficial al publicar. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "aws",
+          "name": "AWS What’s New",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-autonomous-replies",
+          "supports": "Anuncio original y alcance de la novedad."
+        }
+      ],
+      "sourceTitle": "Amazon SES introduces Autonomous Replies to enable AI-powered email conversations",
+      "reviewMode": "reviewed_article",
+      "sections": [
+        {
+          "heading": "Qué automatiza Amazon SES",
+          "text": "AWS explica que SES administra la recepción y entrega de mensajes, el historial y la agrupación en conversaciones. La lógica de respuesta puede conectarse a agentes en Bedrock AgentCore o a componentes propios mediante AWS Lambda."
+        },
+        {
+          "heading": "Cómo probar sin arriesgar datos",
+          "text": "Una evaluación inicial puede usar un buzón de pruebas y mensajes ficticios. Interesa comprobar la conexión del historial al caso correcto, cuándo debe detenerse el agente y qué información no debe revelar."
+        }
+      ]
     }
   ],
   "videos": [
@@ -817,6 +851,29 @@
         "Consultá el binario o la guía de compilación indicada para tu sistema operativo.",
         "Elegí un modelo GGUF compatible con la memoria de tu equipo.",
         "Repetí el mismo caso varias veces y anotá latencia y velocidad por separado."
+      ]
+    },
+    {
+      "id": "repo:ggml-org/whisper.cpp",
+      "name": "ggml-org/whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "license": "MIT",
+      "language": "C++",
+      "lastPushAt": "2026-12-11T11:43:49Z",
+      "readmeUrl": "https://github.com/ggml-org/whisper.cpp/blob/master/README.md",
+      "title": "whisper.cpp",
+      "summary": "Implementación en C y C++ de Whisper para transcribir audio, con soporte para inferencia en CPU y opciones de aceleración según el equipo.",
+      "useCase": "Puede servir para transcribir una grabación de práctica y revisar si el resultado alcanza para preparar subtítulos sin enviar el archivo a una API.",
+      "requirements": "Un equipo compatible, el ejecutable y los archivos del modelo que elijas.",
+      "caution": "La precisión depende del audio y del idioma. Verificá nombres, números y pasajes dudosos antes de publicar una transcripción.",
+      "reviewNote": "Reserva editorial revisada; README y licencia revalidados al publicar. No implica auditoría ni prueba práctica.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-13T03:19:18.063316Z",
+      "reviewMode": "reviewed_guide",
+      "steps": [
+        "Revisá las opciones de instalación para tu sistema en el README oficial.",
+        "Elegí un modelo y probalo con un audio breve que tengas permiso de procesar.",
+        "Escuchá los tramos dudosos y compará el tiempo entre distintas configuraciones."
       ]
     }
   ]
