@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T04:31:34.428078Z",
+  "updatedAt": "2026-12-13T01:35:05.357579Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -444,6 +444,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "youtube:M1u3wQ0ylq8",
+      "videoId": "M1u3wQ0ylq8",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "FortiManager: alerta crítica y qué versiones actualizar",
+      "url": "https://www.youtube.com/watch?v=M1u3wQ0ylq8",
+      "thumbnail": "https://i2.ytimg.com/vi/M1u3wQ0ylq8/hqdefault.jpg",
+      "description": "Fortinet confirmó la explotación de CVE-2026-147577 en FortiManager. Si tu organización usa FortiManager o FortiAnalyzer, verificá la versión instalada y aplicá la actualización indicada para esa rama.\n\nPara esta falla: 7.6.8 → 7.6.9 o posterior; 8.0.1 y 8.0.2 → 8.0.3 o posterior. Restringí el acceso a la consola. Si estuvo expuesta, revisá los registros con tu equipo: actualizar no prueba que no haya habido accesos previos.\n\nAviso oficial: https://www.fortiguard.com/psirt/FG-IR-26-290\nContexto: https://www.cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256\n\n#Fortinet #FortiManager #Ciberseguridad",
+      "publishedAt": "2026-12-12T10:25:55Z"
+    },
     {
       "id": "youtube:VVAMvvrnmNg",
       "videoId": "VVAMvvrnmNg",
