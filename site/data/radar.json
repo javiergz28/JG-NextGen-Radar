@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T03:19:18.063316Z",
+  "updatedAt": "2026-12-14T02:40:09.684058Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -478,6 +478,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "youtube:O1IhTA9mrDs",
+      "videoId": "O1IhTA9mrDs",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "¿Qué es MCP? Tools y Skills para que tu IA no pierda tareas",
+      "url": "https://www.youtube.com/watch?v=O1IhTA9mrDs",
+      "thumbnail": "https://i4.ytimg.com/vi/O1IhTA9mrDs/hqdefault.jpg",
+      "description": "¿Qué es MCP y cómo se relaciona con las tools y las skills de una IA? Aprendé a conectar herramientas, ejecutar tareas y mejorar las instrucciones de tu agente con una prueba concreta.\n\nEn EP004 de Aprendiendo IA a la par:\n• MCP (Model Context Protocol): conecta aplicaciones de IA con herramientas y datos.\n• Tools: acciones como leer, buscar y escribir.\n• Skills: procedimientos reutilizables que mejoramos con pruebas.\n• Demo: un filtro inicial deja una tarea sin clasificar (recreación didáctica). Al mejorar la skill y verificar el archivo, la prueba real contabiliza las cuatro tareas.\n\nBlender, GitHub y Gmail ilustran posibles capacidades con acceso autorizado. No todas las integraciones utilizan MCP. El ejemplo no implica acceso ilimitado ni entrenamiento del modelo.\n\nPara ver una automatización real con ChatGPT y GitHub, tocá el video relacionado de este Short cuando esté disponible.\n\n¿Qué tarea te gustaría automatizar y mejorar con una skill? Contame en los comentarios.\n\nDocumentación: modelcontextprotocol.io\nAprendiendo IA a la par · EP004 | JG Next Gen\nMúsica: Sci-Fi Score — Arulo (Mixkit).\n\n#MCP #Skills #ChatGPT #AprendiendoIA",
+      "publishedAt": "2026-12-13T23:00:10Z"
+    },
     {
       "id": "youtube:M1u3wQ0ylq8",
       "videoId": "M1u3wQ0ylq8",
