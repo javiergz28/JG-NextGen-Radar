@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T02:40:09.684058Z",
+  "updatedAt": "2026-12-14T17:59:58.172215Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -473,6 +473,40 @@
         {
           "heading": "Cómo probar sin arriesgar datos",
           "text": "Una evaluación inicial puede usar un buzón de pruebas y mensajes ficticios. Interesa comprobar la conexión del historial al caso correcto, cuándo debe detenerse el agente y qué información no debe revelar."
+        }
+      ]
+    },
+    {
+      "id": "51ea8ac2b55d746aba9337e2",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
+      "title": "OpenSearch facilita indexar datos estructurados desde S3",
+      "summary": "Amazon Web Services añadió a los dominios administrados de OpenSearch una función para incorporar datos estructurados directamente desde S3. El servicio puede leer registros JSON y aplicar transformaciones antes de indexarlos, sin que el equipo tenga que operar su propio proceso de ingestión.",
+      "impact": "Para proyectos con eventos o registros guardados en S3, es una opción para comparar búsqueda textual y semántica usando los mismos datos. Requiere revisar los permisos y costos del servicio.",
+      "category": "Herramientas de IA",
+      "publishedAt": "2026-12-14T17:59:58.172215Z",
+      "sourcePublishedAt": "2026-12-10T00:00:00-03:00",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Reserva editorial revisada; evidencia revalidada en la fuente oficial al publicar. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "aws",
+          "name": "AWS What’s New",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
+          "supports": "Anuncio original y alcance de la novedad."
+        }
+      ],
+      "sourceTitle": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
+      "reviewMode": "reviewed_article",
+      "sections": [
+        {
+          "heading": "Lotes o actualización continua",
+          "text": "La función ofrece un trabajo de ingestión para migrar datos existentes y un flujo para incorporar registros nuevos. AWS indica que admite archivos JSON, NDJSON y arreglos JSON como formatos de entrada."
+        },
+        {
+          "heading": "Cuándo probarlo",
+          "text": "Una prueba acotada puede indexar un conjunto de datos no sensibles y medir calidad de las búsquedas, latencia y costos. También conviene verificar los accesos antes de conectar una fuente de otra cuenta."
         }
       ]
     }
