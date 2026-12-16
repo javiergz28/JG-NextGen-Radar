@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T05:03:00.284665Z",
+  "updatedAt": "2026-12-16T08:01:34.067281Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -546,6 +546,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "youtube:yrxKL1jFwo4",
+      "videoId": "yrxKL1jFwo4",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Desktop Commander: conectá ChatGPT a tu Mac y PC con Windows #tecnologia",
+      "url": "https://www.youtube.com/watch?v=yrxKL1jFwo4",
+      "thumbnail": "https://i2.ytimg.com/vi/yrxKL1jFwo4/hqdefault.jpg",
+      "description": "Conectá ChatGPT con tu computadora y dale tareas reales. Con Desktop Commander y otras herramientas MCP podés trabajar con archivos, programas y automatizaciones en Mac y Windows, desde una sola conversación.\n\nCómo empezar:\n1. Conectá Remote Desktop Commander en ChatGPT.\n2. Instalá el agente y verificá que tu equipo esté en línea.\n3. Indicá dónde trabajar y pedile que compruebe el resultado.\n\nEl plan gratuito ofrece 10.000 llamadas mensuales de Desktop Commander. Pro elimina esa cuota mensual; ChatGPT conserva sus propios límites. Usá equipos y recursos autorizados.\n\nMirá el VIDEO RELACIONADO debajo del nombre del canal: te muestro cómo creé Radar IA con ChatGPT y GitHub.\n\nReferencias (para copiar o buscar):\nGuía oficial: https://desktopcommander.app/help/devices/connect-computer\nRadar IA: https://javiergz28.github.io/JG-NextGen-Radar/\n\n¿Qué tarea real le darías a ChatGPT en tu computadora?\n\nAprendiendo IA a la par · EP005 | Atlas Indómito / JG Next Gen\n#DesktopCommander #ChatGPT #MCP #AutomatizaciónIA #AprendiendoIA",
+      "publishedAt": "2026-12-15T23:00:24Z"
+    },
     {
       "id": "youtube:O1IhTA9mrDs",
       "videoId": "O1IhTA9mrDs",
