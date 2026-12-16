@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T17:59:58.172215Z",
+  "updatedAt": "2026-12-16T05:03:00.284665Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -507,6 +507,40 @@
         {
           "heading": "Cuándo probarlo",
           "text": "Una prueba acotada puede indexar un conjunto de datos no sensibles y medir calidad de las búsquedas, latencia y costos. También conviene verificar los accesos antes de conectar una fuente de otra cuenta."
+        }
+      ]
+    },
+    {
+      "id": "cfbe1da374f486a39ed666b6",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream",
+      "title": "Amazon Connect ofrece flujo de eventos para solicitudes de tiempo libre de agentes",
+      "summary": "Amazon Connect ahora envía eventos en tiempo real sobre solicitudes de tiempo libre de agentes a Amazon EventBridge. Esto permite sincronizar sistemas de recursos humanos automáticamente, evitando duplicados y reduciendo la carga administrativa al notificar inmediatamente cambios en las solicitudes.",
+      "impact": "Las empresas pueden automatizar actualizaciones en sus sistemas de RRHH, mejorando la precisión y eficiencia en la gestión del tiempo libre de los agentes.",
+      "category": "Novedades de IA",
+      "publishedAt": "2026-12-16T05:03:00.284665Z",
+      "sourcePublishedAt": "2026-12-15T19:04:00Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Redacción automática en español basada en el artículo original; se validaron estructura, fragmentos de evidencia y cifras. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "aws",
+          "name": "AWS What’s New",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream",
+          "supports": "Contenido del anuncio original."
+        }
+      ],
+      "sourceTitle": "Amazon Connect Customer now provides an event stream for agent time-off events",
+      "reviewMode": "source_article",
+      "sections": [
+        {
+          "heading": "Nueva funcionalidad de eventos para gestión de tiempo libre",
+          "text": "Amazon Connect ahora publica eventos sobre solicitudes de tiempo libre —como creación, aprobación, rechazo o cancelación— en Amazon EventBridge. Esto permite a las organizaciones mantener sus sistemas de RRHH actualizados sin intervención manual, reduciendo errores y el tiempo dedicado a verificaciones manuales entre sistemas."
+        },
+        {
+          "heading": "Disponibilidad y contexto de uso",
+          "text": "La funcionalidad está disponible en todos los regiones de AWS donde Amazon Connect Customer ofrezca planificación de agentes. Es ideal para empresas que gestionan grandes equipos de atención al cliente y necesitan integración automática entre sus sistemas de gestión de personal y de soporte."
         }
       ]
     }
