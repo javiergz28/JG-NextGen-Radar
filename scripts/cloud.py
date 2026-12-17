@@ -15,6 +15,7 @@ from editorial import gh, read_json, source_hosts, news_record, repo_record, rep
 from validate import validate
 from article import ArticleText, compose, compose_tool
 from reserve import recover, inventory
+from editorial_policy import healthy_news_collection, news_outcome, quiet_streak_before
 import base64
 import time
 
@@ -136,14 +137,8 @@ def run(force=False,dry_run=False,reserve_only=False):
     state_path=ROOT/"site/data/editorial-status.json"
     state=read_json(state_path) if state_path.exists() else {"schemaVersion":1,"updatedAt":None,"days":{}}
     prior_days=state.get("days",{})
-    prior_streak=0
-    from datetime import timedelta
-    from zoneinfo import ZoneInfo
-    local_today=now.astimezone(ZoneInfo(config["editorial"]["timezone"])).date()
-    cursor=local_today-timedelta(days=1)
-    while prior_days.get(str(cursor),{}).get("newsStatus")=="no_verified_news":
-        prior_streak+=1;cursor-=timedelta(days=1)
-    expanded=prior_streak>=1
+    expanded=quiet_streak_before(status["date"],prior_days)>=1
+    collected_primary=False
     need_news=status["counts"]["news"]<config["editorial"]["dailyTargets"]["news"] or force
     need_repo=status["counts"]["repositories"]<config["editorial"]["dailyTargets"]["repositories"] or force
     if need_news and not reserve_only:
@@ -158,7 +153,9 @@ def run(force=False,dry_run=False,reserve_only=False):
                 print("Feed collection timed out; retrying")
                 continue
             if collected.returncode or not cache.exists():continue
-            candidates=eligible(read_json(cache)["candidates"],data)
+            batch=read_json(cache)
+            collected_primary = collected_primary or healthy_news_collection(batch, config["sources"])
+            candidates=eligible(batch["candidates"],data)
             options=[{"id":x["id"],"title":x["title"],"source":x["sourceName"]} for x in candidates[:20]]
             preferred=choose_free(options,os.environ.get("OPENROUTER_API_KEY"))
             if preferred:candidates.sort(key=lambda x:x["id"]==preferred,reverse=True)
@@ -214,13 +211,10 @@ def run(force=False,dry_run=False,reserve_only=False):
             print("DRY RUN: validated prospective edition; no write")
     status=daily_status(data,config,now)
     day=status["date"]
-    day_news=any(__import__("collect").stamp(x["publishedAt"]).astimezone(ZoneInfo(config["editorial"]["timezone"])).date()==local_today for x in data["news"])
-    if day_news:
-        news_state="news_published";streak=0
-    else:
-        news_state="no_verified_news";streak=prior_streak+1
-    repo_today=any(__import__("collect").stamp(x["publishedAt"]).astimezone(ZoneInfo(config["editorial"]["timezone"])).date()==local_today for x in data["repositories"])
-    state.setdefault("days",{})[day]={"newsStatus":news_state,"noNewsStreak":streak,"searchMode":"expanded" if expanded else "standard","repoStatus":"recommended" if repo_today else "not_found","executionStatus":"success","updatedAt":__import__("collect").iso(now)}
+    news_state,streak=news_outcome(day,prior_days,status["counts"]["news"]>0,collected_primary,reserve_only)
+    repo_today=status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"]
+    success=news_state in ("news_published","no_verified_news") and repo_today
+    state.setdefault("days",{})[day]={"newsStatus":news_state,"noNewsStreak":streak,"searchMode":"reserve_only" if reserve_only else ("expanded" if expanded else "standard"),"repoStatus":"recommended" if repo_today else "not_found","executionStatus":"success" if success else "incomplete","updatedAt":__import__("collect").iso(now)}
     state["updatedAt"]=__import__("collect").iso(now)
     if not dry_run:
         tmp=state_path.with_suffix(".tmp");tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(state_path)
@@ -231,7 +225,7 @@ def run(force=False,dry_run=False,reserve_only=False):
     if not status["repoTargetMet"]:
         print("::warning title=Radar editorial incompleto::No se alcanzó la meta de herramientas; no se publicó material sin verificar.")
     print(json.dumps(status,ensure_ascii=False))
-    return 0 if (news_state in ("news_published","no_verified_news")) and (repo_added or repo_today) else 1
+    return 0 if success else 1
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--force",action="store_true");p.add_argument("--dry-run",action="store_true");p.add_argument("--reserve-only",action="store_true")
