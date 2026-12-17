@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T00:18:40.360465Z",
+  "updatedAt": "2026-12-17T03:16:32.239354Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -985,6 +985,29 @@
         "Instala Tesseract mediante paquetes precompilados o desde fuente.",
         "Usa el comando tesseract con el nombre de la imagen y el archivo de salida.",
         "Especifica el idioma y modo de segmentación con opciones como --l lang y --psm pagesegmode."
+      ]
+    },
+    {
+      "id": "repo:ayghri/i-have-adhd",
+      "name": "ayghri/i-have-adhd",
+      "url": "https://github.com/ayghri/i-have-adhd",
+      "license": "MIT",
+      "language": "Python",
+      "lastPushAt": "2026-12-10T06:09:59Z",
+      "readmeUrl": "https://github.com/ayghri/i-have-adhd/blob/main/README.md",
+      "title": "i-have-adhd",
+      "summary": "Herramienta para mejorar respuestas en asistentes de código con enfoque en claridad y acción directa, sin diagnóstico de ADHD.",
+      "useCase": "Usarla en entornos de desarrollo para obtener respuestas estructuradas, con pasos numerados y acciones inmediatas, evitando respuestas vagas o redundantes.",
+      "requirements": "Acceso a un asistente de código con soporte para plugins; conocimiento básico de desarrollo; necesidad de respuestas claras y directas en procesos técnicos.",
+      "caution": "No reemplaza diagnósticos médicos de ADHD; se basa en principios de organización de tareas, no en tratamientos psicológicos.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-17T03:16:32.239354Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instala el plugin desde GitHub y revisa las instrucciones en AGENTS.md.",
+        "Activa el comando /i-have-adhd para obtener respuestas con pasos numerados.",
+        "Sigue la acción inmediata y el siguiente paso claro sin tangentes."
       ]
     }
   ]
