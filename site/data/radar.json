@@ -1018,7 +1018,7 @@
       "steps": [
         "Instala Tesseract mediante paquetes precompilados o desde fuente.",
         "Usa el comando tesseract con el nombre de la imagen y el archivo de salida.",
-        "Especifica el idioma y modo de segmentación con opciones como --l lang y --psm pagesegmode."
+        "Especifica el idioma y modo de segmentación con opciones como -l lang y --psm pagesegmode."
       ]
     },
     {
