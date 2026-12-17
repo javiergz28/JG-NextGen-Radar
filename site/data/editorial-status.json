@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T03:16:32.239354Z",
+  "updatedAt": "2026-12-17T03:34:27.001472Z",
   "days": {
     "2026-12-16": {
       "newsStatus": "news_published",
@@ -11,12 +11,12 @@
       "updatedAt": "2026-12-17T00:18:40.360465Z"
     },
     "2026-12-17": {
-      "newsStatus": "no_verified_news",
-      "noNewsStreak": 1,
+      "newsStatus": "news_published",
+      "noNewsStreak": 0,
       "searchMode": "standard",
       "repoStatus": "recommended",
       "executionStatus": "success",
-      "updatedAt": "2026-12-17T03:16:32.239354Z"
+      "updatedAt": "2026-12-17T03:34:27.001472Z"
     }
   }
 }

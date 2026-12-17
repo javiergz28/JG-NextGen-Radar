@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T03:16:32.239354Z",
+  "updatedAt": "2026-12-17T03:34:27.001472Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -541,6 +541,40 @@
         {
           "heading": "Disponibilidad y contexto de uso",
           "text": "La funcionalidad está disponible en todos los regiones de AWS donde Amazon Connect Customer ofrezca planificación de agentes. Es ideal para empresas que gestionan grandes equipos de atención al cliente y necesitan integración automática entre sus sistemas de gestión de personal y de soporte."
+        }
+      ]
+    },
+    {
+      "id": "6c0e37dadcb07d2ee09908b7",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/security-hub-core-capabilities-no-cost",
+      "title": "AWS Security Hub Lanza Funcionalidades Básicas Gratis",
+      "summary": "AWS ha integrado funcionalidades esenciales de Security Hub sin costo adicional, permitiendo a los usuarios ver, priorizar y responder hallazgos de seguridad de forma centralizada. Las capacidades incluyen agregación de datos de servicios como GuardDuty y Inspector, y compatibilidad con herramientas como Jira y ServiceNow. El plan Essentials sigue disponible con una prueba gratuita de 30 días.",
+      "impact": "Las empresas pueden mejorar su visibilidad en seguridad sin costos iniciales, acelerando la detección de riesgos. Esto facilita la gestión de postura de seguridad en múltiples cuentas y regiones, aunque los servicios de seguridad originales siguen siendo pagados.",
+      "category": "Novedades de IA",
+      "publishedAt": "2026-12-17T03:34:27.001472Z",
+      "sourcePublishedAt": "2026-12-16T14:00:00Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Redacción automática en español basada en el artículo original; se validaron estructura, fragmentos de evidencia y cifras. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "aws",
+          "name": "AWS What’s New",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/security-hub-core-capabilities-no-cost",
+          "supports": "Contenido del anuncio original."
+        }
+      ],
+      "sourceTitle": "AWS Security Hub now includes core capabilities at no additional charge",
+      "reviewMode": "source_article",
+      "sections": [
+        {
+          "heading": "Nuevas capacidades gratuitas",
+          "text": "AWS Security Hub ahora ofrece un conjunto básico de funciones sin costo adicional. Estas permiten reunir hallazgos de servicios como GuardDuty, Inspector y Macie en un solo lugar, agrupándolos por cuentas y regiones. Los usuarios pueden monitorear su postura de seguridad en un panel resumido, aplicar reglas de automatización y crear tickets en plataformas como Jira Cloud o ServiceNow. Todo esto se accede desde la consola o mediante APIs, sin que se cobren los servicios de seguridad que generan los hallazgos."
+        },
+        {
+          "heading": "Opciones adicionales y límites",
+          "text": "El plan Essentials, que ofrece análisis avanzado como rutas de ataque, planes de corrección y inventario de recursos, sigue disponible. Puede activarse en cualquier cuenta y región con una prueba gratuita de 30 días. Aunque los servicios de seguridad originales siguen siendo pagados, el acceso básico ahora es gratuito para todos los usuarios en regiones comerciales de AWS. No se modifican los planes existentes para usuarios que ya los usan."
         }
       ]
     }
