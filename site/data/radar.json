@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T03:34:27.001472Z",
+  "updatedAt": "2026-12-17T23:04:17.419630Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -580,6 +580,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "youtube:M-pMOKqJ9i4",
+      "videoId": "M-pMOKqJ9i4",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Cómo organizar ChatGPT en 4 niveles",
+      "url": "https://www.youtube.com/watch?v=M-pMOKqJ9i4",
+      "thumbnail": "https://i2.ytimg.com/vi/M-pMOKqJ9i4/hqdefault.jpg",
+      "description": "Cómo organizar ChatGPT en 4 niveles: personalización, proyectos, chats y procedimientos. Separá tus tareas y mantené el contexto correcto sin repetir las mismas instrucciones.\n\nEn este episodio te muestro un proyecto real de demostración con datos ficticios:\n- Definí instrucciones generales y distinguí memoria de documentos.\n- Creá un proyecto por objetivo, con fuentes e instrucciones propias.\n- Separá las conversaciones y definí objetivo, contexto, límites y resultado.\n- Documentá procedimientos reutilizables y elegí el esfuerzo de razonamiento según la tarea.\n\nProbalo con un proyecto que uses todas las semanas.\n\nLas opciones dependen del plan y disponibilidad. Los cuatro niveles son un método de organización propio, no una jerarquía oficial.\n\nSerie: Aprendiendo IA a la par. Mirá el video relacionado para profundizar y encontrá más episodios de Aprendiendo IA a la par en el canal.\n\nFuentes oficiales:\nhttps://help.openai.com/es-419/articles/8096356-chatgpt-custom-instructions\nhttps://help.openai.com/es-419/articles/10169521-projects-in-chatgpt\nhttps://help.openai.com/en/articles/8590148-memory-in-chatgpt\nhttps://help.openai.com/en/articles/20001066-skills-in-chatgpt\nhttps://help.openai.com/en/articles/20001256-plugins-in-chatgpt\nhttps://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt\nhttps://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt\n\n#ChatGPT #InteligenciaArtificial #Productividad\n\nCréditos y referencias:\nNarración con voz propia de Javier Gutiérrez, procesada con ElevenLabs (Eleven v4): https://elevenlabs.io/\nDemostraciones y extractos de documentación: ChatGPT, de OpenAI. Las marcas pertenecen a sus respectivos titulares. Contenido independiente, sin afiliación ni patrocinio de OpenAI o ElevenLabs.",
+      "publishedAt": "2026-12-17T23:00:37Z"
+    },
     {
       "id": "youtube:yrxKL1jFwo4",
       "videoId": "yrxKL1jFwo4",
