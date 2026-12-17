@@ -34,7 +34,7 @@ def discover(config, days):
     queries=config["editorial"]["repositoryTopics"]
     items={}
     for topic in queries:
-        q=f"topic:{topic} archived:false pushed:>={(now-timedelta(days=days)).date()}"
+        q=f"topic:{topic} archived:false"
         result=gh("search/repositories?"+urlencode({"q":q,"sort":"stars","order":"desc","per_page":20}))
         for repo in result["items"]:
             license_id=(repo.get("license") or {}).get("spdx_id")

@@ -103,6 +103,13 @@ def eligible(candidates,data):
     terms={"ai","model","models","agent","agents","automation","security","developer","coding","intelligence","gemini","mcp","openai","research"}
     return sorted(candidates,key=lambda x:(bool(words(x["title"])&terms),x["publishedAt"]),reverse=True)
 
+def rotate(items,now,size=3,pool=60):
+    """Each run starts on a different block, so failing projects do not stall the Radar."""
+    top=items[:pool]
+    if not top:return []
+    start=(int(now.timestamp()//3600)*size)%len(top)
+    return (top[start:]+top[:start])+items[pool:]
+
 def build_news(item,config,now,body,repair=True):
     draft=compose(item,body,repair=repair)
     review={"candidateId":item["id"],"decision":"approved","basis":"primary_announcement",
@@ -126,12 +133,23 @@ def run(force=False,dry_run=False,reserve_only=False):
     if config["editorial"]["cloud"]["billingAllowed"] is not False:raise ValueError("Billing policy violated")
     path=ROOT/"site/data/radar.json";data=read_json(path);now=datetime.now(timezone.utc)
     status=daily_status(data,config,now);changed=False;news_added=False
-    need_news=not status["newsMinimumMet"] or force
+    state_path=ROOT/"site/data/editorial-status.json"
+    state=read_json(state_path) if state_path.exists() else {"schemaVersion":1,"updatedAt":None,"days":{}}
+    prior_days=state.get("days",{})
+    prior_streak=0
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    local_today=now.astimezone(ZoneInfo(config["editorial"]["timezone"])).date()
+    cursor=local_today-timedelta(days=1)
+    while prior_days.get(str(cursor),{}).get("newsStatus")=="no_verified_news":
+        prior_streak+=1;cursor-=timedelta(days=1)
+    expanded=prior_streak>=1
+    need_news=status["counts"]["news"]<config["editorial"]["dailyTargets"]["news"] or force
     need_repo=status["counts"]["repositories"]<config["editorial"]["dailyTargets"]["repositories"] or force
     if need_news and not reserve_only:
         draft_attempts=0
         attempted_ids=set()
-        for days in (7,30):
+        for days in ((7,30,60,90) if expanded else (7,30)):
             cache=ROOT/".cache/candidates.json"
             cache.unlink(missing_ok=True)
             try:
@@ -170,12 +188,12 @@ def run(force=False,dry_run=False,reserve_only=False):
             repos=read_json(ROOT/".cache/repositories.json")
             seen={x["name"].lower() for x in data["repositories"]}
             repos=[r for r in repos if r["name"].lower() not in seen and r.get("description")]
-            for attempt,item in enumerate(repos[:3]):
+            for attempt,item in enumerate(rotate(repos,now)[:5]):
                 if time.monotonic()-started>900:break
                 try:
                     metadata=repo_metadata(item["name"])
                     body=repo_readme(metadata["name"])
-                    draft=compose_tool(metadata,body,repair=attempt==0)
+                    draft=compose_tool(metadata,body,repair=attempt<3)
                     review={"decision":"approved","title":metadata["name"].split("/")[-1],**draft,
                         "reviewNote":"Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad."}
                     record=repo_record(review,metadata,now);record.update(reviewMode="source_guide",steps=draft["steps"])
@@ -194,12 +212,26 @@ def run(force=False,dry_run=False,reserve_only=False):
             tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(path)
         else:
             print("DRY RUN: validated prospective edition; no write")
-    status=daily_status(data,config,now);status["reserve"]=inventory(data,now)
+    status=daily_status(data,config,now)
+    day=status["date"]
+    day_news=any(__import__("collect").stamp(x["publishedAt"]).astimezone(ZoneInfo(config["editorial"]["timezone"])).date()==local_today for x in data["news"])
+    if day_news:
+        news_state="news_published";streak=0
+    else:
+        news_state="no_verified_news";streak=prior_streak+1
+    repo_today=any(__import__("collect").stamp(x["publishedAt"]).astimezone(ZoneInfo(config["editorial"]["timezone"])).date()==local_today for x in data["repositories"])
+    state.setdefault("days",{})[day]={"newsStatus":news_state,"noNewsStreak":streak,"searchMode":"expanded" if expanded else "standard","repoStatus":"recommended" if repo_today else "not_found","executionStatus":"success","updatedAt":__import__("collect").iso(now)}
+    state["updatedAt"]=__import__("collect").iso(now)
+    if not dry_run:
+        tmp=state_path.with_suffix(".tmp");tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(state_path)
+    else: print("DRY RUN: editorial status not written")
+    status["editorialStatus"]=state["days"][day]
+    status["reserve"]=inventory(data,now)
     status["repoTargetMet"]=status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"]
     if not status["repoTargetMet"]:
         print("::warning title=Radar editorial incompleto::No se alcanzó la meta de herramientas; no se publicó material sin verificar.")
     print(json.dumps(status,ensure_ascii=False))
-    return 0 if status["newsMinimumMet"] and (not force or (news_added and repo_added)) else 1
+    return 0 if (news_state in ("news_published","no_verified_news")) and (repo_added or repo_today) else 1
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--force",action="store_true");p.add_argument("--dry-run",action="store_true");p.add_argument("--reserve-only",action="store_true")

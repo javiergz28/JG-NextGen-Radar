@@ -70,8 +70,19 @@ def validate(config,data):
     if ids: check(data["updatedAt"] is not None,"Missing update date")
     return True
 
+def validate_editorial_status(state):
+    check(state.get("schemaVersion")==1 and isinstance(state.get("days"),dict),"Invalid editorial status schema")
+    for day,entry in state["days"].items():
+        check(bool(__import__("re").fullmatch(r"\d{4}-\d{2}-\d{2}",day)),"Invalid editorial status date")
+        check(entry.get("newsStatus") in ("news_published","no_verified_news"),"Invalid news status")
+        check(entry.get("executionStatus") in ("success","technical_incident"),"Invalid execution status")
+        check(isinstance(entry.get("noNewsStreak"),int) and entry["noNewsStreak"]>=0,"Invalid no-news streak")
+    return True
+
 if __name__=="__main__":
     config=json.loads((ROOT/"config/sources.json").read_text())
     data=json.loads((ROOT/"site/data/radar.json").read_text())
     validate(config,data)
+    state_path=ROOT/"site/data/editorial-status.json"
+    if state_path.exists():validate_editorial_status(json.loads(state_path.read_text()))
     print(f"Validation OK: {len(config['sources'])} sources, {len(data['news'])} news, {len(data['repositories'])} repositories, {len(data['videos'])} videos")

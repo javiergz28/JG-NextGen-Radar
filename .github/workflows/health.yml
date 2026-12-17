@@ -48,6 +48,10 @@ jobs:
               existing=json.loads(gh("issue","list","--state","open","--search",title+" in:title","--json","number,title"))
               if not any(x["title"]==title for x in existing):
                   gh("issue","create","--title",title,"--body",body)
+          if result.get("priorityEditorialAlert"):
+              day=result["date"]
+              title="Radar: alerta editorial prioritaria — cuatro días sin noticias verificadas " + day
+              issue(title,"Se acumularon cuatro días consecutivos sin novedades que superen los criterios editoriales. No publicar contenido sin verificar. Revisar feeds, adaptadores, cobertura de fuentes y términos de búsqueda; registrar el diagnóstico y corregir la causa.")
           for day in result["missingDays"]:
               issue("Radar: edición diaria faltante "+day,"No se registró el mínimo editorial en la fecha indicada (Uruguay). Revisar Radar Cloud y las fuentes. No se debe publicar información sin evidencia para cubrir el faltante.")
           for day in result["recoveredDays"]:

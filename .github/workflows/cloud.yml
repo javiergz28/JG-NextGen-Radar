@@ -27,18 +27,24 @@ jobs:
   editorial:
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/radar-model
+          key: radar-model-${{ hashFiles('scripts/article.py') }}
+          restore-keys: radar-model-
       - name: Editorial
         id: editorial
         env:
           GH_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           RADAR_CPU_WRITER: '1'
+          RADAR_MODEL_CACHE: /home/runner/.cache/radar-model
           FORCE: ${{ inputs.force }}
           DRY_RUN: ${{ inputs.dry_run }}
           RESERVE_ONLY: ${{ inputs.reserve_only }}
@@ -57,7 +63,7 @@ jobs:
         if: always() && steps.editorial.outcome != 'skipped' && !cancelled()
         run: |
           python scripts/validate.py
-          git add site/data/radar.json
+          git add site/data/radar.json site/data/editorial-status.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

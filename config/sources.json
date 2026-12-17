@@ -149,6 +149,17 @@
       "allowedHosts": [
         "aws.amazon.com"
       ]
+    },
+    {
+      "id": "nist",
+      "name": "NIST",
+      "url": "https://www.nist.gov/",
+      "type": "primary",
+      "feed": "https://www.nist.gov/news-events/news/rss.xml",
+      "allowedHosts": [
+        "nist.gov"
+      ],
+      "scope": "AI, cybersecurity, standards and emerging technology; select only materially relevant items"
     }
   ],
   "youtube": {
@@ -180,10 +191,23 @@
     ],
     "onNoVerifiedNews": "alert_and_retry_without_publishing_unverified",
     "repositoryTopics": [
-      "mcp",
       "ai-agents",
+      "multi-agent-systems",
+      "mcp",
       "automation",
-      "developer-tools"
+      "local-llm",
+      "llama",
+      "ai-assisted-development",
+      "developer-tools",
+      "productivity",
+      "memory",
+      "rag",
+      "evaluation",
+      "observability",
+      "ai-security",
+      "data-processing",
+      "multimedia",
+      "machine-learning"
     ],
     "cloud": {
       "billingAllowed": false,
@@ -197,6 +221,26 @@
       "lastRetryLocal": "23:17",
       "endOfDayCheckLocal": "23:47",
       "billingAllowed": false
+    },
+    "repositoryDiscovery": {
+      "freshnessIsNotRequired": true,
+      "excludePreviouslyPublished": true,
+      "requireReadmeAndSpdxLicense": true,
+      "requirePracticalUseCase": true,
+      "fallback": "reviewed_unpublished_candidates"
+    },
+    "noNewsPolicy": {
+      "allowed": true,
+      "maximumConsecutiveDays": 3,
+      "expandedSearchAfterDays": 1,
+      "expandedLookbacksDays": [
+        7,
+        30,
+        60,
+        90
+      ],
+      "priorityAlertOnDay": 4,
+      "neverPublishUnverified": true
     }
   }
 }

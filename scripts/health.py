@@ -12,7 +12,7 @@ from reserve import inventory
 from youtube import fetch as fetch_youtube, parse_feed
 
 BASE="https://javiergz28.github.io/JG-NextGen-Radar/"
-def missing_days(config,data,now):
+def missing_days(config,data,now,state=None):
     tz=ZoneInfo(config["editorial"]["timezone"])
     today=now.astimezone(tz)
     start=datetime.fromisoformat(config["editorial"]["monitoring"]["startDate"]).date()
@@ -21,7 +21,7 @@ def missing_days(config,data,now):
     if today.hour>=23 and today.date()>=start:days.append(today.date())
     return [str(d) for d in days if sum(
         i.get("editionDate",stamp(i["publishedAt"]).astimezone(tz).date().isoformat())==d.isoformat()
-        for i in data["news"])<config["editorial"]["dailyMinimums"]["news"]]
+        for i in data["news"])<config["editorial"]["dailyMinimums"].get("news",1) and not (state or {}).get("days",{}).get(str(d),{}).get("executionStatus")=="success"]
 
 def snapshot_matches(expected,actual):
     return all(expected[k]==actual.get(k) for k in ("news","repositories","videos"))
@@ -59,7 +59,10 @@ def main():
     config=read_json(ROOT/"config/sources.json");data=read_json(ROOT/"site/data/radar.json");validate(config,data)
     now=datetime.now(timezone.utc)
     status=daily_status(data,config,now)
-    result={"date":status["date"],"newsMinimumMet":status["newsMinimumMet"],"repoTargetMet":status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"],"reserve":inventory(data,now),"missingDays":missing_days(config,data,now),"publicMatches":public_check(config,data),"youtube":youtube_check(config,data,now)}
+    state_path=ROOT/"site/data/editorial-status.json"
+    editorial_state=read_json(state_path) if state_path.exists() else {"days":{}}
+    today_state=editorial_state.get("days",{}).get(status["date"],{})
+    result={"date":status["date"],"newsMinimumMet":status["newsMinimumMet"],"repoTargetMet":status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"],"reserve":inventory(data,now),"missingDays":missing_days(config,data,now,editorial_state),"editorialStatus":today_state,"priorityEditorialAlert":today_state.get("newsStatus")=="no_verified_news" and today_state.get("noNewsStreak",0)>=4,"publicMatches":public_check(config,data),"youtube":youtube_check(config,data,now)}
     result["recoveredDays"]=sorted({i["editionDate"] for i in data["news"] if "editionDate" in i})
     with open(args.output,"w") as f:json.dump(result,f)
     print(json.dumps(result))
