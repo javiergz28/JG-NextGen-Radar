@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T08:01:34.067281Z",
+  "updatedAt": "2026-12-17T00:18:40.360465Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -962,6 +962,29 @@
         "Revisá las opciones de instalación para tu sistema en el README oficial.",
         "Elegí un modelo y probalo con un audio breve que tengas permiso de procesar.",
         "Escuchá los tramos dudosos y compará el tiempo entre distintas configuraciones."
+      ]
+    },
+    {
+      "id": "repo:tesseract-ocr/tesseract",
+      "name": "tesseract-ocr/tesseract",
+      "url": "https://github.com/tesseract-ocr/tesseract",
+      "license": "Apache-2.0",
+      "language": "C++",
+      "lastPushAt": "2026-12-16T14:04:04Z",
+      "readmeUrl": "https://github.com/tesseract-ocr/tesseract/blob/main/README.md",
+      "title": "tesseract",
+      "summary": "Tesseract OCR es un motor de reconocimiento óptico de caracteres que soporta más de 100 idiomas y múltiples formatos de imagen.",
+      "useCase": "Puede utilizarse para convertir documentos escaneados o imágenes de texto en texto legible, especialmente en entornos sin interfaz gráfica.",
+      "requirements": "Necesita imágenes en formatos como PNG, JPEG o TIFF y archivos de entrenamiento (traineddata) para reconocimiento preciso.",
+      "caution": "Los resultados dependen de la calidad de la imagen; el motor no incluye una aplicación gráfica y requiere configuración adecuada para buen rendimiento.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-17T00:18:40.360465Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instala Tesseract mediante paquetes precompilados o desde fuente.",
+        "Usa el comando tesseract con el nombre de la imagen y el archivo de salida.",
+        "Especifica el idioma y modo de segmentación con opciones como --l lang y --psm pagesegmode."
       ]
     }
   ]
