@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T23:04:17.419630Z",
+  "updatedAt": "2026-12-18T08:51:23.200524Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1052,6 +1052,29 @@
         "Instala el plugin desde GitHub y revisa las instrucciones en AGENTS.md.",
         "Activa el comando /i-have-adhd para obtener respuestas con pasos numerados.",
         "Sigue la acción inmediata y el siguiente paso claro sin tangentes."
+      ]
+    },
+    {
+      "id": "repo:microsoft/playwright",
+      "name": "microsoft/playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "lastPushAt": "2026-12-18T05:46:17Z",
+      "readmeUrl": "https://github.com/microsoft/playwright/blob/main/README.md",
+      "title": "playwright",
+      "summary": "Playwright es un framework para automatización web que soporta Chromium, Firefox y WebKit con una API unificada para pruebas y scripts.",
+      "useCase": "Usar Playwright para automatizar pruebas end-to-end, generar PDFs, capturar pantallas o integrar con agentes de inteligencia artificial en entornos de desarrollo.",
+      "requirements": "Nodo.js instalado, acceso a un entorno con navegador, conocimientos básicos de TypeScript o JavaScript, y una conexión a internet estable.",
+      "caution": "No se debe usar para acceder a sistemas o páginas protegidas sin permiso; las pruebas deben respetar políticas de uso y privacidad de los sitios.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-18T08:51:23.200524Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instalar Playwright con npm init playwright@latest para comenzar con pruebas end-to-end.",
+        "Escribir un test básico usando import { test, expect } from '@playwright/test';",
+        "Ejecutar el test con npx playwright test para ver resultados en modo headless o con pantalla."
       ]
     }
   ]
