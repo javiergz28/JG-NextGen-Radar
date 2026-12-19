@@ -23,12 +23,12 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python scripts/build_preview.py
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
           retention-days: 1
@@ -36,10 +36,10 @@ jobs:
         run: sleep 10
       - id: deployment
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Allow retry after temporary Pages error
         if: steps.deployment.outcome == 'failure'
         run: sleep 15
       - id: retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
