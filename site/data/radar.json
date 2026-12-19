@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T08:37:42.466697Z",
+  "updatedAt": "2026-12-19T15:53:00.911417Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -615,6 +615,16 @@
   ],
   "videos": [
     {
+      "id": "youtube:mzMekjvfAHQ",
+      "videoId": "mzMekjvfAHQ",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "NemesIIS: qué revisar después de parchear tu servidor IIS",
+      "url": "https://www.youtube.com/watch?v=mzMekjvfAHQ",
+      "thumbnail": "https://i2.ytimg.com/vi/mzMekjvfAHQ/hqdefault.jpg",
+      "description": "NemesIIS (CVE-2026-142748) afecta ciertas configuraciones de IIS con ASP.NET clásico y .NET Framework. Microsoft publicó la actualización el 8 de diciembre de 2026 y Huntress observó explotación a partir del 9 de diciembre.\n\nCon el ejemplo de un portal de turnos, te explico por qué aplicar el parche no demuestra que un servidor esté libre de intrusiones. Son tres tareas distintas: actualizar según tu versión, verificar la instalación e investigar la actividad si hubo exposición. ASP.NET Core no es el componente afectado por esta CVE.\n\nEnfoque defensivo: no mostramos técnicas de explotación.\n\n00:00 IIS y ASP.NET: el portal de turnos\n00:28 Qué es NemesIIS\n00:46 El parche y la explotación\n00:58 ¿Qué pasó antes del parche?\n01:23 Actualizar, verificar e investigar\n\nFuentes y actualizaciones oficiales:\nMicrosoft MSRC: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748\nMicrosoft Learn (actualizaciones por versión): https://learn.microsoft.com/en-us/dotnet/framework/release-notes/2026/12-08-december-cumulative-update#summary-tables\nHuntress (observación de explotación): https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet\n\nMás tecnología e IA: https://javiergz28.github.io/jgsinformatica/\nSi administrás servidores, compartí este video con tu equipo.\n\n#NemesIIS #Ciberseguridad #WindowsServer #ASPNET #IIS",
+      "publishedAt": "2026-12-19T10:58:38Z"
+    },
+    {
       "id": "youtube:M-pMOKqJ9i4",
       "videoId": "M-pMOKqJ9i4",
       "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
@@ -753,16 +763,6 @@
       "thumbnail": "https://i3.ytimg.com/vi/jRq2oDqOaiU/hqdefault.jpg",
       "description": "¿Qué hay detrás de una web 3D creada con inteligencia artificial? Te muestro cómo conecté ChatGPT con Blender mediante MCP para construir CORE-01 y OTTO, y cómo llevé los modelos y animaciones a JG Next Gen.\n\nGitHub Pages y GitHub Actions permiten publicar y validar cambios. JavaScript y Canvas controlan el scroll de CORE-01; Three.js y WebGL dan vida a OTTO. Desktop Commander me ayudó a revisar y ajustar el proyecto en mis equipos.\n\nTecnologías: @OpenAI (ChatGPT), @BlenderOfficial (Blender y Cycles), @GitHub (Pages y Actions), MCP, Three.js, WebGL, Canvas, JavaScript, GLB, AVIF, WebP, Desktop Commander y @Elevenlabs (narración con mi propia voz clonada).\n\nVisitá el proyecto: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nTambién encontrás el acceso directo a la web en los enlaces del perfil de Atlas Indómito.\nDesktop Commander: https://desktopcommander.app/\nThree.js: https://threejs.org/\n\n¿Qué parte del proceso te gustaría que muestre en detalle?\n\n#InteligenciaArtificial #ChatGPT #MCP #Blender #DesarrolloWeb #ThreeJS #DesktopCommander #JGNextGen",
       "publishedAt": "2026-12-02T08:48:06Z"
-    },
-    {
-      "id": "youtube:KvbiGJxZjhY",
-      "videoId": "KvbiGJxZjhY",
-      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
-      "title": "De una idea a una experiencia web 3D | JG Next Gen #Shorts",
-      "url": "https://www.youtube.com/watch?v=KvbiGJxZjhY",
-      "thumbnail": "https://i4.ytimg.com/vi/KvbiGJxZjhY/hqdefault.jpg",
-      "description": "Detrás de cada idea hay pruebas, errores, decisiones y mucho aprendizaje. En este video comparto cómo transformé JG Soluciones Informáticas en JG Next Gen: una experiencia web interactiva con identidad visual renovada, animación 3D, scroll sincronizado y OTTO, mi personaje digital.\n\nExplorá el resultado: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nTambién encontrás el acceso directo a la web en los enlaces del perfil de Atlas Indómito.\n\nTecnologías: HTML, CSS, JavaScript, Blender (@BlenderOfficial), Three.js, WebGL, GitHub Pages y GitHub Actions (@GitHub), ChatGPT (@OpenAI) y MCP.\n\n¿Qué parte del proceso te gustaría conocer en profundidad?\n\n#JGNextGen #WebDevelopment #Blender #ThreeJS #JavaScript #WebGL #ChatGPT #MCP #GitHub #Shorts",
-      "publishedAt": "2026-11-29T12:07:58Z"
     }
   ],
   "repositories": [
