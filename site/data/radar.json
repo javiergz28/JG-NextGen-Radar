@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T02:13:39.175552Z",
+  "updatedAt": "2026-12-19T08:37:42.466697Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1109,6 +1109,29 @@
         "Instalar Playwright con npm init playwright@latest para comenzar con pruebas end-to-end.",
         "Escribir un test básico usando import { test, expect } from '@playwright/test';",
         "Ejecutar el test con npx playwright test para ver resultados en modo headless o con pantalla."
+      ]
+    },
+    {
+      "id": "repo:unclecode/crawl4ai",
+      "name": "unclecode/crawl4ai",
+      "url": "https://github.com/unclecode/crawl4ai",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "lastPushAt": "2026-12-18T15:13:49Z",
+      "readmeUrl": "https://github.com/unclecode/crawl4ai/blob/main/README.md",
+      "title": "crawl4ai",
+      "summary": "Crawl4AI ofrece una API para extracción web y generación de Markdown, con opciones de nube o autogestión local, todo bajo licencia Apache-2.0.",
+      "useCase": "Extraer contenido de páginas web como Markdown para RAG, o buscar resultados en el buscador con un solo llamado a una API.",
+      "requirements": "Conexión a internet, API key gratuito, conocimientos básicos de programación en Python, Node.js o curl; para autogestión, necesitas instalar Playwright o usar Docker.",
+      "caution": "No se recomienda usar en sitios con protección contra automatización sin activar modo de estelaje; el uso de múltiples URLs simultáneos puede generar límites en la nube.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-19T08:37:42.466697Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Configura tu API key y envía una URL con curl o un script en Python para obtener Markdown.",
+        "Usa el método POST /scrape con un JSON que incluya la URL del sitio objetivo.",
+        "Verifica la salida en formato Markdown, que incluye títulos, listas y enlaces citados."
       ]
     }
   ]
