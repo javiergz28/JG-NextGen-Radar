@@ -1,6 +1,7 @@
 import unittest
 from datetime import datetime, timezone
-from youtube import parse_feed
+from urllib.error import HTTPError, URLError
+from youtube import parse_feed, unavailable
 C="UC95R9lT2fOMIePGS2FTS0rA"
 V="VvXm-tC58yU"
 NOW=datetime(2026,12,3,20,tzinfo=timezone.utc)
@@ -20,4 +21,8 @@ class YouTubeTests(unittest.TestCase):
         with self.assertRaises(ValueError):parse_feed(feed(video="invalid"),C,NOW)
     def test_bad_xml(self):
         with self.assertRaises(ValueError):parse_feed(b"<html/>",C,NOW)
+    def test_outage_is_soft(self):
+        self.assertTrue(unavailable(HTTPError("u",503,"Service Unavailable",{},None)))
+        self.assertTrue(unavailable(URLError("timeout")))
+        self.assertFalse(unavailable(HTTPError("u",404,"Not Found",{},None)))
 if __name__=="__main__":unittest.main()

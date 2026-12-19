@@ -4,6 +4,7 @@ import re
 import time
 from datetime import datetime, timezone
 from urllib.parse import urlencode, urlsplit
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 from collect import ROOT, iso, stamp
@@ -50,7 +51,7 @@ def parse_feed(raw,channel,now):
 def fetch(channel):
     url="https://www.youtube.com/feeds/videos.xml?"+urlencode({"channel_id":channel})
     request=Request(url,headers={"User-Agent":"JGNextGenRadar/0.1 (RSS reader)","Accept":"application/atom+xml"})
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             with urlopen(request,timeout=15) as response:
                 if urlsplit(response.url).hostname!="www.youtube.com":
@@ -60,8 +61,13 @@ def fetch(channel):
                 raise ValueError("Oversize feed")
             return raw
         except (OSError,ValueError):
-            if attempt==2: raise
-            time.sleep(2**attempt)
+            if attempt==3: raise
+            time.sleep(5*2**attempt)
+
+def unavailable(exc):
+    """YouTube-side outage (5xx, timeout, network): keep the last snapshot instead of failing."""
+    if isinstance(exc,HTTPError):return exc.code>=500
+    return isinstance(exc,(URLError,TimeoutError,ConnectionError))
 
 def main():
     config=json.loads((ROOT/"config/sources.json").read_text())
@@ -71,7 +77,13 @@ def main():
     path=ROOT/"site/data/radar.json"
     data=json.loads(path.read_text())
     now=datetime.now(timezone.utc)
-    videos=parse_feed(fetch(channel),channel,now)
+    try:
+        raw=fetch(channel)
+    except OSError as exc:
+        if not unavailable(exc):raise
+        print("::warning title=YouTube no disponible::El feed oficial no respondió ("+type(exc).__name__+"); se conserva la última edición. Radar Health vuelve a comprobarlo.")
+        return
+    videos=parse_feed(raw,channel,now)
     if not videos and data["videos"]:
         raise ValueError("Unexpected empty feed; preserving last successful snapshot")
     if videos==data["videos"]:
