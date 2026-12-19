@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T08:51:23.200524Z",
+  "updatedAt": "2026-12-19T02:13:39.175552Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -575,6 +575,40 @@
         {
           "heading": "Opciones adicionales y límites",
           "text": "El plan Essentials, que ofrece análisis avanzado como rutas de ataque, planes de corrección y inventario de recursos, sigue disponible. Puede activarse en cualquier cuenta y región con una prueba gratuita de 30 días. Aunque los servicios de seguridad originales siguen siendo pagados, el acceso básico ahora es gratuito para todos los usuarios en regiones comerciales de AWS. No se modifican los planes existentes para usuarios que ya los usan."
+        }
+      ]
+    },
+    {
+      "id": "42deb5911c9267091e463ab0",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft",
+      "title": "AWS Lanza Actualización de Control Tower para Nube Europea",
+      "summary": "AWS presenta una actualización de su herramienta de automatización de cuentas, AFT 1.25.0, disponible en la nube europea. Permite crear cuentas con red configurada y soporta OUs con controles sin base. Se añaden opciones de seguridad para verificar firmas y dependencias en la cadena de suministro.",
+      "impact": "Fortalece la seguridad y gestión en entornos europeos de AWS, permitiendo configuraciones rápidas y controladas de cuentas con redes predefinidas y validaciones de código.",
+      "category": "Novedades de IA",
+      "publishedAt": "2026-12-19T02:13:39.175552Z",
+      "sourcePublishedAt": "2026-12-18T22:43:00Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Redacción automática en español basada en el artículo original; se validaron estructura, fragmentos de evidencia y cifras. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "aws",
+          "name": "AWS What’s New",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft",
+          "supports": "Contenido del anuncio original."
+        }
+      ],
+      "sourceTitle": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
+      "reviewMode": "source_article",
+      "sections": [
+        {
+          "heading": "Nueva disponibilidad en nube europea",
+          "text": "AWS Control Tower Account Factory for Terraform (AFT) es ahora disponible en el AWS European Sovereign Cloud. Esta actualización permite crear cuentas con configuración de red predefinida, incluyendo regiones, CIDR y zonas de disponibilidad. Esto acelera la implementación de entornos seguros y escalables en la nube europea."
+        },
+        {
+          "heading": "Mejoras de seguridad y control",
+          "text": "La versión 1.25.0 introduce dos opciones de seguridad opcionales que están desactivadas por defecto. AFT puede verificar el CLI de Terraform contra checksums SHA256 o SHA512 y exigir archivos de bloqueo de dependencias para mantener versiones consistentes de proveedores. Además, permite crear cuentas en OUs con controles activos pero sin base, mejorando el control de configuración en entornos de cumplimiento."
         }
       ]
     }
