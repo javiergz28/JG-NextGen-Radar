@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T15:53:00.911417Z",
+  "updatedAt": "2026-12-20T08:12:52.160383Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1132,6 +1132,29 @@
         "Configura tu API key y envía una URL con curl o un script en Python para obtener Markdown.",
         "Usa el método POST /scrape con un JSON que incluya la URL del sitio objetivo.",
         "Verifica la salida en formato Markdown, que incluye títulos, listas y enlaces citados."
+      ]
+    },
+    {
+      "id": "repo:hindsightai/hindsight",
+      "name": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "license": "MIT",
+      "language": "Python",
+      "lastPushAt": "2026-12-19T20:25:17Z",
+      "readmeUrl": "https://github.com/hindsightai/hindsight/blob/main/README.md",
+      "title": "hindsight",
+      "summary": "Hindsight es un sistema de memoria para agentes inteligentes que aprenden con el tiempo, con alto rendimiento en tareas de memoria a largo plazo y compatibilidad con múltiples modelos de LLM.",
+      "useCase": "Permite a los agentes inteligentes almacenar, recuperar y reflexionar sobre información pasada, ideal para aplicaciones de asistentes de código o agentes de conversación con memoria persistente.",
+      "requirements": "Clave de API de LLM, servidor o acceso a Hindsight Cloud, soporte para plataformas como Linux, macOS y Windows, y conexión a un proveedor de LLM como OpenAI, Anthropic o local con Ollama.",
+      "caution": "En sistemas con restricciones de red o seguridad, asegúrate de que las claves de API no se expongan y que el entorno de ejecución cumpla con las políticas de acceso y autenticación.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-20T08:12:52.160383Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instala el servidor con Docker o usa Hindsight Cloud para evitar gestión de infraestructura.",
+        "Configura el cliente en Python, Node.js o CLI para conectar con el servidor y gestionar memoria.",
+        "Usa comandos como retain, recall o reflect para almacenar, buscar y generar respuestas basadas en historial."
       ]
     }
   ]
