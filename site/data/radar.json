@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T08:57:04.760433Z",
+  "updatedAt": "2026-12-21T20:15:46.466105Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -609,6 +609,40 @@
         {
           "heading": "Mejoras de seguridad y control",
           "text": "La versión 1.25.0 introduce dos opciones de seguridad opcionales que están desactivadas por defecto. AFT puede verificar el CLI de Terraform contra checksums SHA256 o SHA512 y exigir archivos de bloqueo de dependencias para mantener versiones consistentes de proveedores. Además, permite crear cuentas en OUs con controles activos pero sin base, mejorando el control de configuración en entornos de cumplimiento."
+        }
+      ]
+    },
+    {
+      "id": "3c33f2b9afafb96a0d7a4d3d",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock",
+      "title": "OpenAI Voyager Program Inicia Prueba Limitada para Clientes de AWS",
+      "summary": "OpenAI ha lanzado el programa Voyager en una fase de prueba restringida para clientes de AWS. Este acceso privilegiado permite a organizaciones explorar capacidades de inteligencia artificial de vanguardia, como GPT-Ada, integradas con herramientas existentes de AWS. La retroalimentación de usuarios ayuda a OpenAI a mejorar sus sistemas de seguridad y desarrollo futuros.",
+      "impact": "Permite a empresas de AWS probar tecnologías de IA avanzadas antes de su lanzamiento general, fomentando innovación y evaluación en entornos controlados.",
+      "category": "Novedades de IA",
+      "publishedAt": "2026-12-21T20:15:46.466105Z",
+      "sourcePublishedAt": "2026-12-21T16:06:00Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Redacción automática en español basada en el artículo original; se validaron estructura, fragmentos de evidencia y cifras. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "aws",
+          "name": "AWS What’s New",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock",
+          "supports": "Contenido del anuncio original."
+        }
+      ],
+      "sourceTitle": "OpenAI Voyager program is now available to AWS customers in gated preview",
+      "reviewMode": "source_article",
+      "sections": [
+        {
+          "heading": "Lanzamiento del Programa Voyager",
+          "text": "OpenAI ha lanzado el programa Voyager en una fase de prueba restringida para clientes de AWS. Este programa ofrece acceso anticipado a modelos de inteligencia artificial de vanguardia, como GPT-Ada, que pueden usarse con las herramientas y controles ya existentes en AWS. La participación está limitada y solo está disponible para organizaciones elegibles, lo que permite una evaluación controlada de nuevas capacidades de IA."
+        },
+        {
+          "heading": "Objetivos y Limitaciones",
+          "text": "El programa busca recopilar retroalimentación de usuarios para mejorar las medidas de seguridad y guiar el desarrollo futuro de OpenAI. Acceso y participación están gestionados por OpenAI, con criterios estrictos de aplicación. Solo organizaciones seleccionadas pueden participar, y todos los participantes actuales ya han sido notificados. La fase actual es experimental y no está disponible para el público en general."
         }
       ]
     }
