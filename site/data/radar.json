@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T08:12:52.160383Z",
+  "updatedAt": "2026-12-21T08:57:04.760433Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1155,6 +1155,29 @@
         "Instala el servidor con Docker o usa Hindsight Cloud para evitar gestión de infraestructura.",
         "Configura el cliente en Python, Node.js o CLI para conectar con el servidor y gestionar memoria.",
         "Usa comandos como retain, recall o reflect para almacenar, buscar y generar respuestas basadas en historial."
+      ]
+    },
+    {
+      "id": "repo:stablyai/orca",
+      "name": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "license": "MIT",
+      "language": "TypeScript",
+      "lastPushAt": "2026-12-21T09:08:13Z",
+      "readmeUrl": "https://github.com/stablyai/orca/blob/main/README.md",
+      "title": "orca",
+      "summary": "Orca es una herramienta de agentes abierta que permite ejecutar y gestionar inteligencia artificial en entornos personalizados, con soporte para múltiples agentes y integraciones.",
+      "useCase": "Usar Orca para gestionar tareas complejas con agentes especializados, como reparar errores en código o gestionar tareas en GitHub, desde cualquier dispositivo.",
+      "requirements": "Necesita un agente CLI compatible, acceso a máquinas locales o remotas, y una conexión a internet para funcionar con servicios como Slack o GitHub.",
+      "caution": "No se recomienda usar en entornos sensibles sin evaluar el riesgo de uso de agentes externos que puedan acceder a datos personales o de sistema.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-21T08:57:04.760433Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Descarga Orca desde orca.dev o a través de un gestor de paquetes como Homebrew o yay.",
+        "Instala el agente compatible, como Claude Code o Codex, y configura el entorno de trabajo local o remoto.",
+        "Conecta el agente a Orca y comienza a usarlo para ejecutar tareas como revisar código o responder en Slack."
       ]
     }
   ]
