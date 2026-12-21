@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T20:15:46.466105Z",
+  "updatedAt": "2026-12-21T20:27:51.333406Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -649,6 +649,16 @@
   ],
   "videos": [
     {
+      "id": "youtube:E_zLt50DPxw",
+      "videoId": "E_zLt50DPxw",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Vibe Coding: la app que hizo Nico",
+      "url": "https://www.youtube.com/watch?v=E_zLt50DPxw",
+      "thumbnail": "https://i2.ytimg.com/vi/E_zLt50DPxw/hqdefault.jpg",
+      "description": "¿Qué es vibe coding? Le describís a la IA lo que querés y ella escribe el código. Nico creó una app para pedir pizza. Le pidió un cambio chiquito y perdió la pizza, el login y la paciencia. 🍕\n\nPara que no te pase:\n• Guardá cada versión en Git.\n• Pedí un cambio por vez.\n• Probá antes de seguir.\n\n¿Qué te rompió la IA por un cambio chiquito? Te leo.\n\n#VibeCoding #InteligenciaArtificial #Programación",
+      "publishedAt": "2026-12-21T18:00:22Z"
+    },
+    {
       "id": "youtube:mzMekjvfAHQ",
       "videoId": "mzMekjvfAHQ",
       "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
@@ -787,16 +797,6 @@
       "thumbnail": "https://i4.ytimg.com/vi/cawNY-vgSYU/hqdefault.jpg",
       "description": "Cada mañana a las 5, mi sistema revisa Gmail, Outlook y Google Calendar. Un agente de IA analiza la información y me envía un resumen por Telegram.\n\nEn este video te cuento cómo organizo mis automatizaciones personales con Hermes Agent, scripts de Python, APIs y tareas programadas, y por qué no todo necesita inteligencia artificial.\n\nTecnologías: Hermes Agent (Nous Research), Gmail y Google Calendar (Google Workspace), Outlook (@Microsoft365), Python (@ThePSF), Telegram, APIs y cron.\n\nHermes: https://hermes-agent.nousresearch.com/\nPython: https://www.python.org/\nPython Software Foundation: https://www.youtube.com/@ThePSF\nGoogle Workspace: https://www.youtube.com/user/GoogleApps\nMicrosoft 365: https://www.youtube.com/@Microsoft365\nTelegram: https://telegram.org/\nMi proyecto: https://javiergz28.github.io/JG-Soluciones-Informaticas/\n\n¿Qué tarea repetitiva te gustaría automatizar? Mirá el segundo episodio, donde te muestro cómo funciona por dentro: https://youtu.be/iUYEEDiU1rw\n\nCapítulos:\n00:00 Mi rutina\n00:10 Automatización de las 5 AM\n00:27 Supervisión de procesos\n00:37 Cómo conecto Hermes, Python y las APIs\n00:48 Scripts e inteligencia artificial\n01:02 El resultado\n\n#HermesAgent #Automatizacion #InteligenciaArtificial #Python #AgentesIA #Productividad #Telegram",
       "publishedAt": "2026-12-02T09:56:52Z"
-    },
-    {
-      "id": "youtube:jRq2oDqOaiU",
-      "videoId": "jRq2oDqOaiU",
-      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
-      "title": "Así creé una web 3D con ChatGPT, MCP y Blender",
-      "url": "https://www.youtube.com/watch?v=jRq2oDqOaiU",
-      "thumbnail": "https://i3.ytimg.com/vi/jRq2oDqOaiU/hqdefault.jpg",
-      "description": "¿Qué hay detrás de una web 3D creada con inteligencia artificial? Te muestro cómo conecté ChatGPT con Blender mediante MCP para construir CORE-01 y OTTO, y cómo llevé los modelos y animaciones a JG Next Gen.\n\nGitHub Pages y GitHub Actions permiten publicar y validar cambios. JavaScript y Canvas controlan el scroll de CORE-01; Three.js y WebGL dan vida a OTTO. Desktop Commander me ayudó a revisar y ajustar el proyecto en mis equipos.\n\nTecnologías: @OpenAI (ChatGPT), @BlenderOfficial (Blender y Cycles), @GitHub (Pages y Actions), MCP, Three.js, WebGL, Canvas, JavaScript, GLB, AVIF, WebP, Desktop Commander y @Elevenlabs (narración con mi propia voz clonada).\n\nVisitá el proyecto: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nTambién encontrás el acceso directo a la web en los enlaces del perfil de Atlas Indómito.\nDesktop Commander: https://desktopcommander.app/\nThree.js: https://threejs.org/\n\n¿Qué parte del proceso te gustaría que muestre en detalle?\n\n#InteligenciaArtificial #ChatGPT #MCP #Blender #DesarrolloWeb #ThreeJS #DesktopCommander #JGNextGen",
-      "publishedAt": "2026-12-02T08:48:06Z"
     }
   ],
   "repositories": [
