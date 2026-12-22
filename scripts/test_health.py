@@ -18,6 +18,13 @@ class HealthTests(unittest.TestCase):
     def test_missing_end_of_day(self):
         now=datetime(2026,12,5,2,45,tzinfo=timezone.utc)
         self.assertEqual(missing_days(self.config,self.data,now),["2026-12-04"])
+    def test_previous_quiet_day_with_missing_repo_is_not_missing_news(self):
+        now=datetime(2026,12,5,15,tzinfo=timezone.utc)
+        state={"days":{"2026-12-04":{"newsStatus":"no_verified_news","noNewsStreak":1,
+                                   "repoStatus":"not_found","executionStatus":"incomplete"}}}
+        self.assertEqual(missing_days(self.config,{"news":[]},now,state),[])
+        state["days"]["2026-12-04"]["newsStatus"]="source_unavailable"
+        self.assertEqual(missing_days(self.config,{"news":[]},now,state),["2026-12-04"])
     def test_before_start(self):
         self.assertEqual(missing_days(self.config,{"news":[]},datetime(2026,12,3,12,tzinfo=timezone.utc)),[])
     def test_snapshot(self):

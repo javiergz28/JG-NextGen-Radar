@@ -16,6 +16,10 @@ on:
         description: 'Recover missing daily targets without using the model'
         type: boolean
         default: false
+      repositories_only:
+        description: Recover repositories without repeating the news search
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
@@ -48,11 +52,13 @@ jobs:
           FORCE: ${{ inputs.force }}
           DRY_RUN: ${{ inputs.dry_run }}
           RESERVE_ONLY: ${{ inputs.reserve_only }}
+          REPOSITORIES_ONLY: ${{ inputs.repositories_only }}
         run: |
           args=()
           if [ "$FORCE" = true ]; then args+=(--force); fi
           if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
           if [ "$RESERVE_ONLY" = true ]; then args+=(--reserve-only); fi
+          if [ "$REPOSITORIES_ONLY" = true ]; then args+=(--repositories-only); fi
           python scripts/cloud.py "${args[@]}"
       - run: python scripts/validate.py
         if: always() && steps.editorial.outcome != 'skipped'

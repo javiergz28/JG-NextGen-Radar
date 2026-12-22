@@ -74,9 +74,13 @@ def validate_editorial_status(state):
     check(state.get("schemaVersion")==1 and isinstance(state.get("days"),dict),"Invalid editorial status schema")
     for day,entry in state["days"].items():
         check(bool(__import__("re").fullmatch(r"\d{4}-\d{2}-\d{2}",day)),"Invalid editorial status date")
-        check(entry.get("newsStatus") in ("news_published","no_verified_news"),"Invalid news status")
-        check(entry.get("executionStatus") in ("success","technical_incident"),"Invalid execution status")
+        check(entry.get("newsStatus") in ("news_published","no_verified_news","source_unavailable","search_not_run"),"Invalid news status")
+        check(entry.get("executionStatus") in ("success","technical_incident","incomplete"),"Invalid execution status")
+        check(entry.get("repoStatus") in ("recommended","not_found"),"Invalid repository status")
         check(isinstance(entry.get("noNewsStreak"),int) and entry["noNewsStreak"]>=0,"Invalid no-news streak")
+        check((entry["noNewsStreak"]>0)==(entry["newsStatus"]=="no_verified_news"),"Inconsistent no-news streak")
+        if entry["executionStatus"]=="success":
+            check(entry["newsStatus"] in ("news_published","no_verified_news") and entry["repoStatus"]=="recommended","Incomplete edition marked successful")
     return True
 
 if __name__=="__main__":

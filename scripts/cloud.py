@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from urllib.error import HTTPError
 from collect import ROOT, canonical, stamp
 from editorial import gh, read_json, source_hosts, news_record, repo_record, repo_metadata, add_unique, daily_status
-from validate import validate
+from validate import validate, validate_editorial_status
 from article import ArticleText, compose, compose_tool
 from reserve import recover, inventory
 from editorial_policy import healthy_news_collection, news_outcome, quiet_streak_before
@@ -127,7 +127,8 @@ def repo_readme(name):
     if doc.get("encoding")!="base64" or not doc.get("content"):raise ValueError("README unavailable")
     return base64.b64decode(doc["content"]).decode("utf-8",errors="replace")
 
-def run(force=False,dry_run=False,reserve_only=False):
+def run(force=False,dry_run=False,reserve_only=False,repositories_only=False):
+    if repositories_only and force:raise ValueError("Repository-only recovery cannot force an edition")
     if reserve_only and force and not dry_run:raise ValueError("Forced reserve editions require dry-run")
     started=time.monotonic()
     config=read_json(ROOT/"config/sources.json")
@@ -139,7 +140,7 @@ def run(force=False,dry_run=False,reserve_only=False):
     prior_days=state.get("days",{})
     expanded=quiet_streak_before(status["date"],prior_days)>=1
     collected_primary=False
-    need_news=status["counts"]["news"]<config["editorial"]["dailyTargets"]["news"] or force
+    need_news=not repositories_only and (status["counts"]["news"]<config["editorial"]["dailyTargets"]["news"] or force)
     need_repo=status["counts"]["repositories"]<config["editorial"]["dailyTargets"]["repositories"] or force
     if need_news and not reserve_only:
         draft_attempts=0
@@ -211,11 +212,12 @@ def run(force=False,dry_run=False,reserve_only=False):
             print("DRY RUN: validated prospective edition; no write")
     status=daily_status(data,config,now)
     day=status["date"]
-    news_state,streak=news_outcome(day,prior_days,status["counts"]["news"]>0,collected_primary,reserve_only)
+    news_state,streak=news_outcome(day,prior_days,status["counts"]["news"]>0,collected_primary,reserve_only or repositories_only)
     repo_today=status["counts"]["repositories"]>=config["editorial"]["dailyTargets"]["repositories"]
     success=news_state in ("news_published","no_verified_news") and repo_today
-    state.setdefault("days",{})[day]={"newsStatus":news_state,"noNewsStreak":streak,"searchMode":"reserve_only" if reserve_only else ("expanded" if expanded else "standard"),"repoStatus":"recommended" if repo_today else "not_found","executionStatus":"success" if success else "incomplete","updatedAt":__import__("collect").iso(now)}
+    state.setdefault("days",{})[day]={"newsStatus":news_state,"noNewsStreak":streak,"searchMode":"repositories_only" if repositories_only else ("reserve_only" if reserve_only else ("expanded" if expanded else "standard")),"repoStatus":"recommended" if repo_today else "not_found","executionStatus":"success" if success else ("technical_incident" if news_state=="source_unavailable" else "incomplete"),"updatedAt":__import__("collect").iso(now)}
     state["updatedAt"]=__import__("collect").iso(now)
+    validate_editorial_status(state)
     if not dry_run:
         tmp=state_path.with_suffix(".tmp");tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(state_path)
     else: print("DRY RUN: editorial status not written")
@@ -229,4 +231,5 @@ def run(force=False,dry_run=False,reserve_only=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--force",action="store_true");p.add_argument("--dry-run",action="store_true");p.add_argument("--reserve-only",action="store_true")
-    args=p.parse_args();raise SystemExit(run(args.force,args.dry_run,args.reserve_only))
+    p.add_argument("--repositories-only",action="store_true")
+    args=p.parse_args();raise SystemExit(run(args.force,args.dry_run,args.reserve_only,args.repositories_only))

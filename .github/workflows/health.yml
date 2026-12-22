@@ -61,6 +61,8 @@ jobs:
               runs=json.loads(gh("run","list","--workflow","cloud.yml","--branch","main","--limit","10","--json","status,conclusion"))
               if not any(r["status"] in ("queued","in_progress","waiting","pending","requested") for r in runs):
                   args=["workflow","run","cloud.yml","--ref","main"]
+                  if needed==["repositories"]:
+                      args.extend(["-f","repositories_only=true"])
                   if runs and runs[0]["conclusion"] in ("failure","timed_out","cancelled") and all(result["reserve"][k]>0 for k in needed):
                       args.extend(["-f","reserve_only=true"])
                   gh(*args)
