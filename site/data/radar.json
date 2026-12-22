@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T20:27:51.333406Z",
+  "updatedAt": "2026-12-22T17:59:05.022526Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1212,6 +1212,29 @@
         "Descarga Orca desde orca.dev o a través de un gestor de paquetes como Homebrew o yay.",
         "Instala el agente compatible, como Claude Code o Codex, y configura el entorno de trabajo local o remoto.",
         "Conecta el agente a Orca y comienza a usarlo para ejecutar tareas como revisar código o responder en Slack."
+      ]
+    },
+    {
+      "id": "repo:d2l-ai/d2l-zh",
+      "name": "d2l-ai/d2l-zh",
+      "url": "https://github.com/d2l-ai/d2l-zh",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "lastPushAt": "2024-07-30T09:32:19Z",
+      "readmeUrl": "https://github.com/d2l-ai/d2l-zh/blob/master/README.md",
+      "title": "d2l-zh",
+      "summary": "Un libro开源 que combina conceptos teóricos, matemáticas y código ejecutable para enseñar profundidad en el aprendizaje automático.",
+      "useCase": "Estudiantes y profesionales usan el libro para aprender y aplicar técnicas de aprendizaje profundo mediante código práctico y ejemplos reales.",
+      "requirements": "Conocimientos básicos de programación, matemáticas y ciencia de datos; acceso a un entorno de desarrollo con Python y bibliotecas como PyTorch o TensorFlow.",
+      "caution": "El contenido está diseñado para aprendizaje activo, no como sustituto de formación formal; se recomienda complementar con cursos estructurados en instituciones académicas.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-22T17:59:05.022526Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Visita el repositorio oficial para acceder al código y ejemplos en línea.",
+        "Lee el capítulo correspondiente y ejecuta los ejemplos en un entorno de desarrollo.",
+        "Modifica el código para experimentar con diferentes parámetros y observar los resultados."
       ]
     }
   ]
