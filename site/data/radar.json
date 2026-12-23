@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T17:59:05.022526Z",
+  "updatedAt": "2026-12-23T03:40:45.540383Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1235,6 +1235,29 @@
         "Visita el repositorio oficial para acceder al código y ejemplos en línea.",
         "Lee el capítulo correspondiente y ejecuta los ejemplos en un entorno de desarrollo.",
         "Modifica el código para experimentar con diferentes parámetros y observar los resultados."
+      ]
+    },
+    {
+      "id": "repo:shubhamsaboo/awesome-llm-apps",
+      "name": "Shubhamsaboo/awesome-llm-apps",
+      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "lastPushAt": "2026-12-23T02:27:31Z",
+      "readmeUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/README.md",
+      "title": "awesome-llm-apps",
+      "summary": "Colección de agentes y aplicaciones de IA abiertas que usan modelos como Gemini, OpenAI y Claude para tareas prácticas y creativas.",
+      "useCase": "Un desarrollador puede instalar habilidades de IA como 'Project Graveyard' para analizar proyectos abandonados y recuperarlos mediante comandos simples.",
+      "requirements": "Conocimientos básicos de terminal, acceso a internet, y herramientas como pip o Streamlit para ejecutar aplicaciones locales.",
+      "caution": "Algunas aplicaciones requieren claves de API, lo que implica gastos; asegúrate de revisar los términos de uso antes de activarlas.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-23T03:40:45.540383Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instala el proyecto 'Project Graveyard' con el comando npx skills add.",
+        "Luego pregúntale: '¿por qué nunca termino mis proyectos secundarios?' para obtener análisis.",
+        "O ejecuta el agente de viaje y introduce tus claves de OpenAI y SerpAPI en la app."
       ]
     }
   ]
