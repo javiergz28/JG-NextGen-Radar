@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T03:40:45.540383Z",
+  "updatedAt": "2026-12-24T08:53:42.927926Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1258,6 +1258,29 @@
         "Instala el proyecto 'Project Graveyard' con el comando npx skills add.",
         "Luego pregúntale: '¿por qué nunca termino mis proyectos secundarios?' para obtener análisis.",
         "O ejecuta el agente de viaje y introduce tus claves de OpenAI y SerpAPI en la app."
+      ]
+    },
+    {
+      "id": "repo:unslothai/unsloth",
+      "name": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "lastPushAt": "2026-12-24T09:07:16Z",
+      "readmeUrl": "https://github.com/unslothai/unsloth/blob/main/README.md",
+      "title": "unsloth",
+      "summary": "Unsloth es una herramienta para ejecutar y entrenar modelos de inteligencia artificial en múltiples plataformas, con soporte para GPUs y CPUs, y funcionalidades como inferencia rápida, agentes locales y acceso remoto.",
+      "useCase": "Un usuario puede usar Unsloth para entrenar modelos de lenguaje localmente, ejecutar agentes como Claude Code o Codex, y acceder a ellos desde cualquier dispositivo mediante LAN o conexión segura por Cloudflare.",
+      "requirements": "Sistema operativo compatible (Windows, macOS, Linux), GPU (NVIDIA, AMD, Intel), al menos 8 GB de RAM, acceso a internet para descargas, y un entorno con permisos de ejecución para comandos en terminal o PowerShell.",
+      "caution": "Al exponer el servicio mediante HTTPS o LAN, es fundamental proteger la contraseña de acceso y limitar el acceso a dispositivos autorizados para evitar riesgos de seguridad o uso no autorizado.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-24T08:53:42.927926Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Descarga la versión de escritorio para tu sistema operativo desde la página oficial o instálala mediante el script de instalación en terminal.",
+        "Configura el puerto de servidor en las preferencias del app o mediante la variable de entorno UNSLOTH_DESKTOP_PORT.",
+        "Inicia el servicio con el comando 'unsloth start claude' para conectar un agente local como Claude Code o Codex."
       ]
     }
   ]
