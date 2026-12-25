@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T08:53:42.927926Z",
+  "updatedAt": "2026-12-25T03:24:32.024999Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1281,6 +1281,29 @@
         "Descarga la versión de escritorio para tu sistema operativo desde la página oficial o instálala mediante el script de instalación en terminal.",
         "Configura el puerto de servidor en las preferencias del app o mediante la variable de entorno UNSLOTH_DESKTOP_PORT.",
         "Inicia el servicio con el comando 'unsloth start claude' para conectar un agente local como Claude Code o Codex."
+      ]
+    },
+    {
+      "id": "repo:mvanhorn/last30days-skill",
+      "name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "license": "MIT",
+      "language": "Python",
+      "lastPushAt": "2026-12-24T06:27:57Z",
+      "readmeUrl": "https://github.com/mvanhorn/last30days-skill/blob/main/README.md",
+      "title": "last30days-skill",
+      "summary": "Un motor de búsqueda agente que analiza redes sociales y fuentes en tiempo real para dar una visión actualizada de lo que realmente está pasando en el mundo digital.",
+      "useCase": "Usar para investigar el estado actual de un ejecutivo, empresa o tecnología, combinando datos de Reddit, GitHub, YouTube y Polymarket para obtener una visión real y actualizada.",
+      "requirements": "Acceso a una plataforma de agentes de IA, conexión a redes sociales, herramientas como arxiv-pp-cli o techmeme-pp-cli, y credenciales para fuentes como LinkedIn o Amazon en casos específicos.",
+      "caution": "No todas las fuentes están disponibles para todos los usuarios; algunas requieren autenticación o herramientas instaladas, y el uso de datos personales o comerciales debe cumplir con políticas de privacidad.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-25T03:24:32.024999Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Ejecutar el comando /last30days seguido del nombre de la persona o empresa a investigar.",
+        "El sistema analizará automáticamente fuentes como Reddit, GitHub, YouTube y Polymarket.",
+        "Obtendrás un resumen sintético basado en el engagement real de la comunidad y datos verificados."
       ]
     }
   ]
