@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T03:24:32.024999Z",
+  "updatedAt": "2026-12-25T23:27:25.079296Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -643,6 +643,40 @@
         {
           "heading": "Objetivos y Limitaciones",
           "text": "El programa busca recopilar retroalimentación de usuarios para mejorar las medidas de seguridad y guiar el desarrollo futuro de OpenAI. Acceso y participación están gestionados por OpenAI, con criterios estrictos de aplicación. Solo organizaciones seleccionadas pueden participar, y todos los participantes actuales ya han sido notificados. La fase actual es experimental y no está disponible para el público en general."
+        }
+      ]
+    },
+    {
+      "id": "570a1880712614bb46bf076f",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents",
+      "title": "Google DeepMind Lanza Agente de Supervisión en Tiempo Real para Seguridad de IA",
+      "summary": "Google DeepMind presentó un agente de supervisión activa que revisa acciones de agentes de inteligencia artificial antes de su ejecución. Combina lógica basada en reglas con herramientas internas, reduciendo en casi tres veces los casos de inyección de prompts. El sistema permitió que casi el 99% de las acciones en procesos internos se ejecuten sin interrupciones.",
+      "impact": "Este avance mejora la seguridad de los agentes de IA en entornos internos, reduciendo riesgos de manipulación y aumentando la confiabilidad de las operaciones automatizadas en sistemas críticos.",
+      "category": "Novedades de IA",
+      "publishedAt": "2026-12-25T23:27:25.079296Z",
+      "sourcePublishedAt": "2026-12-22T14:30:00Z",
+      "eventDate": null,
+      "editorialStatus": "verified",
+      "basis": "primary_announcement",
+      "reviewNote": "Redacción automática en español basada en el artículo original; se validaron estructura, fragmentos de evidencia y cifras. No constituye verificación independiente.",
+      "sources": [
+        {
+          "id": "deepmind",
+          "name": "Google DeepMind",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents",
+          "supports": "Contenido del anuncio original."
+        }
+      ],
+      "sourceTitle": "Bringing real-time security oversight to AI agents",
+      "reviewMode": "source_article",
+      "sections": [
+        {
+          "heading": "Supervisión activa de agentes de IA",
+          "text": "Google DeepMind desarrolló un agente de seguridad que inspecciona las acciones de los agentes de IA antes de que se ejecuten. Este sistema combina lógica basada en reglas con herramientas como Open Source Insights. En pruebas con Gemini 3.8 Flash, redujo en casi tres veces los casos de inyección de prompts, demostrando una mejora significativa en la seguridad operativa."
+        },
+        {
+          "heading": "Resultados en entornos internos",
+          "text": "En pruebas internas, el sistema permitió que casi el 99% de las acciones pasaran sin interrupciones. Esto indica una alta efectividad en la detección de amenazas y en la protección de flujos de trabajo críticos. La integración con herramientas existentes refuerza la capacidad de respuesta ante riesgos de seguridad en entornos de trabajo reales."
         }
       ]
     }
