@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T03:24:31.427477Z",
+  "updatedAt": "2026-12-26T23:03:01.061782Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -683,6 +683,16 @@
   ],
   "videos": [
     {
+      "id": "youtube:iVoHrgHX6Lo",
+      "videoId": "iVoHrgHX6Lo",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Knight Capital: el error de software que costó más de US$460 millones",
+      "url": "https://www.youtube.com/watch?v=iVoHrgHX6Lo",
+      "thumbnail": "https://i2.ytimg.com/vi/iVoHrgHX6Lo/hqdefault.jpg",
+      "description": "Knight Capital actualizó siete de sus ocho servidores. El octavo siguió enviando órdenes a la bolsa incluso después de que se completaran los pedidos de los clientes.\n\nEn esta reconstrucción 3D seguimos una orden para ver dónde se perdió la confirmación y cómo una compra de más se convirtió en una pérdida. El 1 de agosto de 2012, en unos 45 minutos, el sistema de Knight procesó 212 pedidos de clientes y generó más de cuatro millones de operaciones. La pérdida final superó los 460 millones de dólares.\n\n¿Qué revisarías primero si el registro dice «completo» y el programa sigue comprando?\n\n00:00 La pérdida de Knight Capital\n00:12 ¿Quién paga las acciones de más?\n00:27 Siete servidores actualizados y uno pendiente\n00:44 La orden que el sistema siguió enviando\n01:09 El intento de arreglarlo\n01:28 Cómo una compra de más genera una pérdida\n01:56 La confirmación que nunca llegó\n\nEsto sí pasó · Episodio 1\nRecreación en Blender. Las diez acciones y los precios de ejemplo son ilustrativos.\nFuente primaria · Resolución de la SEC del 16 de octubre de 2013\nhttps://www.sec.gov/litigation/admin/2013/34-70694.pdf\n\nJG Next Gen\nhttps://javiergz28.github.io/JG-Soluciones-Informaticas/\n\n#KnightCapital #Software #WallStreet",
+      "publishedAt": "2026-12-26T22:00:20Z"
+    },
+    {
       "id": "youtube:E_zLt50DPxw",
       "videoId": "E_zLt50DPxw",
       "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
@@ -821,16 +831,6 @@
       "thumbnail": "https://i2.ytimg.com/vi/iUYEEDiU1rw/hqdefault.jpg",
       "description": "En el primer episodio te mostré cómo automatizo mi día. Ahora te muestro qué ocurre por dentro: a las 5 un cron de Hermes ejecuta un script de Python, consulta Gmail y Google Calendar por API y accede a Outlook mediante OAuth. Erni, mi asistente de IA, organiza la información y me envía un resumen a Telegram. También recibo un radar de noticias de IA con sus fuentes.\n\nEpisodio 1: https://youtu.be/cawNY-vgSYU\n\nTecnologías: Hermes Agent (Nous Research), Python (@ThePSF), Gmail y Google Calendar (Google Workspace), Outlook (@Microsoft365), OAuth, APIs, cron y Telegram.\nHermes: https://github.com/NousResearch/hermes-agent\nPython: https://www.python.org/\nPython Software Foundation: https://www.youtube.com/@ThePSF\nGoogle Workspace: https://www.youtube.com/user/GoogleApps\nMicrosoft 365: https://www.youtube.com/@Microsoft365\nTelegram: https://telegram.org/\nMi proyecto: https://javiergz28.github.io/JG-Soluciones-Informaticas/\n\n¿Qué parte te gustaría ver en un tutorial?\n\nCapítulos:\n00:00 Introducción\n00:14 Cron, Python y OAuth\n00:36 Erni y el resumen\n00:51 Radar IA\n\n#HermesAgent #Python #Automatizacion #AgentesIA #OAuth #InteligenciaArtificial #Telegram",
       "publishedAt": "2026-12-02T10:15:30Z"
-    },
-    {
-      "id": "youtube:cawNY-vgSYU",
-      "videoId": "cawNY-vgSYU",
-      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
-      "title": "Así automatizo mi día con Hermes, Python e inteligencia artificial",
-      "url": "https://www.youtube.com/watch?v=cawNY-vgSYU",
-      "thumbnail": "https://i4.ytimg.com/vi/cawNY-vgSYU/hqdefault.jpg",
-      "description": "Cada mañana a las 5, mi sistema revisa Gmail, Outlook y Google Calendar. Un agente de IA analiza la información y me envía un resumen por Telegram.\n\nEn este video te cuento cómo organizo mis automatizaciones personales con Hermes Agent, scripts de Python, APIs y tareas programadas, y por qué no todo necesita inteligencia artificial.\n\nTecnologías: Hermes Agent (Nous Research), Gmail y Google Calendar (Google Workspace), Outlook (@Microsoft365), Python (@ThePSF), Telegram, APIs y cron.\n\nHermes: https://hermes-agent.nousresearch.com/\nPython: https://www.python.org/\nPython Software Foundation: https://www.youtube.com/@ThePSF\nGoogle Workspace: https://www.youtube.com/user/GoogleApps\nMicrosoft 365: https://www.youtube.com/@Microsoft365\nTelegram: https://telegram.org/\nMi proyecto: https://javiergz28.github.io/JG-Soluciones-Informaticas/\n\n¿Qué tarea repetitiva te gustaría automatizar? Mirá el segundo episodio, donde te muestro cómo funciona por dentro: https://youtu.be/iUYEEDiU1rw\n\nCapítulos:\n00:00 Mi rutina\n00:10 Automatización de las 5 AM\n00:27 Supervisión de procesos\n00:37 Cómo conecto Hermes, Python y las APIs\n00:48 Scripts e inteligencia artificial\n01:02 El resultado\n\n#HermesAgent #Automatizacion #InteligenciaArtificial #Python #AgentesIA #Productividad #Telegram",
-      "publishedAt": "2026-12-02T09:56:52Z"
     }
   ],
   "repositories": [
