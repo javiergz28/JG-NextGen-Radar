@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T23:27:25.079296Z",
+  "updatedAt": "2026-12-26T03:24:31.427477Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1338,6 +1338,29 @@
         "Ejecutar el comando /last30days seguido del nombre de la persona o empresa a investigar.",
         "El sistema analizará automáticamente fuentes como Reddit, GitHub, YouTube y Polymarket.",
         "Obtendrás un resumen sintético basado en el engagement real de la comunidad y datos verificados."
+      ]
+    },
+    {
+      "id": "repo:mem0ai/mem0",
+      "name": "mem0ai/mem0",
+      "url": "https://github.com/mem0ai/mem0",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "lastPushAt": "2026-12-16T11:30:24Z",
+      "readmeUrl": "https://github.com/mem0ai/mem0/blob/main/README.md",
+      "title": "mem0",
+      "summary": "Mem0 ofrece un sistema de memoria escalable para agentes de IA con algoritmos eficientes en tokens, mejoras en recuperación y soporte para múltiples tipos de búsqueda.",
+      "useCase": "Ideal para chatbots de soporte al cliente que necesitan recordar historial de interacciones y adaptarse a preferencias personales del usuario.",
+      "requirements": "LLM como gpt-6-luna, modelo de embeddings como text-embedding-3-small o Qwen 600M, acceso a API, y configuración de memoria según el entorno (cloud, self-hosted o local).",
+      "caution": "Los resultados en benchmarks son específicos del entorno de producción y no garantizan exactitud idéntica en implementaciones abiertas o no optimizadas.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-26T03:24:31.427477Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instalar el SDK con pip o npm para integrar Mem0 en tu aplicación.",
+        "Crear una instancia de memoria y definir un usuario para almacenar y recuperar datos.",
+        "Usar comandos como mem0 add y mem0 search para gestionar memorias y realizar búsquedas contextuales."
       ]
     }
   ]
