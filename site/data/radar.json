@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T23:03:01.061782Z",
+  "updatedAt": "2026-12-27T17:24:23.191550Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1361,6 +1361,29 @@
         "Instalar el SDK con pip o npm para integrar Mem0 en tu aplicación.",
         "Crear una instancia de memoria y definir un usuario para almacenar y recuperar datos.",
         "Usar comandos como mem0 add y mem0 search para gestionar memorias y realizar búsquedas contextuales."
+      ]
+    },
+    {
+      "id": "repo:netdata/netdata",
+      "name": "netdata/netdata",
+      "url": "https://github.com/netdata/netdata",
+      "license": "GPL-3.0",
+      "language": "Go",
+      "lastPushAt": "2026-12-27T16:22:58Z",
+      "readmeUrl": "https://github.com/netdata/netdata/blob/master/README.md",
+      "title": "netdata",
+      "summary": "Plataforma de observabilidad full-stack con IA que detecta raíz de problemas en tiempo real, analizando métricas, logs, trazas y topologías en múltiples entornos.",
+      "useCase": "Monitorear infraestructura, aplicaciones y redes en tiempo real con análisis de raíz de causas automatizado mediante inteligencia artificial y detección de anomalías en cada métrica.",
+      "requirements": "Sistema operativo compatible (Linux, macOS, Windows), acceso a redes y dispositivos, conexión a servicios como OpenTelemetry o SNMP, capacidad de procesar datos en tiempo real.",
+      "caution": "La adicción al uso de Netdata puede ser real; una vez implementado, es difícil dejar de depender de su capacidad de análisis automático y detección de problemas.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-27T17:24:23.191550Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instalar el agente Netdata en cada nodo para recolectar métricas en tiempo real.",
+        "Configurar el entorno de monitoreo mediante el panel de UI o mediante código para personalizar alertas y dashboards.",
+        "Conectar hubs mediante Netdata Cloud para correlacionar datos y activar el análisis de raíz de causas con IA."
       ]
     }
   ]
