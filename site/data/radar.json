@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T01:00:41.073663Z",
+  "updatedAt": "2026-12-28T21:31:43.357045Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1384,6 +1384,29 @@
         "Instalar el agente Netdata en cada nodo para recolectar métricas en tiempo real.",
         "Configurar el entorno de monitoreo mediante el panel de UI o mediante código para personalizar alertas y dashboards.",
         "Conectar hubs mediante Netdata Cloud para correlacionar datos y activar el análisis de raíz de causas con IA."
+      ]
+    },
+    {
+      "id": "repo:ohmyzsh/ohmyzsh",
+      "name": "ohmyzsh/ohmyzsh",
+      "url": "https://github.com/ohmyzsh/ohmyzsh",
+      "license": "MIT",
+      "language": "Shell",
+      "lastPushAt": "2026-12-28T09:49:22Z",
+      "readmeUrl": "https://github.com/ohmyzsh/ohmyzsh/blob/master/README.md",
+      "title": "ohmyzsh",
+      "summary": "Oh My Zsh es un framework open source para personalizar el shell zsh con plugins y temas, mejorando la experiencia en la terminal.",
+      "useCase": "Un desarrollador puede usar Oh My Zsh para agregar funcionalidades como gestión de git o temas visuales, optimizando su flujo de trabajo en la terminal.",
+      "requirements": "Zsh instalado (versión 4.3.9 o superior), curl o wget, git (versión 2.4.11 o superior), y un sistema operativo compatible como macOS, Linux o Windows con WSL2.",
+      "caution": "No usar comas en la lista de plugins; algunos temas requieren fuentes como Powerline o Nerd Fonts para renderizarse correctamente; revisar el archivo .zshrc antes de ejecutar el script de instalación.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-28T21:31:43.357045Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Ejecutar el comando de instalación con curl, wget o fetch en la terminal.",
+        "Abrir el archivo ~/.zshrc con un editor y agregar plugins deseados separados por espacios.",
+        "Modificar la variable ZSH_THEME para seleccionar un tema personalizado o usar 'random' para elegir uno al azar."
       ]
     }
   ]
