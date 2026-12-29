@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T04:39:37.313722Z",
+  "updatedAt": "2026-12-29T17:56:28.670087Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -683,6 +683,16 @@
   ],
   "videos": [
     {
+      "id": "youtube:hJ1z1FjhK_w",
+      "videoId": "hJ1z1FjhK_w",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "Despidieron a más de 400 de tecnología. Una semana después, detectaron ciberataques · Allstate",
+      "url": "https://www.youtube.com/watch?v=hJ1z1FjhK_w",
+      "thumbnail": "https://i1.ytimg.com/vi/hJ1z1FjhK_w/hqdefault.jpg",
+      "description": "Según Business Insider, Allstate echó a más de 400 empleados de tecnología y producto. Cerca de una semana después, el 18 de noviembre, la aseguradora detectó actividad sospechosa en sus sistemas.\n\nAllstate cree que fueron ciberataques impulsados por inteligencia artificial. Apagó parte de sus propios sistemas y lo contó como ciberataque recién el 15 de diciembre.\n\nPara no quedarse con media historia:\n• No está demostrado que los despidos causaran el incidente.\n• Según Allstate, los siniestros tuvieron plan de respaldo.\n• La empresa atribuyó a actualizaciones la caída del 10 de diciembre.\n• No hay robo de datos confirmado: Allstate dice que todavía no conoce el alcance.\n• Allstate no le respondió a Business Insider.\n\n¿Cuánto debería tardar una empresa en contar un ciberataque? Contame en los comentarios.\n\nFuentes:\nAllstate, informe 8-K ante la SEC (15/12): https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm\nCarta del CEO, en Insurance Journal (15/12): https://www.insurancejournal.com/news/national/2026/12/15/895995.htm\nBusiness Insider (23/12): https://www.businessinsider.com/allstate-laid-off-tech-it-team-before-outage-ai-cyberattack-2026-12\nTechCrunch (10/12): https://techcrunch.com/2026/12/10/allstates-website-is-down-again-while-agents-complain-of-continued-outages/\n\n#Allstate #Ciberseguridad #Despidos",
+      "publishedAt": "2026-12-29T15:00:34Z"
+    },
+    {
       "id": "youtube:QXC8C362Pio",
       "videoId": "QXC8C362Pio",
       "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
@@ -821,16 +831,6 @@
       "thumbnail": "https://i1.ytimg.com/vi/TYapk4JopLs/hqdefault.jpg",
       "description": "¿Usás ChatGPT solo para hacer preguntas? Descubrí qué es, para qué sirve y cómo darle una tarea concreta. En este primer episodio aprendemos a estructurar una instrucción con rol, objetivo, estilo y resultado esperado. Verificá siempre los resultados.\n\nAprendiendo IA a la par — JG Next Gen.\n#ChatGPT #InteligenciaArtificial #AprendiendoIA",
       "publishedAt": "2026-12-07T23:00:12Z"
-    },
-    {
-      "id": "youtube:w_AEMFfs5f0",
-      "videoId": "w_AEMFfs5f0",
-      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
-      "title": "Creá una web que se actualiza sola con ChatGPT y GitHub | Radar IA",
-      "url": "https://www.youtube.com/watch?v=w_AEMFfs5f0",
-      "thumbnail": "https://i4.ytimg.com/vi/w_AEMFfs5f0/hqdefault.jpg",
-      "description": "Probá el Radar de IA: https://javiergz28.github.io/JG-NextGen-Radar/\nCopiá y adaptá el código: https://github.com/javiergz28/JG-NextGen-Radar\n\n¿Y si tu próxima web buscara y organizara la información que te interesa? Te muestro cómo construí el Radar de IA desde un chat convencional de ChatGPT, con Desktop Commander, GitHub Pages y GitHub Actions, sin usar CoWork.\n\nEl Radar reúne noticias, herramientas y videos de inteligencia artificial. La misma idea se puede adaptar a recetas, deportes, matemáticas o recursos para estudiar. En este recorrido de menos de dos minutos vas a ver qué hace cada herramienta y cómo se conectan el código, las automatizaciones y la web.\n\nHACÉ TU PROPIA VERSIÓN\n1. Visitá el Radar y explorá sus secciones.\n2. Abrí el repositorio y usá Fork para crear una copia en tu cuenta de GitHub.\n3. Leé el README, elegí tus fuentes y adaptá el proyecto a tu tema.\n4. Configurá tus propias automatizaciones y probá cada cambio antes de publicarlo.\n\nEl código original se ofrece con licencia MIT: conservá el aviso de copyright y la licencia. La marca, OTTO y los materiales de terceros mantienen sus propios derechos.\nLicencia: https://github.com/javiergz28/JG-NextGen-Radar/blob/main/LICENSE\n\n00:00 Una web para tus intereses\n00:14 Radar de IA: el proyecto real\n00:24 ChatGPT y Desktop Commander\n00:41 GitHub Pages, código público y MIT\n00:51 Automatizaciones con GitHub Actions\n01:07 Adaptá el radar a tu temática\n01:17 Costos, límites y próximos pasos\n01:31 Seguí explorando con OTTO\n\n¿QUÉ SIGNIFICA USD 0?\nEl alojamiento y las automatizaciones pueden funcionar sin costo adicional dentro de los límites gratuitos. Las herramientas de desarrollo tienen sus propios planes. Para usar GitHub Pages con GitHub Free, el repositorio debe ser público. Revisá las condiciones vigentes antes de configurar tu copia.\n\nJG Next Gen: https://javiergz28.github.io/JG-Soluciones-Informaticas/\nChatGPT: https://chatgpt.com/\nDesktop Commander: https://desktopcommander.app/\nGitHub Pages: https://docs.github.com/en/pages\nGitHub Actions: https://docs.github.com/en/actions\n\nNarración con mi propia voz clonada; música y motion graphics originales. Miniaturas ilustrativas asistidas por IA y capturas auténticas del proyecto en el video.\n\n¿Qué radar crearías vos? Contame la temática en los comentarios.\n\n#ChatGPT #Automatizacion #GitHub #InteligenciaArtificial #DesarrolloWeb",
-      "publishedAt": "2026-12-05T16:00:10Z"
     }
   ],
   "repositories": [
