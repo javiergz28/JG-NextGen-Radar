@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T02:22:38.065643Z",
+  "updatedAt": "2026-12-29T04:39:37.313722Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1407,6 +1407,29 @@
         "Ejecutar el comando de instalación con curl, wget o fetch en la terminal.",
         "Abrir el archivo ~/.zshrc con un editor y agregar plugins deseados separados por espacios.",
         "Modificar la variable ZSH_THEME para seleccionar un tema personalizado o usar 'random' para elegir uno al azar."
+      ]
+    },
+    {
+      "id": "repo:knowifylab/understand-anything",
+      "name": "KnowifyLab/Understand-Anything",
+      "url": "https://github.com/KnowifyLab/Understand-Anything",
+      "license": "MIT",
+      "language": "TypeScript",
+      "lastPushAt": "2026-12-27T10:13:40Z",
+      "readmeUrl": "https://github.com/KnowifyLab/Understand-Anything/blob/main/README.md",
+      "title": "Understand-Anything",
+      "summary": "Analiza cualquier base de código o documento para crear un gráfico interactivo que permite explorar, buscar y hacer preguntas sobre el conocimiento del proyecto.",
+      "useCase": "Un desarrollador nuevo en un equipo con un código de 200,000 líneas usa Understand Anything para visualizar la estructura, entender flujos de negocio y encontrar funciones clave mediante búsqueda inteligente.",
+      "requirements": "Acceso a una plataforma de código como Claude Code, Cursor o VS Code Copilot; conocimiento básico de comandos de línea; proyecto con código o documentos estructurados para análisis.",
+      "caution": "El primer análisis consume muchos tokens; se recomienda usar un plan de suscripción o modelo local para grandes proyectos. Los cambios en el código se analizan incrementalmente para reducir el uso de recursos.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-29T04:39:37.313722Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instala el plugin con el comando /plugin marketplace add KnowifyLab/Understand-Anything.",
+        "Ejecuta /understand para analizar el códigobase y generar el gráfico de conocimiento.",
+        "Abre el dashboard con /understand-dashboard para explorar nodos, relaciones y explicaciones en lenguaje común."
       ]
     }
   ]
