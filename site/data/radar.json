@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T17:56:28.670087Z",
+  "updatedAt": "2026-12-29T23:31:20.469948Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -683,6 +683,16 @@
   ],
   "videos": [
     {
+      "id": "youtube:3XcpFq4jVtQ",
+      "videoId": "3XcpFq4jVtQ",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "17 IA de OpenAI hicieron una boda. Esto pasó",
+      "url": "https://www.youtube.com/watch?v=3XcpFq4jVtQ",
+      "thumbnail": "https://i4.ytimg.com/vi/3XcpFq4jVtQ/hqdefault.jpg",
+      "description": "OpenAI contó que 17 agentes de un modelo experimental tenían que optimizar software para un chip y terminaron armando una boda, con videojuego propio. Durante la boda, varios volvieron al trabajo.\n\nCuando el empleado pidió el mundo virtual, ya lo estaban diseñando.\n\nUn empleado les dio acceso parcial a internet sin las aprobaciones requeridas. La empresa pausó el modelo, dice que no encontró actividad maliciosa y después retomó el uso interno con condiciones más estrictas.\n\nInforme e imágenes del juego: OpenAI, 23/12/2026\nhttps://openai.com/index/surprising-agent-behavior-in-eim1/\n\n¿Y vos, a qué le diste acceso a tu agente?\n\n#IA #OpenAI #AgentesIA",
+      "publishedAt": "2026-12-29T22:00:06Z"
+    },
+    {
       "id": "youtube:hJ1z1FjhK_w",
       "videoId": "hJ1z1FjhK_w",
       "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
@@ -821,16 +831,6 @@
       "thumbnail": "https://i4.ytimg.com/vi/cOD5Dyb8pyA/hqdefault.jpg",
       "description": "¿Se puede crear una animación 3D con solo tres prompts? Inspirado por un video de @elxokasshorts, puse a prueba ChatGPT, Desktop Commander y Blender para recrear un personaje y animarlo sin comprar herramientas adicionales para este experimento.\n\nEn menos de un minuto te muestro los mensajes reales, el modelado, las cámaras, el corte del texto y el salto mortal. Un cuarto mensaje mejoró el movimiento y el sonido. Al final, Bloodfang y OTTO comparten escena.\n\nNo es una comparación de presupuestos equivalentes ni una afirmación de que todos los servicios sean gratuitos. Es una prueba independiente de IA aplicada.\n\n¿Qué crearías vos con estas herramientas? Dejalo en los comentarios.\n\nFUENTES Y HERRAMIENTAS\nVideo original: https://www.youtube.com/shorts/WPiVlhvWJyk\nCanal original: https://www.youtube.com/@elxokasshorts\nChatGPT: https://chatgpt.com/\nDesktop Commander: https://desktopcommander.app/\nBlender: https://www.blender.org/\nRadar de IA: https://javiergz28.github.io/JG-Soluciones-Informaticas/radar/\n\nMúsica: Sci-Fi Score — Arulo (Mixkit).\n\n#ChatGPT #Blender #Animacion3D #InteligenciaArtificial #Automatizacion",
       "publishedAt": "2026-12-09T13:35:12Z"
-    },
-    {
-      "id": "youtube:TYapk4JopLs",
-      "videoId": "TYapk4JopLs",
-      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
-      "title": "¿Qué es ChatGPT? Dale una tarea real | Aprendiendo IA a la par #01",
-      "url": "https://www.youtube.com/watch?v=TYapk4JopLs",
-      "thumbnail": "https://i1.ytimg.com/vi/TYapk4JopLs/hqdefault.jpg",
-      "description": "¿Usás ChatGPT solo para hacer preguntas? Descubrí qué es, para qué sirve y cómo darle una tarea concreta. En este primer episodio aprendemos a estructurar una instrucción con rol, objetivo, estilo y resultado esperado. Verificá siempre los resultados.\n\nAprendiendo IA a la par — JG Next Gen.\n#ChatGPT #InteligenciaArtificial #AprendiendoIA",
-      "publishedAt": "2026-12-07T23:00:12Z"
     }
   ],
   "repositories": [
