@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T00:40:00.663178Z",
+  "updatedAt": "2026-12-30T03:45:37.985454Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1464,6 +1464,29 @@
         "Instala el plugin con el comando /plugin marketplace add KnowifyLab/Understand-Anything.",
         "Ejecuta /understand para analizar el códigobase y generar el gráfico de conocimiento.",
         "Abre el dashboard con /understand-dashboard para explorar nodos, relaciones y explicaciones en lenguaje común."
+      ]
+    },
+    {
+      "id": "repo:mlabonne/llm-course",
+      "name": "mlabonne/llm-course",
+      "url": "https://github.com/mlabonne/llm-course",
+      "license": "Apache-2.0",
+      "language": null,
+      "lastPushAt": "2026-02-05T13:09:26Z",
+      "readmeUrl": "https://github.com/mlabonne/llm-course/blob/main/README.md",
+      "title": "llm-course",
+      "summary": "Curso estructurado en tres partes: fundamentos, ciencia y ingeniería de modelos LLM con notebooks prácticos y herramientas automatizadas.",
+      "useCase": "Un desarrollador puede usar el curso para aprender a fine-tunar, cuantizar y depurar modelos LLM mediante notebooks interactivos y herramientas como AutoQuant y LazyMergekit.",
+      "requirements": "Conocimientos básicos de Python, interés en LLMs, acceso a Google Colab o entornos similares para ejecutar notebooks.",
+      "caution": "Las herramientas automatizadas pueden requerir GPU o recursos de cálculo; no todas las técnicas son adecuadas para entornos de baja potencia.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-30T03:45:37.985454Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Accede al repositorio y explora los notebooks de fundamentos, como matemáticas y redes neuronales.",
+        "Ejecuta un notebook de fine-tuning con QLoRA en Google Colab para aplicar técnicas de optimización.",
+        "Usa AutoQuant para cuantizar un modelo en formato GGUF y probarlo en hardware local."
       ]
     }
   ]
