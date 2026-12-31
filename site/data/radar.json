@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T09:28:16.119060Z",
+  "updatedAt": "2026-12-31T15:44:44.247449Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -717,6 +717,16 @@
   ],
   "videos": [
     {
+      "id": "youtube:ru0QSSFpaJQ",
+      "videoId": "ru0QSSFpaJQ",
+      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
+      "title": "¿No te aparece el modo persistente GPT-6.3 Astra? Viene apagado",
+      "url": "https://www.youtube.com/watch?v=ru0QSSFpaJQ",
+      "thumbnail": "https://i3.ytimg.com/vi/ru0QSSFpaJQ/hqdefault.jpg",
+      "description": "¿No te aparece el modo persistente GPT-6.3 Astra? Viene apagado. Prendido, puede seguir trabajando sin esperar que le escribas.\n\nCómo se activa:\n1. Abrir la app de escritorio de ChatGPT, en Codex (selector de arriba a la izquierda).\n2. Clic en tu nombre, abajo a la izquierda → Configuración (⌘, en Mac) → General.\n3. Activar Modo Persistent. Viene apagado.\n4. Volver al chat, abrir el selector de modelo debajo del cuadro de texto y elegir GPT-6.3 Astra.\n5. Tocar ∞, al lado del control de razonamiento. Pasa a decir Persistent, en violeta.\n6. Escribir qué querés lograr y enviar.\n\nHace falta Plus o un plan superior.\n\n¿Hiciste todo y no ves el ∞? A algunas personas les pasa. Actualizá la app y revisá que estés en Codex. Si sigue sin aparecer, escribí /goal en el chat.\n\nEl pedido de las boletas, para copiar. Es un ejemplo: no lo probé.\n\nEn esta carpeta hay fotos de boletas. Armá una planilla con fecha, comercio y total. Compará cada fila con su foto y marcá lo que no se lea. No toques las fotos. Pará cuando todas tengan su fila.\n\nOjo: este modo gasta más y puede agotar antes tu límite de uso. Guardalo para tareas largas.\n\nGuía de OpenAI (en los Shorts no se puede tocar: copiala en el navegador):\nhttps://learn.chatgpt.com/es-419/docs/long-running-work?surface=app#app-use-persistent-mode\n\nMe inspiró este video de @jordankodence en Instagram:\nhttps://www.instagram.com/reel/DhimhnOhLAU/\n\n¿Qué tarea larga le dejarías?\n\n#chatgpt #codex #openai #inteligenciaartificial #ia #agentesdeia #productividad #tutorial",
+      "publishedAt": "2026-12-31T13:00:05Z"
+    },
+    {
       "id": "youtube:hWqeXBCNRDU",
       "videoId": "hWqeXBCNRDU",
       "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
@@ -855,16 +865,6 @@
       "thumbnail": "https://i4.ytimg.com/vi/O1IhTA9mrDs/hqdefault.jpg",
       "description": "¿Qué es MCP y cómo se relaciona con las tools y las skills de una IA? Aprendé a conectar herramientas, ejecutar tareas y mejorar las instrucciones de tu agente con una prueba concreta.\n\nEn EP004 de Aprendiendo IA a la par:\n• MCP (Model Context Protocol): conecta aplicaciones de IA con herramientas y datos.\n• Tools: acciones como leer, buscar y escribir.\n• Skills: procedimientos reutilizables que mejoramos con pruebas.\n• Demo: un filtro inicial deja una tarea sin clasificar (recreación didáctica). Al mejorar la skill y verificar el archivo, la prueba real contabiliza las cuatro tareas.\n\nBlender, GitHub y Gmail ilustran posibles capacidades con acceso autorizado. No todas las integraciones utilizan MCP. El ejemplo no implica acceso ilimitado ni entrenamiento del modelo.\n\nPara ver una automatización real con ChatGPT y GitHub, tocá el video relacionado de este Short cuando esté disponible.\n\n¿Qué tarea te gustaría automatizar y mejorar con una skill? Contame en los comentarios.\n\nDocumentación: modelcontextprotocol.io\nAprendiendo IA a la par · EP004 | JG Next Gen\nMúsica: Sci-Fi Score — Arulo (Mixkit).\n\n#MCP #Skills #ChatGPT #AprendiendoIA",
       "publishedAt": "2026-12-13T23:00:10Z"
-    },
-    {
-      "id": "youtube:M1u3wQ0ylq8",
-      "videoId": "M1u3wQ0ylq8",
-      "channelId": "UC95R9lT2fOMIePGS2FTS0rA",
-      "title": "FortiManager: alerta crítica y qué versiones actualizar",
-      "url": "https://www.youtube.com/watch?v=M1u3wQ0ylq8",
-      "thumbnail": "https://i2.ytimg.com/vi/M1u3wQ0ylq8/hqdefault.jpg",
-      "description": "Fortinet confirmó la explotación de CVE-2026-147577 en FortiManager. Si tu organización usa FortiManager o FortiAnalyzer, verificá la versión instalada y aplicá la actualización indicada para esa rama.\n\nPara esta falla: 7.6.8 → 7.6.9 o posterior; 8.0.1 y 8.0.2 → 8.0.3 o posterior. Restringí el acceso a la consola. Si estuvo expuesta, revisá los registros con tu equipo: actualizar no prueba que no haya habido accesos previos.\n\nAviso oficial: https://www.fortiguard.com/psirt/FG-IR-26-290\nContexto: https://www.cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256\n\n#Fortinet #FortiManager #Ciberseguridad",
-      "publishedAt": "2026-12-12T10:25:55Z"
     }
   ],
   "repositories": [
