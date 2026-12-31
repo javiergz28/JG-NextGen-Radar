@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T00:39:44.880283Z",
+  "updatedAt": "2026-12-31T09:28:16.119060Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1487,6 +1487,29 @@
         "Accede al repositorio y explora los notebooks de fundamentos, como matemáticas y redes neuronales.",
         "Ejecuta un notebook de fine-tuning con QLoRA en Google Colab para aplicar técnicas de optimización.",
         "Usa AutoQuant para cuantizar un modelo en formato GGUF y probarlo en hardware local."
+      ]
+    },
+    {
+      "id": "repo:ollama/ollama",
+      "name": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "license": "MIT",
+      "language": "Go",
+      "lastPushAt": "2026-12-31T04:38:00Z",
+      "readmeUrl": "https://github.com/ollama/ollama/blob/main/README.md",
+      "title": "ollama",
+      "summary": "Ollama permite ejecutar modelos de IA localmente con privacidad total, soporta múltiples integraciones y plataformas como CLI, API y aplicaciones web.",
+      "useCase": "Usar Ollama para ejecutar modelos como Gemma 4 en local, crear asistentes inteligentes en WhatsApp o Telegram, o integrar IA en editores de código sin depender de nubes.",
+      "requirements": "Sistema operativo compatible (macOS, Windows, Linux), conexión a internet para descarga de modelos, acceso a una terminal o entorno de desarrollo.",
+      "caution": "No se recomienda usar en entornos sensibles sin evaluar el riesgo de exposición de datos; asegúrate de que los modelos no contengan contenido inapropiado o peligroso.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2026-12-31T09:28:16.119060Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instalar Ollama mediante el script oficial en tu sistema operativo.",
+        "Ejecutar 'ollama run gemma4' para comenzar a interactuar con el modelo.",
+        "Usar comandos como 'ollama launch openclaw' para conectar con asistentes en mensajería."
       ]
     }
   ]
