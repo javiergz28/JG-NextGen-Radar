@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:44:44.247449Z",
+  "updatedAt": "2027-01-01T09:48:22.657836Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1510,6 +1510,29 @@
         "Instalar Ollama mediante el script oficial en tu sistema operativo.",
         "Ejecutar 'ollama run gemma4' para comenzar a interactuar con el modelo.",
         "Usar comandos como 'ollama launch openclaw' para conectar con asistentes en mensajería."
+      ]
+    },
+    {
+      "id": "repo:heygen-com/hyperframes",
+      "name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "lastPushAt": "2027-01-01T09:30:58Z",
+      "readmeUrl": "https://github.com/heygen-com/hyperframes/blob/main/README.md",
+      "title": "hyperframes",
+      "summary": "Herramienta de edición de video con IA basada en HTML, para crear, editar y rehacer videos con precisión por marcos.",
+      "useCase": "Crear videos explicativos, rehacer contenidos existentes o generar efectos animados desde scripts o medios digitales.",
+      "requirements": "Conocimientos básicos de HTML, JavaScript o uso de agentes de código; acceso a una máquina con Node.js; conexión a internet para usar servicios en la nube o locales.",
+      "caution": "Los resultados dependen de la calidad de la entrada y del modelo de IA; no todos los formatos de video o animaciones son compatibles con el sistema actual.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2027-01-01T09:48:22.657836Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instala el paquete con 'npx skills add heygen-com/hyperframes'.",
+        "Escribe una instrucción clara como 'crear un video de 10 segundos con título que se fade-in'.",
+        "Usa el comando 'npx hyperframes preview' para ver el resultado en tiempo real."
       ]
     }
   ]
