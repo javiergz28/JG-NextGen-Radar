@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T00:11:19.229486Z",
+  "updatedAt": "2027-01-02T09:11:23.732047Z",
   "news": [
     {
       "id": "945434b71ed25cba06492454",
@@ -1533,6 +1533,29 @@
         "Instala el paquete con 'npx skills add heygen-com/hyperframes'.",
         "Escribe una instrucción clara como 'crear un video de 10 segundos con título que se fade-in'.",
         "Usa el comando 'npx hyperframes preview' para ver el resultado en tiempo real."
+      ]
+    },
+    {
+      "id": "repo:paddlepaddle/paddleocr",
+      "name": "PaddlePaddle/PaddleOCR",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "lastPushAt": "2026-12-03T07:14:18Z",
+      "readmeUrl": "https://github.com/PaddlePaddle/PaddleOCR/blob/main/README.md",
+      "title": "PaddleOCR",
+      "summary": "PaddleOCR es una herramienta líder para reconocimiento óptico de caracteres y procesamiento de documentos, convirtiendo PDFs e imágenes en datos estructurados y listos para LLMs con alta precisión y soporte multilingüe.",
+      "useCase": "Usa PaddleOCR para convertir documentos PDF o imágenes en formato JSON o Markdown, ideal para aplicaciones de inteligencia artificial, análisis de documentos y procesamiento de texto en múltiples idiomas.",
+      "requirements": "Necesita un entorno con Python, acceso a Hugging Face o ModelScope, y soporte para GPU o CPU; se recomienda uso con PaddlePaddle o inferencia mediante vLLM para eficiencia.",
+      "caution": "No se debe usar para procesar documentos sensibles o confidenciales sin validación de seguridad; las capacidades de reconocimiento no garantizan precisión en escrituras manuscritas o tipografías poco comunes.",
+      "reviewNote": "Guía automática en español basada en README original, con evidencia textual. No implica prueba práctica ni auditoría de seguridad.",
+      "editorialStatus": "verified",
+      "publishedAt": "2027-01-02T09:11:23.732047Z",
+      "reviewMode": "source_guide",
+      "steps": [
+        "Instala PaddleOCR mediante pip o desde Hugging Face para acceder a modelos como PP-StructureV3 o PaddleOCR-VL-1.8.",
+        "Carga una imagen o documento PDF y configura el formato de salida como JSON o Markdown.",
+        "Ejecuta el reconocimiento y verifica los resultados mediante comparación manual o validación en entornos de prueba."
       ]
     }
   ]
